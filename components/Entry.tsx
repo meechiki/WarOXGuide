@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Guide from './Guide';
+import {useCatalog} from '../lib/firebaseCatalog';
 import type { Game } from './GameCard';
 
 export default function Entry({ games }: { games: Game[] }) {
@@ -16,5 +17,6 @@ export default function Entry({ games }: { games: Game[] }) {
     window.location.replace(url.href);
   }, []);
 
-  return <Guide games={games} />;
+  const catalog = useCatalog(games);
+  return <Guide games={catalog.games} />;
 }
