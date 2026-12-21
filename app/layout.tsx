@@ -1,20 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Noto_Sans_Thai, Plus_Jakarta_Sans } from 'next/font/google';
+import '@fontsource-variable/noto-sans-thai';
+import '@fontsource-variable/plus-jakarta-sans';
 import './globals.css';
-
-const notoSansThai = Noto_Sans_Thai({
-  subsets: ['thai', 'latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-thai',
-  display: 'swap',
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'WAROX Board Game Guide',
@@ -30,7 +17,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" className={`${notoSansThai.variable} ${plusJakarta.variable}`}>
+    <html lang="th">
       <body className="min-h-dvh bg-[#FAF6EE] text-[#503520] antialiased overflow-x-hidden selection:bg-[#FFE4A3] selection:text-[#503520]">
         {children}
       </body>
