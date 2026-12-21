@@ -537,6 +537,7 @@ export default function Guide({ games }: { games: Game[] }) {
           (selectedGame ? (
             <GameDetail
               game={selectedGame}
+              requiredGame={visibleGames.find((game) => game.id === selectedGame.requiresGameId)}
               onBack={() => go('library')}
             />
           ) : (

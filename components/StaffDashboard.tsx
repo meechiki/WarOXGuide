@@ -134,6 +134,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
       'name',
       'thaiName',
       'edition',
+      'requiresGameId',
       'players',
       'lo',
       'hi',

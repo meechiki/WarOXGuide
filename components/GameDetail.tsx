@@ -19,9 +19,11 @@ import type { Game } from './GameCard';
 
 export default function GameDetail({
   game: g,
+  requiredGame,
   onBack,
 }: {
   game: Game;
+  requiredGame?: Game;
   onBack: () => void;
 }) {
   const [failed, setFailed] = useState(false);
@@ -119,6 +121,22 @@ export default function GameDetail({
             <p className="text-[14px] text-[#503520]/90 leading-relaxed mt-2.5">
               {g.desc || 'อยู่ระหว่างอัปเดตคำอธิบายเกม'}
             </p>
+            {g.requiresGameId && (
+              <p className="text-[13px] font-semibold text-[#79532E] mt-2">
+                ต้องใช้เกมหลัก
+                {requiredGame && (
+                  <>
+                    {' '}
+                    <a
+                      href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/?game=${encodeURIComponent(requiredGame.id)}`}
+                      className="underline"
+                    >
+                      {requiredGame.thaiName || requiredGame.name}
+                    </a>
+                  </>
+                )}
+              </p>
+            )}
           </div>
         </div>
       </section>

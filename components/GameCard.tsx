@@ -8,6 +8,7 @@ export type Game = {
   name: string;
   thaiName?: string;
   edition?: string;
+  requiresGameId?: string;
   players: string;
   lo: number;
   hi: number;
