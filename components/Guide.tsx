@@ -12,17 +12,14 @@ import {
   Home,
   Layers,
   LayoutGrid,
-  Menu,
   PartyPopper,
   PlayCircle,
   RotateCcw,
-  QrCode,
   Search,
   SlidersHorizontal,
   Sparkles,
   Tag,
   Users,
-  X,
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
@@ -70,7 +67,6 @@ export default function Guide({ games }: { games: Game[] }) {
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const visibleGames = useMemo(() => games.filter((g) => !g.hidden), [games]);
 
@@ -109,7 +105,6 @@ export default function Guide({ games }: { games: Game[] }) {
 
   function go(nextPage: 'home' | 'library' | 'quiz') {
     setPage(nextPage);
-    setMenuOpen(false);
     updateUrl();
     if (nextPage === 'quiz' || nextPage === 'library') clearFilters();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -118,7 +113,6 @@ export default function Guide({ games }: { games: Game[] }) {
   function openGame(game: Game) {
     setId(game.id);
     setPage('detail');
-    setMenuOpen(false);
     updateUrl(game.id);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -193,45 +187,8 @@ export default function Guide({ games }: { games: Game[] }) {
             </span>
           </button>
 
-          <button
-            type="button"
-            aria-label="เมนู"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="absolute right-0 p-2 rounded-xl text-[#503520] hover:bg-[#FFE4A3]/40 transition cursor-pointer"
-          >
-            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <a href={`${BASE_PATH}/staff/`} className="absolute right-0 inline-flex items-center gap-1.5 rounded-xl border border-[#E5D8C8] bg-[#FAF6EE] px-3 py-2 text-xs font-bold text-[#503520]" aria-label="Staff Dashboard"><Users className="w-4 h-4"/>Staff</a>
         </header>
-
-        {/* Hamburger Menu Drawer */}
-        {menuOpen && (
-          <div className="mb-4 p-2 bg-white rounded-2xl border border-[#E6D8C6] shadow-md flex gap-2 flex-wrap">
-            {(
-              [
-                ['home', 'หน้าแรก', Home],
-                ['library', 'คลังเกม', LayoutGrid],
-                ['quiz', 'แนะนำเกม', Sparkles],
-              ] as const
-            ).map(([p, label, Icon]) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => go(p)}
-                className={`flex-1 min-w-[96px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-sm font-semibold transition cursor-pointer ${
-                  page === p
-                    ? 'bg-[#503520] text-white'
-                    : 'bg-[#FAF6EE] text-[#503520] hover:bg-[#FFE4A3]/60'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {label}
-              </button>
-            ))}
-            <a href={`${BASE_PATH}/qr/`} className="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#FAF6EE] text-[#503520] text-sm font-semibold"><QrCode className="w-4 h-4"/>QR Code ทุกเกม</a>
-            <a href={`${BASE_PATH}/qr/?website=1`} className="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#FAF6EE] text-[#503520] text-sm font-semibold"><QrCode className="w-4 h-4"/>QR Code เว็บไซต์</a>
-          </div>
-        )}
 
         {/* PHASE 1: HOMEPAGE */}
         {page === 'home' && (
