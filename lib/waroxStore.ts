@@ -1,7 +1,7 @@
 import type { Game } from '../components/GameCard';
 
 export const STAFF_STORAGE_KEY = 'warox-staff-games-v1';
-export const DEFAULT_PRODUCTION_URL = 'https://meechiki.github.io/WarOXProject';
+export const DEFAULT_PRODUCTION_URL = 'https://warox-guide.web.app';
 
 export function loadStaffGames(baseline: Game[]): Game[] {
   if (typeof window === 'undefined') return baseline;
