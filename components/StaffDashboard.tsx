@@ -43,13 +43,21 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   const catalog=useCatalog(baselineGames);
-  const [production,setProduction]=useState(false);
+  const [production, setProduction] = useState<boolean | null>(null);
   const [authorized,setAuthorized]=useState(false);
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [busy,setBusy]=useState(false);
-  useEffect(()=>{setProduction(isProduction());if(isProduction())return onAuthStateChanged(auth,u=>setAuthorized(u?.uid===staffUid));},[]);
-  useEffect(()=>{setGames(production?catalog.games:loadStaffGames(baselineGames))},[production,catalog.games,baselineGames]);
+  useEffect(() => {
+    const productionHost = isProduction();
+    setProduction(productionHost);
+    if (!productionHost) return;
+    return onAuthStateChanged(auth, (user) => setAuthorized(user?.uid === staffUid));
+  }, []);
+  useEffect(() => {
+    if (production === null) return;
+    setGames(production ? catalog.games : loadStaffGames(baselineGames));
+  }, [production, catalog.games, baselineGames]);
 
   function persist(next: Game[], msg?: string) {
     if(production){
@@ -234,6 +242,9 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     setNotice('รีเซ็ตข้อมูลกลับเป็น data/games.json ต้นฉบับแล้ว');
   }
 
+  if (production === null) {
+    return <main className="max-w-sm mx-auto p-6" role="status">กำลังโหลดหน้าพนักงาน</main>;
+  }
   if(production&&!authorized)return <main className="max-w-sm mx-auto p-6 space-y-4"><h1 className="text-xl font-bold">WAROX Staff Login</h1><form className="space-y-3" onSubmit={async e=>{e.preventDefault();try{const result=await signInWithEmailAndPassword(auth,email,password);if(result.user.uid!==staffUid){await signOut(auth);setNotice('ไม่มีสิทธิ์ Staff')}setPassword('')}catch{setNotice('เข้าสู่ระบบไม่สำเร็จ')}}}><input required type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full border rounded-xl p-3"/><input required type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full border rounded-xl p-3"/><button className="bg-[#503520] text-white rounded-xl p-3 w-full">เข้าสู่ระบบ</button></form><p role="status">{notice}</p></main>;
   return (
     <div className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4 sm:p-6">

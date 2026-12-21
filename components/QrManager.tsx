@@ -13,7 +13,8 @@ import {
   Square,
 } from 'lucide-react';
 import type { Game } from './GameCard';
-import { loadStaffGames } from '../lib/waroxStore';
+import { useCatalog } from '../lib/firebaseCatalog';
+import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
 
 function normalizeBaseUrl(value: string): string | null {
   try {
@@ -158,15 +159,16 @@ function QrCard({
 }
 
 export default function QrManager({ baselineGames }: { baselineGames: Game[] }) {
-  const [games, setGames] = useState<Game[]>(baselineGames);
-  const [baseUrl, setBaseUrl] = useState('https://warox-guide.web.app/');
+  const catalog = useCatalog(baselineGames);
+  const [previewGames, setPreviewGames] = useState(baselineGames);
+  const [baseUrl, setBaseUrl] = useState(DEFAULT_PRODUCTION_URL);
   const [websiteOnly, setWebsiteOnly] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [printOnlyIds, setPrintOnlyIds] = useState<string[] | null>(null);
 
   useEffect(() => {
-    setGames(loadStaffGames(baselineGames));
+    setPreviewGames(loadStaffGames(baselineGames));
     const u = new URL(location.href);
     setWebsiteOnly(u.searchParams.has('website'));
     const idParam = u.searchParams.get('id');
@@ -175,6 +177,12 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
     }
   }, [baselineGames]);
 
+  const catalogReady = catalog.status === 'preview' || catalog.status === 'ready';
+  const games = useMemo(() => {
+    if (!catalogReady) return [];
+    const activeCatalog = catalog.status === 'preview' ? previewGames : catalog.games;
+    return activeCatalog.filter((game) => !game.hidden);
+  }, [catalogReady, catalog.status, catalog.games, previewGames]);
   const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
 
   const filtered = useMemo(() => {
@@ -295,6 +303,14 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
           )}
         </div>
 
+        {!catalogReady && (
+          <p className="no-print text-sm text-[#79532E]" role="status">
+            {catalog.status === 'error'
+              ? 'โหลดคลังเกมไม่สำเร็จ กรุณาโหลดหน้านี้ใหม่ก่อนสร้าง QR เกม'
+              : 'กำลังโหลดคลังเกมล่าสุดจากร้าน'}
+          </p>
+        )}
+
         {/* Search & Batch Actions */}
         <div className="no-print bg-white rounded-2xl border border-[#EFE6D8] p-3.5 flex flex-wrap items-center gap-2.5 shadow-xs">
           <div className="relative flex-1 min-w-[220px]">
@@ -310,6 +326,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
 
           <button
             type="button"
+            disabled={filtered.length === 0}
             onClick={selectAllFiltered}
             className="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-bold cursor-pointer"
           >
