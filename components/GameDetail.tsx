@@ -25,6 +25,7 @@ export default function GameDetail({
   onBack: () => void;
 }) {
   const [failed, setFailed] = useState(false);
+  const sourceUrl = g.infoSource?.startsWith('https://') ? g.infoSource : undefined;
 
   const sections: Array<{
     key: string;
@@ -208,7 +209,11 @@ export default function GameDetail({
 
       {(g.infoSource || g.lastVerified) && (
         <p className="text-[12px] text-[#8C6D4F] text-center">
-          {g.infoSource ? `แหล่งข้อมูล: ${g.infoSource}` : ''}
+          {sourceUrl ? (
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              แหล่งข้อมูลและคู่มือ
+            </a>
+          ) : g.infoSource ? `แหล่งข้อมูล: ${g.infoSource}` : null}
           {g.infoSource && g.lastVerified ? ' • ' : ''}
           {g.lastVerified ? `ตรวจสอบล่าสุด: ${g.lastVerified}` : ''}
         </p>

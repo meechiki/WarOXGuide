@@ -251,9 +251,12 @@ export default function Guide({ games }: { games: Game[] }) {
           <section className="text-center">
             <div className="relative rounded-2xl overflow-hidden shadow-[0_10px_28px_rgba(80,53,32,0.16)] border border-[#E8D8BE] bg-[#503520]">
               <img
-                src={`${BASE_PATH}/images/hero-boardgame.jpg`}
-                alt="โต๊ะบอร์ดเกมร้าน WAROX"
-                className="w-full h-48 sm:h-60 object-cover object-center block"
+                src={`${BASE_PATH}/images/hero-boardgame.webp`}
+                alt="ลูกเต๋าและตัวหมากบนโต๊ะบอร์ดเกม"
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                className="w-full h-48 sm:h-60 object-cover object-[center_54%] block"
               />
             </div>
 
