@@ -16,6 +16,7 @@ import {
   PartyPopper,
   PlayCircle,
   RotateCcw,
+  QrCode,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -243,6 +244,8 @@ export default function Guide({ games }: { games: Game[] }) {
                 {label}
               </button>
             ))}
+            <a href={`${BASE_PATH}/qr/`} className="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#FAF6EE] text-[#503520] text-sm font-semibold"><QrCode className="w-4 h-4"/>QR Code ทุกเกม</a>
+            <a href={`${BASE_PATH}/qr/?website=1`} className="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#FAF6EE] text-[#503520] text-sm font-semibold"><QrCode className="w-4 h-4"/>QR Code เว็บไซต์</a>
           </div>
         )}
 
