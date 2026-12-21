@@ -4,7 +4,25 @@
     "name": "28 DAYS",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "28 วัน ศึกชิงเจ้าแห่งแร่",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมการ์ดวางแผนลงทุนและบริหารความเสี่ยง เพื่อสะสมแร่และทำกำไรให้ได้มากที่สุดภายใน 28 วัน",
+    "components": [
+      "การ์ดเหตุการณ์และวันเวลา",
+      "การ์ดแร่และเงินทุน",
+      "โทเคนผู้เล่น"
+    ],
+    "setup": "สับกองการ์ดแจกเงินทุนเริ่มต้นให้ผู้เล่นทุกคน และวางกองการ์ดวันเวลาไว้กลางโต๊ะ",
+    "rules": "ในแต่ละวันผู้เล่นเลือกซื้อขายหรือถือแร่ตามราคาตลาดที่เปลี่ยนไปจากเหตุการณ์ในแต่ละรอบ",
+    "win": "ผู้เล่นที่มีมูลค่าทรัพย์สินและเงินทุนรวมสูงสุดเมื่อครบ 28 วันเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=bTvIFeCbJ6M",
+    "infoSource": "Tower Tactic Games / DNR Boardgame",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG002",
@@ -13,7 +31,25 @@
     "lo": 2,
     "hi": 7,
     "cover": "https://www.irresistibleforce.com.au/cdn/shop/files/798f0005-c972-42c5-aae1-fe2c39c3cd40.png?v=1753228337",
-    "coverSource": "https://www.irresistibleforce.com.au/products/7-wonders-second-edition"
+    "coverSource": "https://www.irresistibleforce.com.au/products/7-wonders-second-edition",
+    "thaiName": "7 สิ่งมหัศจรรย์",
+    "edition": "Second Edition",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมดราฟต์การ์ดสร้างอารยธรรมโบราณ พัฒนาเมือง วิทยาศาสตร์ การค้า และการทหารผ่าน 3 ยุค",
+    "components": [
+      "กระดานสิ่งมหัศจรรย์ 7 แผ่น",
+      "การ์ดยุคที่ 1–3",
+      "เหรียญและโทเคนการรบ"
+    ],
+    "setup": "สุ่มกระดานสิ่งมหัศจรรย์ให้ผู้เล่นคนละ 1 แผ่น รับเหรียญเริ่มต้น 3 เหรียญ และแจกการ์ดยุคที่ 1 คนละ 7 ใบ",
+    "rules": "เลือกการ์ด 1 ใบจากมือเพื่อสร้างสิ่งก่อสร้าง อัปเกรดสิ่งมหัศจรรย์ หรือขายแลกเหรียญ แล้วส่งการ์ดที่เหลือให้คนถัดไปพร้อมกัน",
+    "win": "จบยุคที่ 3 นับคะแนนรวมจากสิ่งก่อสร้าง การทหาร วิทยาศาสตร์ เหรียญ และสิ่งมหัศจรรย์ ใครสูงสุดชนะ",
+    "infoSource": "Repos Production",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG003",
@@ -22,98 +58,354 @@
     "lo": 2,
     "hi": 2,
     "cover": "https://store.asmodee.com/cdn/shop/files/SEV07-prodimages-image0_2000_1780x.jpg?v=1690494987",
-    "coverSource": "https://store.asmodee.com/products/7-wonders-duel"
+    "coverSource": "https://store.asmodee.com/products/7-wonders-duel",
+    "thaiName": "7 สิ่งมหัศจรรย์ ดวล",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมดวล 2 คนที่ดัดแปลงจาก 7 Wonders แข่งกันชิงความได้เปรียบทั้งด้านคะแนน การทหาร และวิทยาศาสตร์",
+    "components": [
+      "กระดานกลาง",
+      "การ์ดยุคที่ 1–3 และกิลด์",
+      "การ์ดสิ่งมหัศจรรย์",
+      "โทเคนความก้าวหน้าและเหรียญ"
+    ],
+    "setup": "วางกระดานกลางและโทเคนทหารตรงกลาง ดราฟต์การ์ดสิ่งมหัศจรรย์คนละ 4 ใบ และจัดเรียงการ์ดยุคที่ 1 เป็นพีระมิด",
+    "rules": "ผลัดกันเลือกหยิบการ์ดที่เปิดหน้าอยู่จากผังกลางเพื่อสร้าง อัปเกรดสิ่งมหัศจรรย์ หรือขายเอาเหรียญ การหยิบจะเปิดการ์ดที่ถูกทับอยู่",
+    "win": "ชนะทันทีหากดันหมากทหารถึงเมืองคู่แข่ง หรือสะสมสัญลักษณ์วิทยาศาสตร์ครบ 6 แบบ มิฉะนั้นนับคะแนนรวมหลังจบยุคที่ 3",
+    "videoUrl": "https://www.youtube.com/watch?v=74EEURrf3XA",
+    "infoSource": "Repos Production",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG004",
     "name": "เกมเศรษฐี DORAEMON",
     "players": "3 - 6",
     "lo": 3,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "เกมเศรษฐี โดราเอมอน",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "30–60",
+    "minutes": 60,
+    "age": "6+",
+    "desc": "เกมเดินกระดานทอยลูกเต๋าธีมโดราเอมอน ซื้อพื้นที่ เก็บค่าผ่านทาง และใช้ของวิเศษช่วยพลิกสถานการณ์",
+    "components": [
+      "กระดานเกม",
+      "หมากตัวละคร",
+      "ลูกเต๋า",
+      "ธนบัตรและโฉนด",
+      "การ์ดของวิเศษ"
+    ],
+    "setup": "วางกระดานกลางโต๊ะ แจกหมากและเงินเริ่มต้นให้ผู้เล่นทุกคนเท่ากัน",
+    "rules": "ทอยลูกเต๋าเดินตามช่อง ซื้อที่ดินที่ยังไม่มีเจ้าของ จ่ายค่าผ่านทางเมื่อตกช่องคนอื่น และใช้การ์ดเมื่อตกช่องพิเศษ",
+    "win": "ผู้เล่นที่เหลือรอดเป็นคนสุดท้ายหรือมีทรัพย์สินรวมมากที่สุดเมื่อจบเกมเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=VmABxeiSaTM",
+    "infoSource": "Doraemon Board Game Edition",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG005",
     "name": "คำต้องห้าม",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "คำต้องห้าม",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมปาร์ตี้สุดฮาที่ผู้เล่นต้องสวมคาดหัวคำต้องห้ามของตัวเอง แล้วหลอกล่อให้เพื่อนพูดคำต้องห้ามออกมา",
+    "components": [
+      "สายคาดหัว",
+      "การ์ดคำต้องห้าม",
+      "คู่มือโหมดการเล่น"
+    ],
+    "setup": "ทุกคนสวมสายคาดหัวและเสียบการ์ดคำต้องห้ามโดยห้ามดูคำของตัวเอง แต่สามารถมองเห็นคำของเพื่อนทุกคนได้",
+    "rules": "สนทนากันตามปกติหรือเล่นตามโหมดที่เลือก พร้อมหาจังหวะหลอกล่อให้เพื่อนเผลอพูดคำบนหัวของตัวเอง",
+    "win": "ผู้เล่นที่หลบเลี่ยงคำต้องห้ามของตัวเองได้จนจบเกมหรือเหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=LPJC92vWCXI",
+    "infoSource": "เทพลีลา / WAROX Catalog",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG006",
     "name": "คำต้องห้ามหมวดปาร์ตี้ 18+",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "คำต้องห้าม หมวดปาร์ตี้ 18+",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 30,
+    "age": "18+",
+    "desc": "ชุดคำต้องห้ามสำหรับวงปาร์ตี้ผู้ใหญ่ เพิ่มคำศัพท์ชวนขำและจังหวะปั่นประสาทในวงเพื่อน",
+    "components": [
+      "สายคาดหัว",
+      "การ์ดคำต้องห้ามชุด 18+"
+    ],
+    "setup": "สวมสายคาดหัวและเสียบการ์ดคำโดยไม่ให้เจ้าของการ์ดเห็นคำของตนเอง",
+    "rules": "พูดคุยหรือเล่นมินิเกมตามข้อตกลงของวงเพื่อล่อให้อีกฝ่ายหลุดพูดคำต้องห้าม",
+    "win": "ผู้ที่รอดจากการพูดคำต้องห้ามได้นานที่สุดหรือทำคะแนนได้ตามเป้าเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=kmWA00UDPVM",
+    "infoSource": "เทพลีลา",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG007",
     "name": "ผีถ้วยแก้ว",
     "players": "5 - 9",
     "lo": 5,
-    "hi": 9
+    "hi": 9,
+    "thaiName": "ผีถ้วยแก้ว",
+    "edition": "The Haunted Glass",
+    "type": "จับโกหก",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 20,
+    "age": "12+",
+    "desc": "เกมปาร์ตี้สืบสวนกลิ่นอายลี้ลับ ช่วยกันสื่อสารผ่านถ้วยแก้วเพื่อหาตัวคนร้ายหรือวิญญาณที่ซ่อนอยู่ในวง",
+    "components": [
+      "กระดานอักษรผีถ้วยแก้ว",
+      "ถ้วยแก้ว",
+      "การ์ดบทบาทและการ์ดเบาะแส"
+    ],
+    "setup": "แจกการ์ดบทบาทลับให้ผู้เล่นทุกคน วางกระดานกลางวงและคว่ำถ้วยแก้วไว้ที่จุดเริ่มต้น",
+    "rules": "ผู้เล่นถามคำถามและร่วมกันเลื่อนถ้วยแก้วเพื่อตีความคำใบ้ พร้อมจับสังเกตว่าใครกำลังบิดเบือนคำตอบ",
+    "win": "ฝ่ายคนเป็นชนะเมื่อระบุตัวคนร้าย/วิญญาณได้ถูกต้อง ส่วนฝ่ายวิญญาณชนะหากปกปิดตัวตนได้สำเร็จ",
+    "videoUrl": "https://www.youtube.com/watch?v=KDGZC6mB9-s",
+    "infoSource": "BGN / The Haunted Glass",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG008",
     "name": "มอนเตอร์อีทเตอร์",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "มอนสเตอร์อีทเตอร์: สูตรลับตำรับดันเจียน",
+    "edition": "Thai Edition",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "45",
+    "minutes": 45,
+    "age": "10+",
+    "desc": "ออกสำรวจดันเจียน ปราบมอนสเตอร์ และนำวัตถุดิบมาปรุงอาหารเพื่อฟื้นพลังและทำคะแนน (ธีม Dungeon Meshi)",
+    "components": [
+      "การ์ดปาร์ตี้และตัวละคร",
+      "การ์ดมอนสเตอร์และดันเจียน",
+      "การ์ดวัตถุดิบและเมนูอาหาร",
+      "ลูกเต๋าและโทเคน"
+    ],
+    "setup": "จัดกองการ์ดดันเจียนและมอนสเตอร์ แจกทีมตัวละครและเสบียงเริ่มต้นให้ผู้เล่นแต่ละคน",
+    "rules": "เปิดการ์ดสำรวจดันเจียน เลือกต่อสู้หรือหลบเลี่ยง นำซากมอนสเตอร์มาปรุงอาหารตามสูตรเพื่อเพิ่มพลังให้ทีมและสะสมคะแนน",
+    "win": "ผู้เล่นที่พิชิตดันเจียนหรือมีคะแนนรวมจากการผจญภัยและเมนูอาหารมากที่สุดเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=PEMdpocOroM",
+    "infoSource": "Siam Board Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG009",
     "name": "วัตถุปิ้งย่าง BARBECUBES",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "วัตถุปิ้งย่าง บาร์บีคิวบ์",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "8+",
+    "desc": "เกมคีบและเรียงชิ้นส่วนอาหารปิ้งย่างบนเตาในกล่องเหล็ก ใช้ความนิ่งและมือที่แม่นยำ",
+    "components": [
+      "กล่องเหล็กเตาปิ้งย่าง",
+      "ที่คีบ",
+      "ชิ้นไม้อาหารปิ้งย่าง",
+      "การ์ดคำสั่ง"
+    ],
+    "setup": "เปิดกล่องเหล็กใช้เป็นเตาย่าง วางชิ้นส่วนอาหารไว้ข้างเตาและสับกองการ์ดคำสั่ง",
+    "rules": "จั่วการ์ดเพื่อดูวัตถุดิบที่ต้องใช้ แล้วใช้ที่คีบหยิบไปวางซ้อนบนเตาย่างโดยไม่ให้ชิ้นส่วนอื่นร่วงหล่น",
+    "win": "ผู้เล่นที่ทำตามการ์ดคำสั่งครบตามกำหนดหรือทำอาหารตกน้อยที่สุดเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=8mdkeUveXxM",
+    "infoSource": "Alley Cat Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG010",
     "name": "วัตถุไวไฟ TINDERBLOX",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "วัตถุไวไฟ ทินเดอร์บล็อกซ์",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "6+",
+    "desc": "เกมพกพาวางท่อนฟืนและถ่านไฟด้วยคีมคีบ สร้างกองไฟสามมิติให้สูงขึ้นโดยไม่ให้ถล่ม",
+    "components": [
+      "กล่องเหล็กแผ่นรองกองไฟ",
+      "คีมคีบ",
+      "ท่อนไม้ฟืนและก้อนถ่าน",
+      "การ์ดฟืน"
+    ],
+    "setup": "วางฐานกองไฟกลางโต๊ะ และเตรียมกองการ์ดพร้อมท่อนฟืนและถ่านไว้ใกล้ตัว",
+    "rules": "จั่วการ์ดแล้วใช้คีมคีบหยิบท่อนฟืนและก้อนถ่านมาวางซ้อนบนกองไฟตามรูปในการ์ด",
+    "win": "หากผู้เล่นคนใดทำกองไฟถล่มจะแพ้ทันที ผู้เล่นที่เหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=ETU8qEZgcl4",
+    "infoSource": "Alley Cat Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG011",
     "name": "วัตถุไวไฟ TINDERBLOX (กลางคืน)",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "วัตถุไวไฟ ทินเดอร์บล็อกซ์ (กลางคืน)",
+    "edition": "Night Edition",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "6+",
+    "desc": "ภาคกลางคืนของ Tinderblox เพิ่มลูกเล่นฟืนและกฎใหม่ที่ท้าทายความนิ่งยิ่งขึ้น สามารถเล่นเดี่ยวหรือรวมกับภาคหลักได้",
+    "components": [
+      "กล่องเหล็กฐานกองไฟ",
+      "คีมคีบ",
+      "ท่อนไม้และก้อนถ่านชุดกลางคืน",
+      "การ์ดฟืน"
+    ],
+    "setup": "ตั้งฐานกองไฟกลางวงและวางการ์ดชุดกลางคืนไว้ให้ทุกคนหยิบถึง",
+    "rules": "ผลัดกันจั่วการ์ดและใช้คีมคีบวางท่อนฟืนกับก้อนถ่านตามเงื่อนไขของการ์ดกลางคืนโดยห้ามทำไฟดับหรือพัง",
+    "win": "ผู้เล่นที่ไม่ทำกองไฟถล่มและอยู่รอดเป็นคนสุดท้ายเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=eJLuwSETJdI",
+    "infoSource": "Alley Cat Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG012",
     "name": "สปิริต แด๊ก!",
     "players": "4 - 8",
     "lo": 4,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "สปิริต แด๊ก!",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "45–60",
+    "minutes": 60,
+    "age": "18+",
+    "desc": "การ์ดเกมสายปาร์ตี้ภาพประกอบกวนๆ โดย จ๊อด 8ริ้ว จั่วการ์ดทำภารกิจ บลัฟ และแกล้งเพื่อนร่วมวง",
+    "components": [
+      "สำรับการ์ดคำสั่งและเหตุการณ์ Spirit Dak"
+    ],
+    "setup": "สับสำรับการ์ดให้เรียบร้อยแล้ววางคว่ำหน้าไว้กลางวง",
+    "rules": "ผู้เล่นผลัดกันจั่วการ์ดทีละใบ อ่านคำสั่งให้ทุกคนฟัง แล้วทำตามกติกาบนการ์ดใบนั้น",
+    "win": "เล่นต่อเนื่องเพื่อความสนุกในวงปาร์ตี้ หรือนับคะแนน/ผู้รอดตามกติกาที่ตกลงกัน",
+    "infoSource": "Spirit Dak / Lanlalen",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG013",
     "name": "ABRACA...WHAT? คาถา...อะไรนะ?",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "คาถา...อะไรนะ?",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "30",
+    "minutes": 30,
+    "age": "8+",
+    "desc": "เกมพ่อมดทายคาถาสุดป่วน คุณมองเห็นหินเวทมนตร์ของเพื่อนทุกคน แต่ไม่เห็นของตัวเอง ต้องเดาแล้วร่ายคาถาให้ถูก",
+    "components": [
+      "แท่นหินเวทมนตร์",
+      "ลูกเต๋า",
+      "การ์ดพลังชีวิตและโทเคนคะแนน"
+    ],
+    "setup": "สุ่มแท่นหินเวทมนตร์ให้ทุกคนคนละ 5 ชิ้นหันหน้าออกให้คนอื่นเห็น ส่วนที่เหลือคว่ำไว้เป็นกองลับ",
+    "rules": "ในเทิร์นของคุณ เลือกทายและร่ายคาถาจากหินที่คิดว่ามีอยู่ด้านหน้า หากมีจริงจะได้ใช้เอฟเฟกต์และร่ายต่อได้ แต่ถ้าทายผิดจะเสียพลังชีวิต",
+    "win": "ผู้เล่นที่สะสมแต้มจากการกำจัดคู่แข่งหรือร่ายคาถาจนหินหมดก่อนครบตามรอบที่กำหนดเป็นผู้ชนะ",
+    "infoSource": "Abraca...What? / Korea Boardgames",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG014",
     "name": "AI SPACE PUZZLE AI ไขปริศนา อวกาศ",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "AI ไขปริศนา อวกาศ",
+    "type": "ร่วมมือ",
+    "level": "กลาง",
+    "time": "20–30",
+    "minutes": 30,
+    "age": "8+",
+    "desc": "เกมร่วมมือไขปริศนาในยานอวกาศ ผู้เล่น 1 คนรับบท AI ที่ถูกรบกวนสัญญาณและต้องใบ้รหัสให้ลูกเรือแก้ก่อนเตาปฏิกรณ์ระเบิด",
+    "components": [
+      "กระดานสัญญาณ",
+      "การ์ดสถานการณ์",
+      "โทเคนคำใบ้และสัญลักษณ์"
+    ],
+    "setup": "เลือก 1 คนเป็น AI และคนอื่นเป็นลูกเรือ ตั้งค่าสถานการณ์เริ่มต้นตามภารกิจที่เลือก",
+    "rules": "AI ส่งสัญญาณรหัสแบบจำกัดผ่านสัญลักษณ์บนกระดาน ลูกเรือช่วยกันวิเคราะห์และตั้งค่าตำแหน่งให้ตรงกับรหัสลับของ AI",
+    "win": "ทีมชนะร่วมกันเมื่อไขรหัสครบตามภารกิจก่อนเวลาหรือจำนวนรอบหมดลง",
+    "infoSource": "Portal Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG015",
     "name": "AMON AMARTH : the great heathen army",
     "players": "2 - 4",
     "lo": 2,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "อะมอน อมาร์ธ: เดอะ เกรต ฮีเธน อาร์มี",
+    "type": "กลยุทธ์",
+    "level": "ยาก",
+    "time": "60–120",
+    "minutes": 120,
+    "age": "14+",
+    "desc": "เกมสงครามเชิงกลยุทธ์แบบ 2 ผู้เล่น จำลองการรุกรานอังกฤษของกองทัพไวกิงปะทะแองโกล-แซกซอน",
+    "components": [
+      "แผนที่เกาะอังกฤษ",
+      "หมากกองทัพและเรือ",
+      "การ์ดกลยุทธ์",
+      "ลูกเต๋าต่อสู้"
+    ],
+    "setup": "เลือกฝ่ายไวกิงหรือแองโกล-แซกซอน จัดวางกองทัพเริ่มต้นตามสถานการณ์ที่ระบุ",
+    "rules": "ผลัดกันใช้การ์ดสั่งการ เคลื่อนทัพ ยกพลขึ้นบก ยึดพื้นที่ และทอยลูกเต๋าตัดสินการรบ",
+    "win": "ฝ่ายที่บรรลุเป้าหมายยึดเมืองสำคัญหรือทำคะแนนตามเงื่อนไขของสถานการณ์ได้ก่อนเป็นผู้ชนะ",
+    "infoSource": "Amon Amarth Board Game",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG016",
     "name": "ARKHAM HORROR the card game อาถรรพ์แห่งอาร์คัม เดอะ การ์ดเกม",
     "players": "1 - 4",
     "lo": 1,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "อาถรรพ์แห่งอาร์คัม เดอะ การ์ดเกม",
+    "edition": "Core Set",
+    "type": "ร่วมมือ",
+    "level": "ยาก",
+    "time": "60–120",
+    "minutes": 90,
+    "age": "14+",
+    "desc": "เกมการ์ดร่วมมือแนวสืบสวนสยองขวัญจักรวาล Lovecraft รับบทนักสืบคลี่คลายคดีลึกลับและเอาชีวิตรอด",
+    "components": [
+      "การ์ดนักสืบและเด็คผู้เล่น",
+      "การ์ดสถานที่และเนื้อเรื่อง",
+      "โทเคนความโกลาหล เบาะแส และความเสียหาย"
+    ],
+    "setup": "เลือกนักสืบ จัดเด็คส่วนตัว เตรียมกระเป๋าโทเคนความโกลาหล และตั้งค่าการ์ดบทนำของเนื้อเรื่อง",
+    "rules": "ผลัดกันใช้ 3 แอ็กชันต่อรอบในการเดินทาง สืบเบาะแส ต่อสู้กับอสุรกาย จากนั้นจั่วการ์ดภัยคุกคามจากฝั่งตำนาน",
+    "win": "ร่วมมือกันไขปริศนาของบทนั้นให้สำเร็จก่อนที่ตัวนับหายนะจะเต็มหรือนักสืบหมดสติทั้งหมด",
+    "infoSource": "Fantasy Flight Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG017",
@@ -123,18 +415,50 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ยาก",
-    "desc": "วางแผนสร้างสวนสัตว์ จัดการทรัพยากรและสนับสนุนการอนุรักษ์",
+    "desc": "วางแผนสร้างสวนสัตว์สมัยใหม่ จัดการพื้นที่ กรงสัตว์ การ์ดผู้สนับสนุน และโครงการอนุรักษ์",
     "cover": "https://www.goedkopegezelschapsspellen.nl/files/images/8799.jpg",
     "minutes": 150,
     "time": "90–150",
-    "coverSource": "https://www.goedkopegezelschapsspellen.nl/nl/product/white-goblin-games-ark-nova---bordspel/"
+    "coverSource": "https://www.goedkopegezelschapsspellen.nl/nl/product/white-goblin-games-ark-nova---bordspel/",
+    "thaiName": "นาวาสรรพสัตว์",
+    "age": "14+",
+    "components": [
+      "กระดานสวนสัตว์ผู้เล่น",
+      "กระดานกลางและแทร็กอนุรักษ์",
+      "การ์ดสัตว์/ผู้สนับสนุน/โครงการ",
+      "ไทล์กรงและโทเคน"
+    ],
+    "setup": "รับกระดานสวนสัตว์ การ์ดแอ็กชัน 5 ใบเรียงช่อง 1–5 การ์ดเริ่มต้น และเงิน 25 เหรียญ",
+    "rules": "เลือกใช้การ์ดแอ็กชัน 1 ใบ (สร้างกรง, จั่วการ์ด, เลี้ยงสัตว์, สมาคม, ผู้สนับสนุน) ความแรงขึ้นอยู่กับช่องที่การ์ดอยู่ แล้ววนกลับไปช่อง 1",
+    "win": "เมื่อมีผู้เล่นทำคะแนนความน่าดึงดูดและอนุรักษ์มาบรรจบกัน จบรอบสุดท้ายแล้วใครมีผลต่างคะแนนมากที่สุดชนะ",
+    "infoSource": "Feuerland Spiele",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG018",
     "name": "ARK NOVA: MARINE WORLD นาวาสรรพสัตว์ อาณาจักรใต้สมุทร",
     "players": "1 - 4",
     "lo": 1,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "นาวาสรรพสัตว์: อาณาจักรใต้สมุทร",
+    "edition": "Expansion (ต้องใช้ภาคหลัก)",
+    "type": "กลยุทธ์",
+    "level": "ยาก",
+    "time": "90–150",
+    "minutes": 150,
+    "age": "14+",
+    "desc": "ภาคเสริมของ Ark Nova เพิ่มสัตว์ทะเล พิพิธภัณฑ์สัตว์น้ำ มหาวิทยาลัยใหม่ และการ์ดแอ็กชันแบบอสมมาตร",
+    "components": [
+      "การ์ดสัตว์ทะเลและผู้สนับสนุน",
+      "ไทล์พิพิธภัณฑ์สัตว์น้ำ",
+      "การ์ดแอ็กชันทางเลือก",
+      "โทเคนใหม่"
+    ],
+    "setup": "นำการ์ดและไทล์พิพิธภัณฑ์สัตว์น้ำผสมเข้ากับชุดหลัก Ark Nova และดราฟต์การ์ดแอ็กชันใหม่ตามคู่มือ",
+    "rules": "ใช้กติกาหลักของ Ark Nova ร่วมกับความสามารถเฉพาะของสัตว์ทะเล ระบบคลื่นหมุนเวียนการ์ด และโบนัสมหาวิทยาลัยใหม่",
+    "win": "ใช้เงื่อนไขจบเกมและนับคะแนนเช่นเดียวกับภาคหลัก Ark Nova",
+    "infoSource": "Feuerland Spiele",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG019",
@@ -144,10 +468,23 @@
     "hi": 10,
     "type": "จับโกหก",
     "level": "กลาง",
-    "desc": "แบ่งฝ่ายลับ เลือกทีมออกภารกิจ และสังเกตว่าใครกำลังบ่อนทำลายภารกิจ",
+    "desc": "แบ่งฝ่ายลับระหว่างอัศวินแห่งอาเธอร์กับสมุนมอร์เดร็ด จัดทีมทำภารกิจและจับผิดคนบ่อนทำลาย",
     "cover": "data:image/webp;base64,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",
     "minutes": 30,
-    "time": "30"
+    "time": "30",
+    "thaiName": "อวาลอน",
+    "age": "13+",
+    "components": [
+      "การ์ดตัวละครลับ",
+      "กระดานภารกิจ",
+      "การ์ดโหวตผ่าน/ล้มเหลว",
+      "โทเคนผู้นำทีม"
+    ],
+    "setup": "สุ่มแจกการ์ดฝ่ายดีและฝ่ายร้ายแบบลับ จากนั้นให้ฝ่ายร้าย (และเมอร์ลิน) ลืมตาดูพวกเดียวกันตามขั้นตอนเปิดเกม",
+    "rules": "ผู้นำเสนอชื่อทีมออกภารกิจ ทุกคนโหวตเห็นด้วยหรือไม่ หากทีมผ่านโหวต สมาชิกในทีมจะส่งการ์ดสำเร็จหรือล้มเหลวแบบลับ",
+    "win": "ฝ่ายดีชนะเมื่อทำภารกิจสำเร็จ 3 จาก 5 รอบ (และไม่โดนแอสซาซินสังหารเมอร์ลิน) ฝ่ายร้ายชนะเมื่อภารกิจล้มเหลว 3 รอบ",
+    "infoSource": "Indie Boards & Cards",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG020",
@@ -157,46 +494,141 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "เลือกกระเบื้องสีมาจัดลวดลายบนกระดานเพื่อสะสมคะแนน",
+    "desc": "หยิบกระเบื้องสีจากโรงงานกลางมาจัดเรียงลงกำแพงพระราชวัง เพื่อทำคะแนนจากแนวตั้ง แนวนอน และชุดสี",
     "cover": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN_Azul1_3d_box-700x700.jpg",
     "minutes": 45,
     "time": "30–45",
-    "coverSource": "https://www.nextmove-games.com/en/azul/azul-game/"
+    "coverSource": "https://www.nextmove-games.com/en/azul/azul-game/",
+    "thaiName": "อาซูล",
+    "age": "8+",
+    "components": [
+      "กระดานผู้เล่น 4 แผ่น",
+      "จานโรงงาน",
+      "กระเบื้องสี 100 ชิ้น",
+      "ถุงผ้าและโทเคนผู้เล่นคนแรก"
+    ],
+    "setup": "วางจานโรงงานตามจำนวนผู้เล่น สุ่มหยิบกระเบื้องสีวางจานละ 4 ชิ้น",
+    "rules": "ผลัดกันเลือกหยิบกระเบื้องสีเดียวกันทั้งหมดจาก 1 จาน (ที่เหลือปัดเข้ากลาง) แล้ววางลงแถวรอเพื่อนำไปติดกำแพงตอนจบเฟส",
+    "win": "เกมจบเมื่อมีคนเรียงกระเบื้องครบ 1 แนวนอนบนกำแพง นับคะแนนโบนัสแถว คอลัมน์ และชุดสี ใครสูงสุดชนะ",
+    "infoSource": "Next Move Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG021",
     "name": "BANG! THE DICE GAME",
     "players": "3 - 8",
     "lo": 3,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "แบง! เดอะ ไดซ์ เกม",
+    "type": "จับโกหก",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "8+",
+    "desc": "เวอร์ชันทอยลูกเต๋าของเกมคาวบอยชื่อดัง ลุ้นยิงปืน เติมพลัง และเดาว่าใครเป็นนายอำเภอ คนร้าย หรือผู้ทรยศ",
+    "components": [
+      "ลูกเต๋าพิเศษ 5 ลูก",
+      "การ์ดบทบาทและตัวละคร",
+      "โทเคนกระสุนและลูกธนู"
+    ],
+    "setup": "แจกการ์ดบทบาทลับ (นายอำเภอเปิดหน้า) แจกการ์ดตัวละครและกระสุนพลังชีวิตตามระบุ",
+    "rules": "ทอยลูกเต๋า 5 ลูก (ทอยซ้ำได้สูงสุด 2 ครั้ง ยกเว้นหน้าไดนาไมต์) เพื่อยิงคู่แข่ง ดื่มเบียร์เพิ่มเลือด หรือระวังลูกธนูอินเดียนแดง",
+    "win": "นายอำเภอและผู้ช่วยชนะเมื่อกำจัดโจรและผู้ทรยศหมด โจรชนะเมื่อนายอำเภอตาย ส่วนผู้ทรยศต้องเหลือรอดเป็นคนสุดท้าย",
+    "infoSource": "dV Giochi",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG022",
     "name": "BEE GATHERING PEARLS",
     "players": "2+",
     "lo": 2,
-    "hi": 999
+    "hi": 999,
+    "thaiName": "ผึ้งน้อยเก็บไข่มุก",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "4+",
+    "desc": "เกมฝึกทักษะมือและความไวสำหรับเด็กและครอบครัว ใช้แม่เหล็กหรืออุปกรณ์ช่วยเก็บรวบรวมไข่มุกสีเข้าฐานของตัวเอง",
+    "components": [
+      "ฐานกระดาน",
+      "ลูกปัดไข่มุกสี",
+      "อุปกรณ์เก็บไข่มุก"
+    ],
+    "setup": "เทลูกปัดไข่มุกไว้ตรงกลางฐานและแจกอุปกรณ์เก็บให้ผู้เล่นคนละชิ้น",
+    "rules": "เริ่มพร้อมกันหรือผลัดกันเก็บไข่มุกสีตามเป้าหมายที่กำหนดโดยไม่ให้ตกหล่น",
+    "win": "ผู้ที่เก็บไข่มุกได้ครบตามจำนวนหรือมากที่สุดเป็นผู้ชนะ",
+    "infoSource": "Children / Family Board Game Catalog",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG023",
     "name": "Betakkuma's FART & FURIUOS ตดทะลุนรก",
     "players": "2 - 8",
     "lo": 2,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "เบตาคุมะ ตดทะลุนรก",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "8+",
+    "desc": "เกมการ์ดปาร์ตี้สุดฮาธีมหมี Betakkuma แข่งกันเอาตัวรอดและแกล้งเพื่อนด้วยการ์ดเอฟเฟกต์สายป่วน",
+    "components": [
+      "สำรับการ์ด Betakkuma Fart & Furious",
+      "คู่มือกติกา"
+    ],
+    "setup": "สับสำรับและแจกการ์ดเริ่มต้นให้ผู้เล่นทุกคน",
+    "rules": "ผลัดกันเล่นการ์ดเพื่อป้องกันตัว โจมตี หรือป่วนผู้เล่นคนอื่นในวง",
+    "win": "ผู้เล่นที่ทำตามเงื่อนไขชนะหรือเหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
+    "infoSource": "Analog Games / Betakkuma",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG024",
     "name": "BIG GAME BINGO",
     "players": "2+",
     "lo": 2,
-    "hi": 999
+    "hi": 999,
+    "thaiName": "บิ๊กเกม บิงโก",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 20,
+    "age": "6+",
+    "desc": "เกมบิงโกคลาสสิกสำหรับเล่นเป็นกลุ่มใหญ่ สุ่มเรียกหมายเลขและลุ้นวางตัวมาร์คให้เรียงครบแถว",
+    "components": [
+      "การ์ดตารางบิงโก",
+      "ตัวเลขสุ่ม",
+      "เบี้ยวางช่อง"
+    ],
+    "setup": "แจกการ์ดบิงโกให้ผู้เล่นคนละ 1 แผ่น พร้อมเบี้ยสำหรับวางช่องตัวเลข",
+    "rules": "ผู้ดำเนินเกมสุ่มเรียกตัวเลขทีละตัว ผู้เล่นที่มีเลขตรงกันให้วางเบี้ยลงในช่องนั้น",
+    "win": "ผู้ที่เรียงเบี้ยครบแถวแนวนอน แนวตั้ง หรือแนวทแยงตามกติกาและตะโกน “บิงโก!” ก่อนเป็นผู้ชนะ",
+    "infoSource": "Standard Bingo Rules",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG025",
     "name": "BLACK STORIES เรื่องสยองสองบรรทัด ปฐมบท",
     "players": "2+",
     "lo": 2,
-    "hi": 999
+    "hi": 999,
+    "thaiName": "เรื่องสยองสองบรรทัด ปฐมบท",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "20",
+    "minutes": 20,
+    "age": "12+",
+    "desc": "เกมทายปริศนาคดีสยอง 1 คนอ่านโจทย์สั้นๆ และรู้เฉลย ส่วนคนอื่นต้องช่วยกันถามคำถามที่ตอบได้แค่ “ใช่ / ไม่ใช่” เพื่อไขความจริง",
+    "components": [
+      "การ์ดปริศนา 50 ใบ (ด้านหน้าเป็นโจทย์ ด้านหลังเป็นเฉลย)"
+    ],
+    "setup": "เลือก 1 คนเป็นผู้อ่านปริศนา หยิบการ์ด 1 ใบอ่านโจทย์ให้ทุกคนฟังโดยห้ามเปิดเผยคำเฉลยด้านหลัง",
+    "rules": "ผู้เล่นคนอื่นช่วยกันตั้งคำถามปลายปิด ผู้อ่านตอบได้เพียง “ใช่”, “ไม่ใช่” หรือ “ไม่เกี่ยวข้อง” จนกว่าจะปะติดปะต่อเรื่องราวได้",
+    "win": "เกมจบเมื่อผู้เล่นร่วมกันไขความจริงเบื้องหลังปริศนาได้ครบถ้วน",
+    "infoSource": "Moses. Verlag",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG026",

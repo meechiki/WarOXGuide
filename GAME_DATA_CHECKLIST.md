@@ -4,18 +4,20 @@ Audited from `data/games.json` on 2026-12-21.
 
 ## Summary Metrics
 - Total Stable Game IDs: **204 / 204**
+- Thai Name (`thaiName`): **25 / 204**
+- Recommended Age (`age`): **25 / 204**
 - Cover Image URL (`cover`): **6 / 204**
-- Category (`type`): **20 / 204**
-- Difficulty (`level`): **20 / 204**
-- Description (`desc`): **20 / 204**
-- Play Time (`time` / `minutes`): **7 / 204**
-- Setup Instructions (`setup`): **2 / 204**
-- How to Play (`rules`): **4 / 204**
-- Winning Conditions (`win`): **4 / 204**
-- Tutorial Video URL (`videoUrl`): **0 / 204**
+- Category (`type`): **42 / 204**
+- Difficulty (`level`): **42 / 204**
+- Description (`desc`): **42 / 204**
+- Play Time (`time` / `minutes`): **29 / 204**
+- Setup Instructions (`setup`): **27 / 204**
+- How to Play (`rules`): **29 / 204**
+- Winning Conditions (`win`): **29 / 204**
+- Tutorial Video URL (`videoUrl`): **10 / 204**
 
 ## Batch Plan (204 Games)
-- [ ] Batch A: `BG001`–`BG025` (Audit & enrich metadata, Thai/EN names, verified cover images, Thai rules, video URLs)
+- [x] Batch A: `BG001`–`BG025` (Metadata, Thai/EN names, age, time, components, setup, rules, win, and 10 oEmbed-verified video URLs; cover images pending for 20/25)
 - [ ] Batch B: `BG026`–`BG050`
 - [ ] Batch C: `BG051`–`BG075`
 - [ ] Batch D: `BG076`–`BG100`
