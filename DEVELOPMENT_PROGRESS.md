@@ -6,10 +6,10 @@ Last Updated: 2026-12-21
 
 | Phase / Area | Progress | Status | Notes |
 | --- | --- | --- | --- |
-| Overall Progress | 64% | In Progress | Batch 4 complete (`BG026`–`BG050` metadata, rules & verified videos) |
+| Overall Progress | 68% | In Progress | Batch 5 complete (`BG051`–`BG075` metadata, rules & verified videos) |
 | Phase 1: Homepage | 100% | Done | Warm Ivory & Gold design lock, real photo hero, Lucide icons, 3-tab bottom nav |
 | Phase 2: Game Library | 100% | Done | 2-col mobile grid, Thai/EN search, category chips with real counts, collapsible filters |
-| Phase 3: Game Database | 28% | In Progress | Batches A–B (`BG001`–`BG050`) metadata & Thai rules complete; `BG051`–`BG204` next |
+| Phase 3: Game Database | 38% | In Progress | Batches A–C (`BG001`–`BG075`) metadata & Thai rules complete; `BG076`–`BG204` next |
 | Phase 4: Game Detail | 90% | In Progress | Responsive overview, 4 stats, accordion sections, video CTA |
 | Phase 5: Recommendation | 90% | In Progress | Instant filtering (players, type, duration, level) + filter-adjustment hint |
 | Phase 6: QR Code System | 100% | Done | `/qr` route: search, PNG/SVG download, single & batch print, editable Production Base URL |
@@ -19,9 +19,9 @@ Last Updated: 2026-12-21
 ## Game Data Coverage (from `data/games.json`)
 - **รายชื่อเกม**: `204/204` (`BG001`–`BG204`)
 - **รูปหน้ากล่อง (Cover)**: `6/204`
-- **ข้อมูลเกม (Type / Level / Desc)**: `63/204`
-- **ระยะเวลาเล่น (Time / Minutes)**: `53/204`
-- **วิธีเตรียมเกม (Setup)**: `51/204`
-- **วิธีเล่น & เงื่อนไขชนะ (Rules / Win)**: `53/204`
-- **คลิปสอนเล่น (Video URL)**: `26/204`
+- **ข้อมูลเกม (Type / Level / Desc)**: `86/204`
+- **ระยะเวลาเล่น (Time / Minutes)**: `78/204`
+- **วิธีเตรียมเกม (Setup)**: `76/204`
+- **วิธีเล่น & เงื่อนไขชนะ (Rules / Win)**: `78/204`
+- **คลิปสอนเล่น (Video URL)**: `42/204`
 - **QR Code (React PNG/SVG Export)**: `204/204` (Generated dynamically for all 204 IDs at `/qr/`)
