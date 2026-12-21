@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
+import SmartFinder from './SmartFinder';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
 const UNCATEGORIZED = 'ยังไม่ระบุประเภท';
@@ -156,23 +157,6 @@ export default function Guide({ games }: { games: Game[] }) {
           (!level || game.level === level)
       ),
     [visibleGames, search, num, type, duration, level]
-  );
-
-  const recommendedGames = useMemo(
-    () =>
-      visibleGames.filter((g) => {
-        const matchPlayers =
-          !num ||
-          (num === '7'
-            ? g.hi >= 7
-            : g.lo <= Number(num) + (num === '2' ? 0 : 1) && g.hi >= Number(num));
-        const matchType = !type || categoryOf(g) === type;
-        const matchDuration =
-          !duration || (g.minutes != null && g.minutes <= Number(duration));
-        const matchLevel = !level || g.level === level;
-        return matchPlayers && matchType && matchDuration && matchLevel;
-      }),
-    [visibleGames, num, type, duration, level]
   );
 
   const selectedGame = visibleGames.find((g) => g.id === id);
@@ -564,149 +548,7 @@ export default function Guide({ games }: { games: Game[] }) {
             </div>
           ))}
 
-        {/* PHASE 5: INSTANT RECOMMENDATION */}
-        {page === 'quiz' && (
-          <section>
-            <div className="flex items-start gap-2.5 mb-3">
-              <span className="mt-0.5 p-2 rounded-xl bg-[#FFE4A3]/60 text-[#503520] shrink-0">
-                <Sparkles className="w-5 h-5" />
-              </span>
-              <div>
-                <h1 className="text-[22px] sm:text-[26px] font-extrabold text-[#503520] leading-tight">
-                  แนะนำเกมตามสไตล์คุณ
-                </h1>
-                <p className="text-[13px] text-[#79532E] mt-0.5">
-                  เลือกเงื่อนไขด้านล่างเพื่อดูเกมในร้าน WAROX ที่เหมาะกับกลุ่มของคุณทันที
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#EFE6D8] p-4 mb-4 space-y-4 shadow-xs">
-              <div>
-                <h2 className="text-[13px] font-bold text-[#79532E] mb-2">จำนวนผู้เล่น</h2>
-                <div className="grid grid-cols-4 gap-2">
-                  {[
-                    ['2', '2 คน'],
-                    ['3', '3–4 คน'],
-                    ['5', '5–6 คน'],
-                    ['7', '7+ คน'],
-                  ].map(([v, label]) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => setNum(num === v ? '' : v)}
-                      className={`py-2 px-2 rounded-xl text-[13px] font-semibold border transition cursor-pointer ${
-                        num === v
-                          ? 'bg-[#503520] text-white border-[#503520]'
-                          : 'bg-[#FAF6EE] text-[#503520] border-[#E5D8C8]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-[13px] font-bold text-[#79532E] mb-2">ประเภทเกม</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {CORE_TYPES.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setType(type === t ? '' : t)}
-                      className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-[13px] font-semibold border transition cursor-pointer ${
-                        type === t
-                          ? 'bg-[#503520] text-white border-[#503520]'
-                          : 'bg-[#FAF6EE] text-[#503520] border-[#E5D8C8]'
-                      }`}
-                    >
-                      <CategoryIcon category={t} />
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <h2 className="text-[13px] font-bold text-[#79532E] mb-2">ระยะเวลาเล่น</h2>
-                  <select
-                    aria-label="ระยะเวลาเล่น"
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className="w-full h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                  >
-                    <option value="">ไม่จำกัดเวลา</option>
-                    {DURATIONS.map((m) => (
-                      <option key={m} value={m}>
-                        ไม่เกิน {m} นาที
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <h2 className="text-[13px] font-bold text-[#79532E] mb-2">ระดับความยาก</h2>
-                  <select
-                    aria-label="ระดับความยาก"
-                    value={level}
-                    onChange={(e) => setLevel(e.target.value)}
-                    className="w-full h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                  >
-                    <option value="">ทุกระดับ</option>
-                    {LEVELS.map((lv) => (
-                      <option key={lv} value={lv}>
-                        {lv}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-[15px] font-bold text-[#503520]">
-                เกมที่แนะนำ ({recommendedGames.length})
-              </h2>
-              {(num || type || duration || level) && (
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#79532E] hover:text-[#503520] cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  ล้างตัวเลือก
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {recommendedGames.map((g) => (
-                <GameCard key={g.id} game={g} onOpen={() => openGame(g)} />
-              ))}
-            </div>
-
-            {!recommendedGames.length && (
-              <div className="mt-4 bg-white rounded-2xl border border-[#EFE6D8] p-5 text-center">
-                <p className="font-bold text-[#503520] mb-1">
-                  ยังไม่มีเกมที่ตรงกับทุกเงื่อนไขพร้อมกัน
-                </p>
-                <p className="text-[13px] text-[#79532E] mb-3">
-                  แนะนำให้ลองลดจำนวนตัวกรอง เช่น เลือกเฉพาะจำนวนผู้เล่น หรือขยายระยะเวลาเล่นให้นานขึ้น
-                </p>
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#503520] text-white text-sm font-semibold cursor-pointer"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  เริ่มเลือกใหม่
-                </button>
-              </div>
-            )}
-          </section>
-        )}
+        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} />}
       </main>
 
       {/* Fixed 3-item Bottom Navigation */}
