@@ -78,7 +78,7 @@ export default function Guide({ games }: { games: Game[] }) {
         setId(gameParam.toUpperCase());
         setPage('detail');
       } else {
-        setPage('home');
+        setPage(u.searchParams.get('view') === 'library' ? 'library' : 'home');
       }
     };
     syncRoute();
@@ -89,6 +89,7 @@ export default function Guide({ games }: { games: Game[] }) {
   function updateUrl(gameId?: string) {
     const u = new URL(location.href);
     u.searchParams.delete('qr');
+    u.searchParams.delete('view');
     u.hash = '';
     if (gameId) u.searchParams.set('game', gameId);
     else u.searchParams.delete('game');
@@ -480,6 +481,7 @@ export default function Guide({ games }: { games: Game[] }) {
         {page === 'detail' &&
           (selectedGame ? (
             <GameDetail
+              key={selectedGame.id}
               game={selectedGame}
               requiredGame={visibleGames.find((game) => game.id === selectedGame.requiresGameId)}
               onBack={() => go('library')}

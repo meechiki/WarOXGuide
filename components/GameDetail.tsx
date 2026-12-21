@@ -17,15 +17,22 @@ import {
 } from 'lucide-react';
 import type { Game } from './GameCard';
 
+type GameDetailProps = {
+  game: Game;
+  requiredGame?: Game;
+} & (
+  | { onBack: () => void; backHref?: never }
+  | { onBack?: never; backHref: string }
+);
+
+const backClass = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E5D8C8] text-[#503520] text-sm font-semibold shadow-xs hover:bg-[#FAF6EE] transition cursor-pointer";
+
 export default function GameDetail({
   game: g,
   requiredGame,
   onBack,
-}: {
-  game: Game;
-  requiredGame?: Game;
-  onBack: () => void;
-}) {
+  backHref,
+}: GameDetailProps) {
   const [failed, setFailed] = useState(false);
   const sourceUrl = g.infoSource?.startsWith('https://') ? g.infoSource : undefined;
 
@@ -65,14 +72,17 @@ export default function GameDetail({
   return (
     <article className="space-y-4">
       <div className="flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E5D8C8] text-[#503520] text-sm font-semibold shadow-xs hover:bg-[#FAF6EE] transition cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          กลับคลังเกม
-        </button>
+        {backHref ? (
+          <a href={backHref} className={backClass}>
+            <ChevronLeft className="w-4 h-4" />
+            กลับคลังเกม
+          </a>
+        ) : (
+          <button type="button" onClick={onBack} className={backClass}>
+            <ChevronLeft className="w-4 h-4" />
+            กลับคลังเกม
+          </button>
+        )}
         <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FFE4A3]/70 text-[#503520]">
           {g.id}
         </span>

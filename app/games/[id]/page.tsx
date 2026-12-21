@@ -1,7 +1,33 @@
-import games from '../../../data/games.json';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import type { Game } from '../../../components/GameCard';
+import DirectGameDetail from '../../../components/DirectGameDetail';
+import games from '../../../data/games.json';
+
 export const dynamicParams = false;
-export function generateStaticParams(){return games.map(g=>({id:g.id}));}
-export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const {id}=await params;const g=games.find(g=>g.id===id);return {title:g?.name??'WAROX'};}
-export default async function Game({params}:{params:Promise<{id:string}>}){const {id}=await params;const g=games.find(g=>g.id===id);if(!g)notFound();return <main className="mx-auto max-w-lg p-5"><a href={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/"}>WAROX</a><h1>{g.name}</h1><p>จำนวนผู้เล่น {g.players} คน</p><p>{g.desc??'รายละเอียดอยู่ระหว่างจัดทำ'}</p><a className="gold" href={(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/?game='+g.id}>เปิดคู่มือเกม</a></main>}
+
+const catalog: Game[] = games;
+const visibleGames = catalog.filter((game) => !game.hidden);
+
+export function generateStaticParams() {
+  return visibleGames.map((game) => ({ id: game.id }));
+}
+
+type GamePageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
+  const { id } = await params;
+  const game = visibleGames.find((entry) => entry.id === id);
+  return { title: game?.name ?? 'WAROX' };
+}
+
+export default async function GamePage({ params }: GamePageProps) {
+  const { id } = await params;
+  const game = visibleGames.find((entry) => entry.id === id);
+  if (!game) notFound();
+
+  const requiredGame = visibleGames.find((entry) => entry.id === game.requiresGameId);
+  return <DirectGameDetail id={id} baseline={requiredGame ? [game, requiredGame] : [game]} />;
+}
