@@ -635,49 +635,173 @@
     "name": "BLACK STORIES EPIC FAIL เรื่องสยองสองบรรทัด ภาค สุดพัง",
     "players": "2+",
     "lo": 2,
-    "hi": 999
+    "hi": 999,
+    "thaiName": "เรื่องสยองสองบรรทัด ภาค สุดพัง",
+    "edition": "Epic Fail",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "20",
+    "minutes": 20,
+    "age": "12+",
+    "desc": "ภาคเสริมธีมเหตุการณ์สุดพังและเรื่องราวชวนอึ้งในชุด Black Stories ทายความจริงจากคำถาม ใช่ / ไม่ใช่",
+    "components": [
+      "การ์ดปริศนา 50 ใบ (โจทย์และเฉลย)"
+    ],
+    "setup": "เลือกผู้อ่าน 1 คน หยิบการ์ด 1 ใบอ่านโจทย์หน้าการ์ดให้ทุกคนฟังโดยไม่เปิดเผยเฉลย",
+    "rules": "ผู้เล่นคนอื่นช่วยกันตั้งคำถามปลายปิดให้ผู้อ่านตอบ “ใช่”, “ไม่ใช่” หรือ “ไม่เกี่ยวข้อง” เพื่อปะติดปะต่อเรื่องราว",
+    "win": "ผู้เล่นร่วมกันไขความจริงเบื้องหลังเหตุการณ์ได้ครบถ้วนถือว่าจบปริศนา",
+    "infoSource": "Moses. Verlag",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG027",
     "name": "BOMB BUSTER บอมบ์ บัสเตอร์",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "บอมบ์ บัสเตอร์",
+    "type": "ร่วมมือ",
+    "level": "กลาง",
+    "time": "20–30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมร่วมมือกู้ระเบิดสุดลุ้น ผู้เล่นต้องสื่อสารและคาดเดาตัวเลขสายไฟเพื่อตัดสายให้ถูกคู่ก่อนระเบิดทำงาน",
+    "components": [
+      "แท่นวางสายไฟและไทล์สายไฟ",
+      "การ์ดตัวละครและอุปกรณ์",
+      "กระดานชนวนระเบิดและโทเคน"
+    ],
+    "setup": "เลือกภารกิจ แจกไทล์สายไฟวางเรียงบนแท่นส่วนตัวจากน้อยไปมาก และตั้งค่าตัวนับความผิดพลาด",
+    "rules": "ในเทิร์นของคุณ เลือกชี้สายไฟของเพื่อน 1 เส้นที่คิดว่าเป็นตัวเลขเดียวกับสายไฟในแท่นของคุณ หากทายถูกให้ตัดออกทั้งคู่ หากผิดตัวนับระเบิดจะขยับขึ้น",
+    "win": "ทีมชนะร่วมกันเมื่อตัดสายไฟทั้งหมดได้สำเร็จก่อนตัวนับระเบิดถึงขีดสุด",
+    "videoUrl": "https://www.youtube.com/watch?v=QlVaZABu0tY",
+    "infoSource": "Cocktail Games / STAYgo",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG028",
     "name": "BRASS: BERMINGHAM",
     "players": "2 - 4",
     "lo": 2,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "บราส: เบอร์มิงแฮม",
+    "type": "กลยุทธ์",
+    "level": "ยาก",
+    "time": "60–120",
+    "minutes": 120,
+    "age": "14+",
+    "desc": "เกมวางแผนเศรษฐกิจยุคปฏิวัติอุตสาหกรรม สร้างเครือข่ายคลองและรางรถไฟ พัฒนาโรงงาน และส่งขายสินค้า",
+    "components": [
+      "กระดานแผนที่เบอร์มิงแฮม",
+      "กระดานผู้เล่นและไทล์โรงงาน",
+      "การ์ดสถานที่และอุตสาหกรรม",
+      "โทเคนถ่านหิน เหล็ก เบียร์ และเงิน"
+    ],
+    "setup": "วางตลาดทรัพยากรและไทล์ผู้ค้า แจกการ์ดคนละ 8 ใบ เงินเริ่มต้น 17 ปอนด์ และจัดเรียงไทล์อุตสาหกรรมบนกระดานส่วนตัว",
+    "rules": "เล่น 2 ยุค (ยุคคลอง และยุครถไฟ) ในแต่ละเทิร์นใช้การ์ด 2 ใบเพื่อทำแอ็กชัน เช่น สร้างโรงงาน สร้างเส้นทาง พัฒนาเทคโนโลยี ขายสินค้า หรือกู้เงิน",
+    "win": "จบยุครถไฟนับคะแนนรวมจากเครือข่ายเส้นทางและโรงงานที่พลิกหน้าแล้ว ใครคะแนนสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=feHGwLw57Gs",
+    "infoSource": "Roxley Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG029",
     "name": "BREAD & BEER ขนมปัง & ถังเบียร์",
     "players": "2",
     "lo": 2,
-    "hi": 2
+    "hi": 2,
+    "thaiName": "ขนมปัง & ถังเบียร์",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "30–45",
+    "minutes": 45,
+    "age": "10+",
+    "desc": "เกมดวล 2 คน แข่งกันบริหารหมู่บ้านคู่แข่ง ผลิตทั้งขนมปังและเบียร์ตลอด 6 ปีอุดมสมบูรณ์และปีแล้ง",
+    "components": [
+      "กระดานหมู่บ้าน",
+      "การ์ดวัตถุดิบ/สูตร/อัปเกรด",
+      "โทเคนข้าวสาลี ข้าวบาร์เลย์ น้ำ ฮอปส์ ขนมปัง และเบียร์"
+    ],
+    "setup": "วางกระดานกลาง เตรียมทรัพยากรในโกดัง และแจกการ์ดเริ่มต้นคนละ 5 ใบ",
+    "rules": "สลับกันเล่น 6 รอบ (ปีอุดมสมบูรณ์สลับปีแล้ง) ใช้การ์ดเพื่อเก็บเกี่ยวทรัพยากร อบขนมปัง/ต้มเบียร์ หรืออัปเกรดหมู่บ้าน",
+    "win": "หลังจบปีที่ 6 คะแนนของคุณจะเท่ากับค่าที่ “ต่ำกว่า” ระหว่างคะแนนขนมปังกับคะแนนเบียร์ ใครสูงกว่าชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=oLiEaNL9RI8",
+    "infoSource": "Deep Print Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG030",
     "name": "BRICK LIKE THIS! บริค ไลก์ ดิส",
     "players": "2 - 8",
     "lo": 2,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "บริค ไลก์ ดิส",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "7+",
+    "desc": "เกมปาร์ตี้ตัวต่อเลโก้จับคู่ 2 คน คนหนึ่งถือแบบแล้วบอกใบ้ อีกคนต้องต่อตัวต่อตามคำบอกให้ไวที่สุด",
+    "components": [
+      "ตัวต่อ LEGO",
+      "การ์ดแบบจำลอง",
+      "การ์ดท้าทายและนาฬิกาทราย"
+    ],
+    "setup": "จับคู่ทีมละ 2 คน แบ่งหน้าที่เป็น “คนบอก” กับ “คนต่อ” และวางตัวต่อไว้ตรงกลาง",
+    "rules": "คนบอกจั่วการ์ดแบบจำลองแล้วอธิบายด้วยคำพูดเท่านั้น (ห้ามชี้หรือจับตัวต่อ) ให้คนต่อประกอบให้ตรงแบบก่อนหมดเวลา",
+    "win": "ทีมที่สะสมคะแนนจากการต่อแบบสำเร็จมากที่สุดหลังจบรอบที่กำหนดเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=fnMlFF3nlFo",
+    "infoSource": "Dotted Games / Asmodee",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG031",
     "name": "Bristol 1350",
     "players": "1 - 9",
     "lo": 1,
-    "hi": 9
+    "hi": 9,
+    "thaiName": "บริสตอล 1350",
+    "type": "จับโกหก",
+    "level": "กลาง",
+    "time": "20–40",
+    "minutes": 40,
+    "age": "13+",
+    "desc": "เกมรถม้าหนีโรคระบาดปี 1350 ผู้เล่นต้องรีบขึ้นรถม้าออกจากเมืองให้ได้โดยไม่ติดเชื้อจากเพื่อนร่วมทางที่อาจป่วยอยู่",
+    "components": [
+      "เสื่อกระดานรถม้า",
+      "หมากรถม้าและตัวละคร",
+      "การ์ดอาการป่วยและแอปเปิล",
+      "ลูกเต๋า"
+    ],
+    "setup": "วางรถม้า 3 คันเรียงต่อกัน สุ่มแจกการ์ดอาการป่วยแบบลับให้ผู้เล่นทุกคน และวางหมากตัวละครบนรถม้า",
+    "rules": "ในเทิร์นของคุณ เลือกทอยลูกเต๋าเพื่อขยับรถม้า สับเปลี่ยนที่นั่ง หรือใช้การ์ดไอเทมและแลกการ์ดอาการป่วย",
+    "win": "ผู้เล่นที่ไม่ได้ติดเชื้อและพาตัวเองบนรถม้าเข้าเส้นชัยได้ก่อนเป็นผู้ชนะ (หากติดเชื้อหมด ทุกคนแพ้หรือผู้ติดเชื้อชนะตามเงื่อนไข)",
+    "videoUrl": "https://www.youtube.com/watch?v=Bh8cERTD_6Y",
+    "infoSource": "Facade Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG032",
     "name": "BUILDER OF BABEL",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "บิลเดอร์ ออฟ บาเบล",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "30–45",
+    "minutes": 45,
+    "age": "10+",
+    "desc": "แข่งขันกันสร้างหอคอยบาเบลให้สูงเสียดฟ้า บริหารการ์ดก่อสร้างและร่วมมือหรือขัดขวางคู่แข่งเพื่อทำคะแนนสูงสุด",
+    "components": [
+      "การ์ดหอคอยและสิ่งก่อสร้าง",
+      "โทเคนคะแนนและทรัพยากร"
+    ],
+    "setup": "สับกองการ์ดก่อสร้าง แจกการ์ดเริ่มต้นให้ผู้เล่นทุกคนเท่ากันและวางพื้นที่ก่อสร้างกลางโต๊ะ",
+    "rules": "ผลัดกันเล่นการ์ดเพื่อต่อเติมชั้นหอคอย ใช้ความสามารถพิเศษของชั้นต่าง ๆ หรือทำลายจังหวะของคู่แข่ง",
+    "win": "เมื่อหอคอยสร้างครบตามเงื่อนไขหรือกองการ์ดหมด ผู้เล่นที่มีคะแนนรวมสูงสุดเป็นผู้ชนะ",
+    "infoSource": "Builders of Babel Rules",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG033",
@@ -687,7 +811,22 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "จัดชิ้นผ้าตามสีและลวดลายเพื่อทำเงื่อนไขคะแนน"
+    "desc": "เกมต่อผ้าห่มแสนน่ารัก หยิบแผ่นผ้าสีและลวดลายมาวางบนกระดานเพื่อดึงดูดน้องแมวและเย็บกระดุมให้ครบสี",
+    "thaiName": "คาลิโก้",
+    "time": "30–45",
+    "minutes": 45,
+    "age": "10+",
+    "components": [
+      "กระดานผ้าห่ม 4 แผ่น",
+      "ไทล์ผ้าลวดลายและสี",
+      "ไทล์แบบร่างและโทเคนแมว/กระดุม"
+    ],
+    "setup": "รับกระดานผ้าห่ม ไทล์แบบร่าง 3 ชิ้น และไทล์ผ้าเริ่มต้นบนมือ 2 ชิ้น พร้อมสุ่มแมว 3 ตัวไว้กลางโต๊ะ",
+    "rules": "ในแต่ละเทิร์น วางไทล์ผ้า 1 ชิ้นลงบนกระดานของคุณ จากนั้นหยิบไทล์ใหม่จากตลาด 1 ชิ้น",
+    "win": "เมื่อวางครบทุกช่องบนกระดาน นับคะแนนจากไทล์แบบร่าง แมวที่ดึงดูดได้ และกระดุมสี ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=OtFx0ceevXE",
+    "infoSource": "Flatout Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG034",
@@ -697,28 +836,99 @@
     "hi": 8,
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "ทายผลการแข่งขันอูฐและเลือกจังหวะเดิมพันเพื่อสะสมเงิน"
+    "desc": "เกมทายผลแข่งอูฐสุดป่วน อูฐขี่คอกันได้และอาจมีอูฐบ้าวิ่งย้อนศร วางเดิมพันให้แม่นแล้วรวยที่สุด",
+    "thaiName": "คาเมลอัพ",
+    "time": "30",
+    "minutes": 30,
+    "age": "8+",
+    "components": [
+      "กระดานสนามแข่ง",
+      "พีระมิดทอยเต๋า",
+      "อูฐไม้ 7 ตัว",
+      "การ์ดเดิมพันและเหรียญ"
+    ],
+    "setup": "วางอูฐ 5 สีในจุดเริ่มต้นตามผลทอยเต๋า แจกเงินเริ่มต้นและการ์ดเดิมพันให้ผู้เล่นทุกคน",
+    "rules": "ผลัดกันเลือกทำ 1 อย่าง: หยิบใบเดิมพันรอบนั้น, ทอยเต๋าจากพีระมิดเพื่อเดินอูฐ, วางไทล์ทะเลทราย หรือทายแชมป์/บ๊วยของเกม",
+    "win": "เมื่ออูฐตัวแรกเข้าเส้นชัย นับเงินรางวัลจากการ์ดทายผลทั้งหมด ใครรวยที่สุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=_zwQt80cIFM",
+    "infoSource": "Pretzel Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG035",
     "name": "CANVAS แคนวาส",
     "players": "1 - 5",
     "lo": 1,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "แคนวาส",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "30",
+    "minutes": 30,
+    "age": "14+",
+    "desc": "เกมสะสมการ์ดภาพใสมาซ้อนทับกันเป็นงานศิลปะ เพื่อจัดองค์ประกอบไอคอนให้ตรงตามเงื่อนไขคะแนน",
+    "components": [
+      "การ์ดภาพใสพร้อมซอง",
+      "การ์ดเป้าหมายคะแนน",
+      "โทเคนแรงบันดาลใจและริบบิ้นคะแนน"
+    ],
+    "setup": "เปิดการ์ดภาพใส 5 ใบเรียงแถวบนเสื่อผ้า สุ่มการ์ดเป้าหมาย 4 ใบ และแจกโทเคนแรงบันดาลใจคนละ 4 ชิ้น",
+    "rules": "เลือกรับการ์ดภาพใส 1 ใบ (ใช้โทเคนวางข้ามใบที่ไม่เอา) หรือนำการ์ดภาพใส 3 ใบมาซ้อนกันเพื่อสร้างภาพวาดรับริบบิ้นคะแนน",
+    "win": "เมื่อทุกคนสร้างภาพวาดครบคนละ 3 ภาพ นับคะแนนจากริบบิ้นทั้งหมด ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=i25Yd36gOoQ",
+    "infoSource": "Road To Infamy Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG036",
     "name": "CAPTAIN FLIP พลิกชะตาล่าสมบัติ",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "พลิกชะตาล่าสมบัติ",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "20",
+    "minutes": 20,
+    "age": "8+",
+    "desc": "เกมโจรสลัดลุ้นดวง จั่วไทล์ลูกเรือจากถุงแล้วตัดสินใจว่าจะเก็บหน้านี้หรือพลิกไปอีกด้านเพื่อจัดวางลงบนเรือ",
+    "components": [
+      "กระดานเรือโจรสลัด",
+      "ไทล์ตัวละครสองหน้า",
+      "เหรียญทองและแผนที่สมบัติ"
+    ],
+    "setup": "แจกกระดานเรือให้ผู้เล่นคนละ 1 แผ่น วางไทล์ตัวละครทั้งหมดลงในถุงผ้า",
+    "rules": "จั่วไทล์ 1 ชิ้นจากถุง หากไม่พอใจสามารถพลิกดูอีกด้านได้ 1 ครั้ง (แต่ต้องใช้ด้านนั้นทันที) แล้ววางลงในคอลัมน์บนเรือ",
+    "win": "เมื่อมีผู้เล่นเติมไทล์เต็ม 4 คอลัมน์ จบรอบแล้วนับคะแนนเหรียญและความสามารถลูกเรือ ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=fYdzvJH-V4A",
+    "infoSource": "PlayPunk / Tower Tactic Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG037",
     "name": "CARTOGRAPHERS นักเขียนแผนที่แห่งนาลอส",
     "players": "1 - 100",
     "lo": 1,
-    "hi": 100
+    "hi": 100,
+    "thaiName": "นักเขียนแผนที่แห่งนาลอส",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "30–45",
+    "minutes": 45,
+    "age": "10+",
+    "desc": "เกม Flip & Write วาดแผนที่อาณาจักรตามการ์ดรูปร่างที่เปิดได้ในแต่ละฤดูกาล พร้อมรับมือสัตว์ประหลาดที่มาป่วน",
+    "components": [
+      "กระดาษแผนที่",
+      "การ์ดสำรวจและฤดูกาล",
+      "การ์ดคำสั่งพระราชินี (คะแนน)",
+      "ดินสอ"
+    ],
+    "setup": "แจกกระดาษแผนที่คนละ 1 แผ่น สุ่มการ์ดคะแนน 4 ใบประจำฤดูกาล A–D และวางกองการ์ดสำรวจ",
+    "rules": "เปิดการ์ดสำรวจพร้อมกันทุกคน แล้ววาดรูปร่างและประเภทภูมิประเทศลงบนแผนที่ของตัวเอง หากเจอการ์ดซุ่มโจมตีให้แลกกระดาษกับเพื่อนวาดสัตว์ประหลาด",
+    "win": "เล่นครบ 4 ฤดูกาล นับคะแนนรวมจากเป้าหมายแต่ละฤดูกาลหักลบช่องว่างรอบสัตว์ประหลาด ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=Qixm0rpn4f8",
+    "infoSource": "Thunderworks Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG038",
@@ -728,14 +938,49 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "จัดแผ่นภูมิประเทศและสัตว์ให้ตรงรูปแบบการให้คะแนน"
+    "desc": "จัดวางภูมิประเทศและจับคู่สัตว์ป่าแห่งแปซิฟิกตะวันตกเฉียงเหนือ เพื่อสร้างระบบนิเวศที่สมดุลและทำคะแนนสูงสุด",
+    "thaiName": "คาสคาเดีย",
+    "time": "30–45",
+    "minutes": 45,
+    "age": "10+",
+    "components": [
+      "ไทล์ภูมิประเทศหกเหลี่ยม",
+      "โทเคนสัตว์ป่า 5 ชนิด",
+      "การ์ดเงื่อนไขคะแนนสัตว์",
+      "โทเคนลูกสน"
+    ],
+    "setup": "แจกไทล์เริ่มต้นคนละ 1 ชุด สุ่มการ์ดเงื่อนไขสัตว์ 5 ใบ และเปิดตลาดไทล์คู่โทเคนสัตว์ 4 ชุด",
+    "rules": "ผลัดกันเลือกคู่ไทล์ภูมิประเทศและโทเคนสัตว์จากตลาด 1 ชุด นำมาต่อขยายแผนที่และวางสัตว์บนถิ่นที่อยู่อาศัยที่รองรับ",
+    "win": "เล่นครบ 20 รอบ นับคะแนนจากการ์ดสัตว์ทั้ง 5 ชนิดและพื้นที่ภูมิประเทศที่ใหญ่ที่สุด ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=ItTpLTkSQUw",
+    "infoSource": "Flatout Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG039",
     "name": "CASH 'n GUNS อย่าซ่ากับปืน",
     "players": "4 - 8",
     "lo": 4,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "อย่าซ่ากับปืน",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "30",
+    "minutes": 30,
+    "age": "10+",
+    "desc": "เกมโจรปล้นธนาคารแบ่งสมบัติสุดฮา ชี้ปืนโฟมใส่เพื่อนพร้อมกัน แล้วลุ้นว่ากระบอกไหนมีกระสุนจริงหรือกระสุนเปล่า",
+    "components": [
+      "ปืนโฟม",
+      "การ์ดกระสุนจริง/หลอก",
+      "การ์ดสมบัติและเงินสด",
+      "โทเคนบาดแผลและเจ้าพ่อ"
+    ],
+    "setup": "แจกปืนโฟมและชุดการ์ดกระสุน (จริง 3 ใบ หลอก 5 ใบ) ให้ทุกคน และเปิดการ์ดสมบัติรอบแรก 8 ใบ",
+    "rules": "ทุกคนแอบเลือกการ์ดกระสุนคว่ำไว้ นับ 1–2–3 ชี้ปืนใส่เป้าหมาย แล้วเลือกจะหมอบยอมแพ้หรือวัดใจยืนรับกระสุนเพื่อชิงส่วนแบ่ง",
+    "win": "ผู้เล่นที่รอดชีวิตและสะสมมูลค่าสมบัติรวมมากที่สุดหลังจบ 8 รอบเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=G-O40IPquT8",
+    "infoSource": "Repos Production",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG040",
@@ -745,85 +990,272 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "สะสมและแลกเปลี่ยนทรัพยากรเพื่อสร้างถนนและเมือง แข่งขันสะสมคะแนนชัยชนะ",
+    "desc": "สร้างหมู่บ้าน ถนน และเมืองบนเกาะคาทาน ทอยเต๋าเก็บทรัพยากรและเจรจาแลกเปลี่ยนเพื่อสะสมครบ 10 แต้ม",
     "cover": "https://www.calendarclub.ca/cdn/shop/files/Catan_Base_Game_6th_Edition.jpg?v=1781717549&width=2048",
     "banner": "data:image/webp;base64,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",
-    "minutes": 120,
+    "minutes": 90,
     "time": "60–120",
-    "setup": "จัดกระดานตามคู่มือ วางหมู่บ้านและถนนเริ่มต้นของผู้เล่น",
-    "rules": "ทอยลูกเต๋าเพื่อรับทรัพยากร แลกเปลี่ยนและสร้างถนน หมู่บ้าน หรือเมือง",
-    "win": "สะสม 10 คะแนนชัยชนะในตาของตนเอง",
-    "coverSource": "https://www.calendarclub.ca/collections/traditions-are-created-here"
+    "setup": "ประกอบเกาะคาทานวางตัวเลขสุ่ม และผลัดกันตั้งหมู่บ้านพร้อมถนนเริ่มต้นคนละ 2 ชุด",
+    "rules": "ทอยลูกเต๋า 2 ลูกเพื่อแจกทรัพยากรตามช่องตัวเลข จากนั้นเจรจาแลกเปลี่ยนกับเพื่อนและจ่ายทรัพยากรสร้างถนน หมู่บ้าน เมือง หรือการ์ดพัฒนา",
+    "win": "ผู้เล่นคนแรกที่สะสมคะแนนชัยชนะถึง 10 แต้มในเทิร์นของตนเองเป็นผู้ชนะ",
+    "coverSource": "https://www.calendarclub.ca/collections/traditions-are-created-here",
+    "thaiName": "คาทาน",
+    "age": "10+",
+    "components": [
+      "แผ่นภูมิประเทศหกเหลี่ยม",
+      "ตัวเลขและโจร",
+      "หมากถนน/หมู่บ้าน/เมือง",
+      "การ์ดทรัพยากรและพัฒนา",
+      "ลูกเต๋า 2 ลูก"
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=1Hf65mfkSF0",
+    "infoSource": "Catan Studio",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG041",
     "name": "CATAN EXTENSION คาทาน ส่วนเสริม",
     "players": "5 - 6",
     "lo": 5,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "คาทาน ส่วนเสริม 5–6 คน",
+    "edition": "5–6 Player Extension (ต้องใช้ภาคหลัก)",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "60–120",
+    "minutes": 120,
+    "age": "10+",
+    "desc": "ชุดขยายของเกม Catan เพื่อให้เล่นได้สูงสุด 5–6 คน พร้อมกฎพิเศษสร้างระหว่างเทิร์น",
+    "components": [
+      "แผ่นภูมิประเทศเพิ่มเติม",
+      "หมากผู้เล่นสีน้ำตาลและเขียว",
+      "การ์ดทรัพยากรและพัฒนาเพิ่ม"
+    ],
+    "setup": "นำแผ่นภูมิประเทศและทรัพยากรของภาคเสริมรวมกับภาคหลัก Catan เพื่อขยายแผนที่ให้ใหญ่ขึ้น",
+    "rules": "ใช้กติกาหลักของ Catan ร่วมกับช่วงก่อสร้างพิเศษหลังจบเทิร์นของผู้เล่นทุกคนเพื่อให้เกมลื่นไหลเมื่อเล่น 5–6 คน",
+    "win": "ผู้เล่นคนแรกที่สะสมครบ 10 แต้มเป็นผู้ชนะ",
+    "infoSource": "Catan Studio",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG042",
     "name": "CATAN JUNIOR คาทาน จูเนียร์",
     "players": "2 - 4",
     "lo": 2,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "คาทาน จูเนียร์",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "30",
+    "minutes": 30,
+    "age": "6+",
+    "desc": "คาทานฉบับเข้าใจง่ายสำหรับครอบครัวและเด็ก เล่นเป็นโจรสลัดสร้างค่ายและเรือสำรวจเกาะมหาสมบัติ",
+    "components": [
+      "กระดานเกาะโจรสลัด",
+      "ค่ายโจรสลัดและเรือ",
+      "ไทล์ทรัพยากร",
+      "การ์ดนกแก้วโคโคและลูกเต๋า"
+    ],
+    "setup": "วางกระดานกลาง แจกค่ายโจรสลัดเริ่มต้นให้ทุกคนตามสีและทรัพยากรเริ่มต้น",
+    "rules": "ทอยลูกเต๋า 1 ลูกเพื่อรับทรัพยากร (หรือขยับกัปตันผีหากออกเลข 6) แล้วนำไม้ ดาบ ทอง สับปะรด ไปสร้างค่ายและเรือ",
+    "win": "ผู้เล่นคนแรกที่สร้างค่ายโจรสลัดครบ 7 แห่งบนเกาะเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=wpa3JTkiqVU",
+    "infoSource": "Catan Studio",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG043",
     "name": "CAT IN THE BOX เหมียวอินเดอะบ๊อกซ์",
     "players": "2 - 5",
     "lo": 2,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "เหมียวอินเดอะบ๊อกซ์",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "20–40",
+    "minutes": 30,
+    "age": "13+",
+    "desc": "เกม Trick-Taking แนวควอนตัม การ์ดในมือไม่มีสีตายตัวจนกว่าคุณจะลงเล่น และต้องเดาจำนวนรอบที่จะชนะให้แม่นยำ",
+    "components": [
+      "การ์ดแมวสีดำเลข 1–9",
+      "กระดานวิจัยกลาง",
+      "กระดานผู้เล่นและโทเคน"
+    ],
+    "setup": "แจกการ์ดตามจำนวนผู้เล่น จากนั้นทุกคนเลือกทิ้งการ์ด 1 ใบ และทายจำนวนครั้งที่จะชนะในรอบนั้น",
+    "rules": "ลงการ์ดตามกติกา Trick-Taking โดยประกาศสีของการ์ดตอนลงเล่น พร้อมวางโทเคนลงบนตารางวิจัยกลาง (ห้ามซ้ำช่องที่มีคนลงแล้ว)",
+    "win": "เล่นตามจำนวนรอบที่กำหนด นับคะแนนจากจำนวนที่ชนะบวกโบนัสกลุ่มโทเคนและการทายถูก ใครสูงสุดชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=ToeI887Xnw8",
+    "infoSource": "Bezier Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG044",
     "name": "CAT LADY คุณนายแมวเหมียว",
     "players": "2 - 4",
     "lo": 2,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "คุณนายแมวเหมียว",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "15–30",
+    "minutes": 20,
+    "age": "8+",
+    "desc": "เกมดราฟต์การ์ด 3x3 เลือกรับน้องแมว อาหาร ของเล่น และคอสตูมมาดูแลให้ครบถ้วนโดยไม่ให้เหลือแมวหิว",
+    "components": [
+      "การ์ดแมว อาหาร ของเล่น คอสตูม สเปรย์",
+      "โทเคนแมวจรและอาหาร",
+      "แผ่นจดคะแนน"
+    ],
+    "setup": "วางการ์ด 9 ใบเป็นตาราง 3x3 กลางโต๊ะ และวางหมากแมวไว้ที่ขอบแถว/คอลัมน์ที่เพิ่งถูกหยิบไป",
+    "rules": "ผลัดกันเลือกหยิบการ์ดทั้งแถวหรือทั้งคอลัมน์ (3 ใบ) จากตาราง 3x3 แล้วเติมการ์ดใหม่แทนที่",
+    "win": "เมื่อกองการ์ดหมด นับคะแนนจากแมวที่ให้อาหารครบ ของเล่น คอสตูม และแมวจร ใครสูงสุดชนะ",
+    "infoSource": "AEG",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG045",
     "name": "CATLOSSEUM ศึกประชันพลังเหมียวง่าว",
     "players": "3 - 5",
     "lo": 3,
-    "hi": 5
+    "hi": 5,
+    "thaiName": "ศึกประชันพลังเหมียวหง่าว",
+    "type": "กลยุทธ์",
+    "level": "กลาง",
+    "time": "20–50",
+    "minutes": 35,
+    "age": "14+",
+    "desc": "บอร์ดเกม Trick-Taking ฝีมือคนไทย รับบทผู้บัญชาการกองทัพแมว ส่งแมวลงสังเวียนโคลอสเซียมและใช้สกิลชิงชัย",
+    "components": [
+      "การ์ดนักรบแมว",
+      "กระดานสังเวียนและแทร็กคะแนน",
+      "โทเคนสกิลและพลัง"
+    ],
+    "setup": "เลือกผู้บัญชาการแมว แจกการ์ดในมือและเตรียมสนามประลองกลางโต๊ะ",
+    "rules": "เล่นการ์ดประชันพลังในแต่ละรอบแบบ Trick-Taking ผสมความสามารถพิเศษของนักรบแมวเพื่อคุมความได้เปรียบและเก็บแต้ม",
+    "win": "ผู้เล่นที่สะสมคะแนนชัยชนะในสังเวียนได้สูงสุดเมื่อจบรอบที่กำหนดเป็นผู้ชนะ",
+    "infoSource": "Meeple Geek / Catlosseum",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG046",
     "name": "Cats Catch Mice",
     "players": "2 - 4",
     "lo": 2,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "แคท แคทช์ ไมซ์",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "6+",
+    "desc": "เกมปาร์ตี้ฝึกความไวและปฏิกิริยาตอบสนอง แข่งกันใช้อุ้งเท้าแมวตะครุบหนูให้ตรงตามสีหรือเงื่อนไขที่กำหนด",
+    "components": [
+      "อุ้งเท้าแมว",
+      "การ์ด/ฟิกเกอร์หนู",
+      "ลูกเต๋าหรือการ์ดคำสั่ง"
+    ],
+    "setup": "วางหนูไว้กลางโต๊ะและแจกอุ้งเท้าแมวให้ผู้เล่นคนละชิ้น",
+    "rules": "ทอยลูกเต๋าหรือเปิดการ์ดโจทย์ ทุกคนแข่งกันใช้อุ้งเท้าตะครุบหนูเป้าหมายให้ไวที่สุด",
+    "win": "ผู้ที่ตะครุบหนูได้ถูกต้องมากที่สุดตามเป้าหมายเป็นผู้ชนะ",
+    "infoSource": "Family Action Game Catalog",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG047",
     "name": "CELESTIA เซเลสเทีย",
     "players": "2 - 6",
     "lo": 2,
-    "hi": 6
+    "hi": 6,
+    "thaiName": "เซเลสเทีย",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "30",
+    "minutes": 30,
+    "age": "8+",
+    "desc": "เกมวัดใจบนเรือเหาะ ทุกคนนั่งเรือไปด้วยกัน กัปตันต้องทอยเต๋าฝ่าภัยพิบัติ ส่วนผู้โดยสารต้องตัดสินใจว่าจะโดดลงเอาสมบัติหรืออยู่ต่อ",
+    "components": [
+      "เรือเหาะ 3 มิติ",
+      "ไทล์เมืองลอยฟ้า 9 แห่ง",
+      "ลูกเต๋าภัยพิบัติ",
+      "การ์ดอุปกรณ์และสมบัติ"
+    ],
+    "setup": "วางไทล์เมืองเรียงตามลำดับมูลค่า วางเรือเหาะที่เมืองแรก และแจกการ์ดอุปกรณ์เริ่มต้นให้ทุกคน",
+    "rules": "กัปตันทอยเต๋าดูภัยพิบัติ ผู้โดยสารแต่ละคนผลัดกันตัดสินใจว่าจะ “อยู่ต่อ” หรือ “ลงจากเรือ” เพื่อรับสมบัติเมืองนั้น จากนั้นกัปตันต้องลงการ์ดแก้ภัยให้ครบ",
+    "win": "เล่นหลายรอบจนมีผู้เล่นสะสมสมบัติรวมถึง 50 คะแนนขึ้นไปเป็นผู้ชนะ",
+    "videoUrl": "https://www.youtube.com/watch?v=XpFXOUcroy0",
+    "infoSource": "BLAM!",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG048",
     "name": "CHEESE THIEF ชีสหนูอยู่ไหน",
     "players": "4 - 8",
     "lo": 4,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "ชีสหนูอยู่ไหน",
+    "type": "จับโกหก",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "8+",
+    "desc": "เกมจับโกหกสุดป่วนในคืนหลับตา หนูหัวขโมยแอบตื่นมากินชีสตอนกลางคืน ส่วนหนูตัวอื่นต้องสังเกตและโหวตจับคนร้าย",
+    "components": [
+      "ถ้วยทอยเต๋าและลูกเต๋า",
+      "การ์ดบทบาทหนู",
+      "โทเคนชีส"
+    ],
+    "setup": "แจกการ์ดบทบาทลับ (หนูง่วงนอนหรือหนูขโมยชีส) และให้ทุกคนทอยเต๋าในถ้วยเพื่อดูเวลาตื่นของตัวเอง",
+    "rules": "ทุกคนหลับตา ไล่เวลาตื่น 1–6 นาฬิกา หนูที่ตื่นพร้อมกันจะเห็นว่าใครขโมยชีส จากนั้นตื่นขึ้นมาคุยและโหวตจับตัวหัวขโมย",
+    "win": "หนูง่วงนอนชนะเมื่อโหวตจับหนูขโมยชีสได้ถูก ฝ่ายขโมยชนะหากรอดจากการโหวต",
+    "infoSource": "Cheese Thief / Jolly Dutch",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG049",
     "name": "CHOMP ไดโนงั่ม",
     "players": "1 - 4",
     "lo": 1,
-    "hi": 4
+    "hi": 4,
+    "thaiName": "ไดโนงั่ม",
+    "type": "กลยุทธ์",
+    "level": "ง่าย",
+    "time": "20",
+    "minutes": 20,
+    "age": "8+",
+    "desc": "เกมจัดวางการ์ดไดโนเสาร์ สร้างระบบนิเวศกินพืชและกินเนื้อพร้อมทำภารกิจเป้าหมายให้ได้คะแนนสูงสุด",
+    "components": [
+      "การ์ดไดโนเสาร์สองด้าน (ไดโนเสาร์/เป้าหมาย)"
+    ],
+    "setup": "แจกการ์ดเป้าหมายส่วนตัวให้ผู้เล่น และเปิดตลาดการ์ดไดโนเสาร์กลางโต๊ะ",
+    "rules": "ผลัดกันเลือกหยิบการ์ดมาต่อขยายพื้นที่ไดโนเสาร์ของตนเอง (8 ใบต่อ 1 เกม) โดยจัดวางให้สัตว์กินเนื้อ สัตว์กินพืช และอาหารสอดคล้องกัน",
+    "win": "เมื่อทุกคนวางครบ 8 ใบ นับคะแนนจากการ์ดไดโนเสาร์และการ์ดเป้าหมาย ใครสูงสุดชนะ",
+    "infoSource": "Allplay / BoardGameTables",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG050",
     "name": "CODENAMES โค้ดเนมส์ THAILAND EDITION",
     "players": "2 - 8+",
     "lo": 2,
-    "hi": 8
+    "hi": 8,
+    "thaiName": "โค้ดเนมส์ ไทยแลนด์ เอดิชัน",
+    "edition": "Thailand Edition",
+    "type": "ปาร์ตี้",
+    "level": "ง่าย",
+    "time": "15",
+    "minutes": 15,
+    "age": "10+",
+    "desc": "เกมใบ้คำแบ่ง 2 ทีม หัวหน้าสายลับต้องใบ้คำ 1 คำพร้อมตัวเลข เพื่อเชื่อมโยงคำหลายใบให้ลูกทีมทายถูกโดยไม่โดนมือสังหาร",
+    "components": [
+      "การ์ดคำศัพท์ภาษาไทย/อังกฤษ",
+      "การ์ดแผนที่รหัสลับ",
+      "การ์ดสายลับและมือสังหาร"
+    ],
+    "setup": "แบ่งผู้เล่นเป็น 2 ทีม (แดง/น้ำเงิน) เลือกหัวหน้าทีมละ 1 คน วางการ์ดคำ 25 ใบเป็นตาราง 5x5 และเปิดการ์ดแผนที่เฉพาะหัวหน้าดู",
+    "rules": "หัวหน้าทีมพูดคำใบ้ 1 คำ + ตัวเลขจำนวนคำที่เกี่ยวข้อง ลูกทีมช่วยกันชี้ทายคำให้ครบก่อนอีกทีม",
+    "win": "ทีมที่ทายคำของฝ่ายตัวเองครบทุกใบก่อนชนะ (หากเผลอชี้โดนการ์ดมือสังหารจะแพ้ทันที)",
+    "infoSource": "Czech Games Edition / Siam Board Games",
+    "lastVerified": "2026-12-21"
   },
   {
     "id": "BG051",
