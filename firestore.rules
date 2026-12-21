@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /games/{id} {
+   allow read: if true;
+   allow create, update: if request.auth != null && request.auth.uid == '87iEjFYtHnZlNAczcJvwqBYqWaF3' && id.matches('BG[0-9]+') && request.resource.data.id == id && request.resource.data.name is string && request.resource.data.lo is int && request.resource.data.hi is int && request.resource.data.lo >= 1 && request.resource.data.hi >= request.resource.data.lo;
+   allow delete: if false;
+  }
+ }
+}
