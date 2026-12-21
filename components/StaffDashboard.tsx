@@ -28,6 +28,8 @@ import {
   saveStaffGames,
 } from '../lib/waroxStore';
 
+import {auth,staffUid,isProduction,useCatalog,writeChanges} from '../lib/firebaseCatalog';
+import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function StaffDashboard({ baselineGames }: { baselineGames: Game[] }) {
@@ -40,11 +42,22 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    setGames(loadStaffGames(baselineGames));
-  }, [baselineGames]);
+  const catalog=useCatalog(baselineGames);
+  const [production,setProduction]=useState(false);
+  const [authorized,setAuthorized]=useState(false);
+  const [email,setEmail]=useState('');
+  const [password,setPassword]=useState('');
+  const [busy,setBusy]=useState(false);
+  useEffect(()=>{setProduction(isProduction());if(isProduction())return onAuthStateChanged(auth,u=>setAuthorized(u?.uid===staffUid));},[]);
+  useEffect(()=>{setGames(production?catalog.games:loadStaffGames(baselineGames))},[production,catalog.games,baselineGames]);
 
   function persist(next: Game[], msg?: string) {
+    if(production){
+      if(busy||catalog.status!=='ready'){setNotice('ฐานข้อมูลยังไม่พร้อม');return}
+      setBusy(true);
+      writeChanges(games,next).then(()=>setNotice(msg||'บันทึกแล้ว')).catch(()=>setNotice('บันทึกไม่สำเร็จ ตรวจสอบข้อมูลหรือโหลดใหม่')).finally(()=>setBusy(false));
+      return;
+    }
     setGames(next);
     saveStaffGames(next);
     if (msg) {
@@ -215,11 +228,13 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   }
 
   function resetBaseline() {
+    if(production){setNotice('ปิดการรีเซ็ตฐานข้อมูลจริงเพื่อป้องกันข้อมูลสูญหาย');return;}
     clearStaffGames();
     setGames(baselineGames);
     setNotice('รีเซ็ตข้อมูลกลับเป็น data/games.json ต้นฉบับแล้ว');
   }
 
+  if(production&&!authorized)return <main className="max-w-sm mx-auto p-6 space-y-4"><h1 className="text-xl font-bold">WAROX Staff Login</h1><form className="space-y-3" onSubmit={async e=>{e.preventDefault();try{const result=await signInWithEmailAndPassword(auth,email,password);if(result.user.uid!==staffUid){await signOut(auth);setNotice('ไม่มีสิทธิ์ Staff')}setPassword('')}catch{setNotice('เข้าสู่ระบบไม่สำเร็จ')}}}><input required type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full border rounded-xl p-3"/><input required type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full border rounded-xl p-3"/><button className="bg-[#503520] text-white rounded-xl p-3 w-full">เข้าสู่ระบบ</button></form><p role="status">{notice}</p></main>;
   return (
     <div className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -227,8 +242,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         <div className="bg-[#FFF4DF] border border-[#E6B35A] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#503520]">
           <ShieldAlert className="w-4 h-4 text-[#C49A50] shrink-0 mt-0.5" />
           <div>
-            <strong>Staff Dashboard (Prototype Mode — Local Storage):</strong>{' '}
-            ข้อมูลที่เพิ่มหรือแก้ไขจะบันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ใช่ฐานข้อมูลจริงและไม่ซิงก์ข้ามอุปกรณ์ จนกว่าจะเชื่อมต่อ Firebase ใน Phase 8
+            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว': 'ฐานข้อมูลยังไม่พร้อม'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
           </div>
         </div>
 
@@ -323,7 +337,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             </button>
             <button
               type="button"
-              onClick={() => jsonInputRef.current?.click()}
+              disabled={production} onClick={() => jsonInputRef.current?.click()}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold cursor-pointer"
             >
               <FileUp className="w-3.5 h-3.5" />
@@ -341,7 +355,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             </button>
             <button
               type="button"
-              onClick={() => csvInputRef.current?.click()}
+              disabled={production} onClick={() => csvInputRef.current?.click()}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold cursor-pointer"
             >
               <FileUp className="w-3.5 h-3.5" />
@@ -351,7 +365,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
             <button
               type="button"
-              onClick={resetBaseline}
+              disabled={production} onClick={resetBaseline}
               className="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#8C4A27] hover:bg-[#FAF6EE] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
