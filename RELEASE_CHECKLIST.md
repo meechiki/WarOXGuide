@@ -5,9 +5,9 @@
 - [x] Phase 2 Game Library 2-column mobile grid, search, category chips, and filters
 - [ ] All 204 games verified with cover images, Thai/EN metadata, setup, rules, win conditions
 - [ ] Tutorial video URLs verified (or explicitly marked unavailable)
-- [ ] Phase 6 React QR Code system (PNG/SVG download, single & batch print)
+- [x] Phase 6 React QR Code system (PNG/SVG download, single & batch print)
 - [ ] Production Base URL confirmed before printing permanent QR labels
-- [ ] Phase 7 Staff Dashboard (separate route, hidden from customer nav)
+- [x] Phase 7 Staff Dashboard (separate route, hidden from customer nav)
 - [ ] Phase 8 Firebase Auth, Firestore, Hosting & Security Rules (Spark Plan)
 - [ ] TypeScript (`npx tsc --noEmit`) & Production Build (`npm run build`) pass
 - [ ] GitHub Pages deployment verified
