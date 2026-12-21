@@ -1,0 +1,2 @@
+# Next.js migration — phase 1
+Static export foundation, extracted 204 game records and SEO detail routes. Legacy V3 script is retained temporarily to preserve existing interactions; it still embeds a copy of the catalog. Next phase: replace legacy UI with React components, unify catalog and QR links, test build and browser parity before merging. Root hosting assumed. Run npm install and npm run build. No production deployment yet.
