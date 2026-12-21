@@ -15,6 +15,24 @@ import {
 import type { Game } from './GameCard';
 import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
 
+function normalizeBaseUrl(value: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    if (
+      !['https:', 'http:'].includes(url.protocol) ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash
+    ) {
+      return null;
+    }
+    return url.origin + url.pathname.replace(/\/+$/, '');
+  } catch {
+    return null;
+  }
+}
+
 function QrCard({
   game,
   url,
@@ -155,7 +173,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
     }
   }, [baselineGames]);
 
-  const normalizedBaseUrl = baseUrl.replace(/\/+$/, '');
+  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -252,10 +270,17 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
               id="base-url"
               type="url"
               value={baseUrl}
+              aria-invalid={!normalizedBaseUrl}
+              aria-describedby={normalizedBaseUrl ? undefined : 'base-url-error'}
               onChange={(e) => setBaseUrl(e.target.value)}
               className="flex-1 h-9 px-3 rounded-xl bg-white border border-[#E5D8C8] text-xs font-mono text-[#503520]"
             />
           </div>
+          {!normalizedBaseUrl && (
+            <p id="base-url-error" role="status" className="text-xs text-[#8C3C29]">
+              ใส่ URL เว็บไซต์ที่ขึ้นต้นด้วย https:// หรือ http:// โดยใช้เฉพาะโดเมนและเส้นทางเว็บไซต์
+            </p>
+          )}
         </div>
 
         {/* Search & Batch Actions */}
@@ -292,20 +317,21 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
           <button
             type="button"
             onClick={() => triggerPrint()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer"
+            disabled={!normalizedBaseUrl || displayedForPrint.length === 0}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Printer className="w-4 h-4" />
-            พิมพ์ ({selectedIds.length > 0 ? selectedIds.length : filtered.length} เกม)
+            พิมพ์ ({displayedForPrint.length} เกม)
           </button>
         </div>
 
         {/* QR Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 print:grid-cols-4 print:gap-2">
-          {displayedForPrint.map((game) => (
+          {normalizedBaseUrl && displayedForPrint.map((game) => (
             <QrCard
               key={game.id}
               game={game}
-              url={`${normalizedBaseUrl}/?game=${game.id}`}
+              url={`${normalizedBaseUrl}/?game=${encodeURIComponent(game.id)}`}
               selected={selectedIds.includes(game.id)}
               onToggleSelect={() => toggleSelect(game.id)}
               onPrintSingle={() => triggerPrint([game.id])}

@@ -1,6 +1,20 @@
 'use client';
-import {useEffect,useState} from 'react';
-import Script from 'next/script';
+
+import { useEffect } from 'react';
 import Guide from './Guide';
-import type {Game} from './GameCard';
-export default function Entry({games}:{games:Game[]}){const [qr,setQr]=useState(false);useEffect(()=>{setQr(new URL(location.href).searchParams.has('qr'))},[]);return qr?<><main id="app"/><nav className="bottom" id="nav"/><script id="warox-catalog" type="application/json" dangerouslySetInnerHTML={{__html:JSON.stringify(games).replace(/</g,'\\u003c')}}/><Script src={(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/legacy-app.js'} strategy="afterInteractive"/></>:<Guide games={games}/>}
+import type { Game } from './GameCard';
+
+export default function Entry({ games }: { games: Game[] }) {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('qr')) return;
+
+    url.pathname = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/qr/`;
+    url.searchParams.delete('qr');
+    url.searchParams.delete('game');
+    url.hash = '';
+    window.location.replace(url.href);
+  }, []);
+
+  return <Guide games={games} />;
+}
