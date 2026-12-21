@@ -13,7 +13,7 @@ import {
   Square,
 } from 'lucide-react';
 import type { Game } from './GameCard';
-import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
+import { loadStaffGames } from '../lib/waroxStore';
 
 function normalizeBaseUrl(value: string): string | null {
   try {
@@ -53,8 +53,8 @@ function QrCard({
     QRCode.toString(url, {
       type: 'svg',
       width: 240,
-      margin: 2,
-      color: { dark: '#503520', light: '#FFFFFF' },
+      margin: 4,
+      color: { dark: '#000000', light: '#FFFFFF' },
     })
       .then((svg) => {
         if (!cancelled) setSvgMarkup(svg);
@@ -68,8 +68,8 @@ function QrCard({
   async function downloadPng() {
     const dataUrl = await QRCode.toDataURL(url, {
       width: 600,
-      margin: 2,
-      color: { dark: '#503520', light: '#FFFFFF' },
+      margin: 4,
+      color: { dark: '#000000', light: '#FFFFFF' },
     });
     const link = document.createElement('a');
     link.href = dataUrl;
@@ -95,7 +95,7 @@ function QrCard({
       }`}
     >
       <div className="w-full flex items-center justify-between mb-2 no-print">
-        <button
+        {game.id !== "WAROX" && <button
           type="button"
           onClick={onToggleSelect}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[#503520] cursor-pointer"
@@ -106,7 +106,7 @@ function QrCard({
             <Square className="w-4 h-4 text-[#8C6D4F]" />
           )}
           เลือกพิมพ์
-        </button>
+        </button>}
         <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#FAF6EE] text-[#79532E]">
           {game.id}
         </span>
@@ -159,7 +159,8 @@ function QrCard({
 
 export default function QrManager({ baselineGames }: { baselineGames: Game[] }) {
   const [games, setGames] = useState<Game[]>(baselineGames);
-  const [baseUrl, setBaseUrl] = useState(DEFAULT_PRODUCTION_URL);
+  const [baseUrl, setBaseUrl] = useState('https://warox-guide.web.app/');
+  const [websiteOnly, setWebsiteOnly] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [printOnlyIds, setPrintOnlyIds] = useState<string[] | null>(null);
@@ -167,6 +168,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   useEffect(() => {
     setGames(loadStaffGames(baselineGames));
     const u = new URL(location.href);
+    setWebsiteOnly(u.searchParams.has('website'));
     const idParam = u.searchParams.get('id');
     if (idParam) {
       setQuery(idParam.toUpperCase());
@@ -218,6 +220,16 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
       setPrintOnlyIds(null);
     }, 120);
   }
+
+  if (websiteOnly) return (
+    <main className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4">
+      <div className="max-w-md mx-auto space-y-4">
+        <div className="no-print flex justify-between items-center gap-3"><a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`}>← หน้าแรก</a><a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/qr/`}>QR ทุกเกม</a></div>
+        <h1 className="no-print text-xl font-bold">QR Code เว็บไซต์ WAROX</h1>
+        <QrCard game={{id:'WAROX',name:'WAROX Board Game Guide',players:'',lo:0,hi:0}} url="https://warox-guide.web.app/" selected={false} onToggleSelect={()=>{}} onPrintSingle={()=>window.print()} />
+      </div>
+    </main>
+  );
 
   return (
     <div className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4 sm:p-6">
