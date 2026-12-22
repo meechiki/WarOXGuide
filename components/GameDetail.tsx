@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import GameCover from './GameCover';
 import {
   BarChart2,
   BookOpen,
@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ChevronLeft,
   Clock,
-  Dices,
   PlayCircle,
   Sparkles,
   Trophy,
@@ -33,7 +32,6 @@ export default function GameDetail({
   onBack,
   backHref,
 }: GameDetailProps) {
-  const [failed, setFailed] = useState(false);
   const sourceUrl = g.infoSource?.startsWith('https://') ? g.infoSource : undefined;
 
   const sections: Array<{
@@ -92,19 +90,7 @@ export default function GameDetail({
       <section className="bg-white rounded-2xl border border-[#EFE6D8] p-4 shadow-[0_4px_14px_rgba(80,53,32,0.06)]">
         <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[160px_1fr] gap-4 items-start">
           <div className="aspect-square w-full rounded-xl overflow-hidden bg-[#FAF6EE] border border-[#F3EBDC] flex items-center justify-center">
-            {g.cover && !failed ? (
-              <img
-                src={g.cover}
-                alt={g.name}
-                onError={() => setFailed(true)}
-                className="w-full h-full object-contain p-1.5"
-              />
-            ) : (
-              <div className="flex flex-col items-center justify-center gap-1 text-[#B69A73] p-2 text-center">
-                <Dices className="w-8 h-8 stroke-[1.6]" />
-                <span className="text-[11px] font-medium">รอรูปหน้ากล่อง</span>
-              </div>
-            )}
+            <GameCover cover={g.cover} name={g.name} />
           </div>
 
           <div className="min-w-0">

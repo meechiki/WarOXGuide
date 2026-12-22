@@ -826,7 +826,13 @@
     "win": "เมื่อวางครบทุกช่องบนกระดาน นับคะแนนจากไทล์แบบร่าง แมวที่ดึงดูดได้ และกระดุมสี ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=OtFx0ceevXE",
     "infoSource": "Flatout Games",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG033.webp",
+    "coverSource": "https://drive.google.com/file/d/11AxtfkGnU-nqfTr-VeIiTE1r5Gmeg1xF/view",
+    "coverRightsSource": "https://www.alderac.com/retailers/",
+    "coverRightsStatus": "Publisher-supplied distributor, retailer and press asset for product listings",
+    "coverEdition": "Calico base game (AEG6210)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG034",
@@ -903,9 +909,12 @@
     "videoUrl": "https://www.youtube.com/watch?v=fYdzvJH-V4A",
     "infoSource": "PlayPunk / Tower Tactic Games",
     "lastVerified": "2026-12-21",
-    "cover": "https://www.hachetteboardgames.co.uk/web/image/product.template/2466/image_1920?unique=27cd447",
-    "coverSource": "https://www.hachetteboardgames.co.uk/shop/pp-cf01-captain-flip-2466",
-    "coverRightsStatus": "Publisher distributor product image; reuse permission not independently confirmed"
+    "cover": "/images/game-covers/BG036.webp",
+    "coverSource": "https://www.playpunk.com/src/downloads/Press/RGB/GeneralImages/CF_Boxtop_Cover.png",
+    "coverRightsStatus": "Publisher press kit box-top asset for editorial product identification",
+    "coverRightsSource": "https://www.playpunk.com/en/press",
+    "coverEdition": "Captain Flip base game (PlayPunk press edition)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG037",
@@ -957,7 +966,13 @@
     "win": "เล่นครบ 20 รอบ นับคะแนนจากการ์ดสัตว์ทั้ง 5 ชนิดและพื้นที่ภูมิประเทศที่ใหญ่ที่สุด ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=ItTpLTkSQUw",
     "infoSource": "Flatout Games",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG038.webp",
+    "coverSource": "https://drive.google.com/file/d/1gtngpeaLxu_NJvyttAqjUn9QAuo8S4Wm/view",
+    "coverRightsSource": "https://www.alderac.com/retailers/",
+    "coverRightsStatus": "Publisher-supplied distributor, retailer and press asset for product listings",
+    "coverEdition": "Cascadia base game (AEG7098)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG039",
@@ -1627,7 +1642,13 @@
     "win": "เมื่อไทล์หมดหรือเล่นครบตามรอบ นับคะแนนรวมจากเซตปลาแต่ละสี ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=SsoESVko2XA",
     "infoSource": "Flatout Games / AEG",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG065.webp",
+    "coverSource": "https://drive.google.com/file/d/1zxrSG53rw9j1ZB3PgvA54cWmAZoUd4RS/view",
+    "coverRightsSource": "https://www.alderac.com/retailers/",
+    "coverRightsStatus": "Publisher-supplied distributor, retailer and press asset for product listings",
+    "coverEdition": "Deep Dive base game (AEG1031)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG066",
@@ -2776,7 +2797,13 @@
     "win": "รวมคะแนนเป้าหมายสามฤดู คะแนนผีเสื้อรุ่นที่สี่ที่กลับถึงมิโชอากัง และคะแนนวงจรชีวิตที่ทำได้ ผู้ที่คะแนนสูงสุดชนะ ถ้าเสมอเทียบจำนวนผีเสื้อในมิโชอากัง จากนั้นเทียบดอกไม้และการ์ดวงจรชีวิตตามลำดับ",
     "infoSource": "https://www.alderac.com/mariposas/",
     "videoUrl": "https://www.youtube.com/watch?v=_nGQ3MtGS6Y",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG117.webp",
+    "coverSource": "https://drive.google.com/file/d/1w75a9V1FLwnYnE8VnJpG-vESK1Y_o3Kt/view",
+    "coverRightsSource": "https://www.alderac.com/retailers/",
+    "coverRightsStatus": "Publisher-supplied distributor, retailer and press asset for product listings",
+    "coverEdition": "Mariposas base game (AEG8070)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG118",
