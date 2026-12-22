@@ -34,6 +34,7 @@ export type CompletenessReport = {
 export function getCompleteness(game: Game): CompletenessReport {
   const checks: Array<[string, boolean]> = [
     ['รูปหน้ากล่อง', Boolean(game.cover?.trim())],
+    ['อุปกรณ์ภายในกล่อง', Boolean(game.components?.length)],
     ['ประเภท/ความยาก', Boolean(game.type?.trim() && game.level?.trim())],
     ['เวลาเล่น', Boolean(game.time || game.minutes)],
     ['วิธีเตรียม/วิธีเล่น', Boolean(game.setup?.trim() && game.rules?.trim())],
