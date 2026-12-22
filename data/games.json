@@ -710,7 +710,13 @@
     "win": "จบยุครถไฟนับคะแนนรวมจากเครือข่ายเส้นทางและโรงงานที่พลิกหน้าแล้ว ใครคะแนนสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=feHGwLw57Gs",
     "infoSource": "Roxley Games",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG028.webp",
+    "coverSource": "https://drive.google.com/file/d/1PD1b45eRL0SxZoevOutUw9CYIzTom7bm/view",
+    "coverRightsSource": "https://roxley.com/pages/media-assets",
+    "coverRightsStatus": "Roxley promotional retail box image supplied for retailers and content creators",
+    "coverEdition": "Brass: Birmingham base game (standard retail box artwork)",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG029",
