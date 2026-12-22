@@ -30,8 +30,8 @@
     "players": "2 - 7",
     "lo": 2,
     "hi": 7,
-    "cover": "https://www.irresistibleforce.com.au/cdn/shop/files/798f0005-c972-42c5-aae1-fe2c39c3cd40.png?v=1753228337",
-    "coverSource": "https://www.irresistibleforce.com.au/products/7-wonders-second-edition",
+    "cover": "/images/game-covers/BG002.webp",
+    "coverSource": "https://cdn.shopify.com/s/files/1/0694/1402/7563/files/SV01-image0_2000.jpg?v=1690406357",
     "thaiName": "7 สิ่งมหัศจรรย์",
     "edition": "Second Edition",
     "type": "กลยุทธ์",
@@ -49,7 +49,11 @@
     "rules": "เลือกการ์ด 1 ใบจากมือเพื่อสร้างสิ่งก่อสร้าง อัปเกรดสิ่งมหัศจรรย์ หรือขายแลกเหรียญ แล้วส่งการ์ดที่เหลือให้คนถัดไปพร้อมกัน",
     "win": "จบยุคที่ 3 นับคะแนนรวมจากสิ่งก่อสร้าง การทหาร วิทยาศาสตร์ เหรียญ และสิ่งมหัศจรรย์ ใครสูงสุดชนะ",
     "infoSource": "Repos Production",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "coverEdition": "7 Wonders base game, Second Edition (SV01EN)",
+    "coverRightsSource": "https://sites.google.com/asmodeena.com/retailer-resource-portal/home",
+    "coverRightsStatus": "Asmodee USA retailer promotional asset (SV01EN); matching box image in https://drive.google.com/file/d/1hDx3Y7mo1UQQIgv_dPndKKi2AER1t1GP/view",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG003",
@@ -1907,7 +1911,13 @@
     "win": "เล่นครบ 8 รอบ นับคะแนนจากเกาะที่พัฒนา พืช สัตว์ และเป้าหมายการค้นคว้า ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=39soLfL5jfw",
     "infoSource": "Pandasaurus Games",
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-21",
+    "cover": "/images/game-covers/BG075.webp",
+    "coverEdition": "Emerge base game by Pandasaurus Games",
+    "coverSource": "https://www.dropbox.com/scl/fo/tyevzpavjrvoom8fyekiy/AInNbRc-N1wCVMls5mt8Lq0?rlkey=12epmma1af2t4r3y9qf596d13&dl=0",
+    "coverRightsSource": "https://pandasaurusgames.com/pages/media-kits",
+    "coverRightsStatus": "Pandasaurus Games retailer marketing asset: Emerge media kit, 2. 3D box renders/Emerge_3dbox.png",
+    "coverVerified": "2026-12-22"
   },
   {
     "id": "BG076",
