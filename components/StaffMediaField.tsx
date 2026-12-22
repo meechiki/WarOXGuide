@@ -1,0 +1,26 @@
+'use client';
+import { useRef, useState } from 'react';
+import { uploadGameFile, isProduction } from '../lib/firebaseCatalog';
+import { videoSource } from '../lib/videoUrl';
+
+type Props = { id: string; kind: 'cover'|'setup'|'video'; value: string; onChange: (url: string) => void; onError: (message: string) => void; disabled?: boolean };
+export default function StaffMediaField({id,kind,value,onChange,onError,disabled}:Props) {
+ const input = useRef<HTMLInputElement>(null);
+ const [busy,setBusy] = useState(false);
+ const video = kind==='video';
+ async function receive(file?: File) {
+  if (!file) return;
+  if (disabled) { onError('บันทึกเกมใหม่ก่อน แล้วจึงอัปโหลดไฟล์'); return; }
+  setBusy(true);
+  try { onChange(await uploadGameFile(id,file,kind)); }
+  catch (error) { onError(error instanceof Error ? error.message : 'อัปโหลดไม่สำเร็จ'); }
+  finally { setBusy(false); }
+ }
+ return <div className="sm:col-span-2 space-y-2" onPaste={e=>{const file=Array.from(e.clipboardData.files).find(f=>video?f.type.startsWith('video/'):f.type.startsWith('image/'));if(file){e.preventDefault();void receive(file);}}}>
+  <label className="block font-bold">{kind==='cover'?'รูปหน้ากล่อง':kind==='setup'?'รูปวิธีเตรียมเกม':'คลิปสอนเล่น'} (URL หรือไฟล์)</label>
+  <div className="flex flex-wrap gap-2"><input aria-label={`${kind} URL`} value={value} onChange={e=>onChange(e.target.value)} placeholder={video?'ลิงก์ YouTube หรือวิดีโอ':'https://...'} className="min-w-0 flex-1 h-9 px-3 rounded-lg border border-[#E5D8C8]"/><button type="button" disabled={busy || disabled || !isProduction()} onClick={()=>input.current?.click()} className="px-3 py-1.5 rounded-lg border border-[#E5D8C8] disabled:opacity-50">{busy?'กำลังอัปโหลด':'อัปโหลดไฟล์'}</button><button type="button" onClick={()=>onChange('')} className="px-3 py-1.5 rounded-lg border border-[#E5D8C8]">ลบ</button></div>
+  <input ref={input} type="file" accept={video?'video/mp4,video/webm':'image/jpeg,image/png,image/webp'} hidden onChange={e=>{void receive(e.target.files?.[0]);e.target.value='';}}/>
+  <p className="text-[11px] text-[#79532E]">{video?'MP4/WebM ไม่เกิน 50 MB':'JPG/PNG/WebP ไม่เกิน 8 MB'} · วางไฟล์จาก Clipboard ในช่องนี้ได้เมื่อเบราว์เซอร์รองรับ</p>
+  {value && (video ? videoSource(value)?.type==='youtube'? <iframe title="ตัวอย่างคลิป" src={videoSource(value)?.url} className="w-full max-w-sm aspect-video rounded-lg" allowFullScreen/>:<video controls src={value} className="w-full max-w-sm rounded-lg"/>:<img src={value} alt="ตัวอย่างก่อนบันทึก" className="h-36 max-w-full object-contain rounded-lg border"/>)}
+ </div>;
+}

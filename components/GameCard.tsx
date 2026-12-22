@@ -22,6 +22,10 @@ export type Game = {
   age?: string;
   components?: string[];
   setup?: string;
+  setupImages?: string[];
+  guideRevision?: number;
+  reviewed?: boolean;
+  deletedAt?: string;
   rules?: string;
   win?: string;
   videoUrl?: string;

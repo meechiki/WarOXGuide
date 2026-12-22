@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
+import { sortGames } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -68,7 +69,7 @@ export default function Guide({ games }: { games: Game[] }) {
   const [level, setLevel] = useState('');
   const [showFilters, setShowFilters] = useState(false);
 
-  const visibleGames = useMemo(() => games.filter((g) => !g.hidden), [games]);
+  const visibleGames = useMemo(() => sortGames(games.filter((g) => !g.hidden && !g.deletedAt)), [games]);
 
   useEffect(() => {
     const syncRoute = () => {

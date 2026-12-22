@@ -11,15 +11,11 @@
     "time": "15–30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมการ์ดวางแผนลงทุนและบริหารความเสี่ยง เพื่อสะสมแร่และทำกำไรให้ได้มากที่สุดภายใน 28 วัน",
     "components": [
       "การ์ดเหตุการณ์และวันเวลา",
       "การ์ดแร่และเงินทุน",
       "โทเคนผู้เล่น"
     ],
-    "setup": "สับกองการ์ดแจกเงินทุนเริ่มต้นให้ผู้เล่นทุกคน และวางกองการ์ดวันเวลาไว้กลางโต๊ะ",
-    "rules": "ในแต่ละวันผู้เล่นเลือกซื้อขายหรือถือแร่ตามราคาตลาดที่เปลี่ยนไปจากเหตุการณ์ในแต่ละรอบ",
-    "win": "ผู้เล่นที่มีมูลค่าทรัพย์สินและเงินทุนรวมสูงสุดเมื่อครบ 28 วันเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=bTvIFeCbJ6M",
     "infoSource": "Tower Tactic Games / DNR Boardgame",
     "lastVerified": "2026-12-21"
@@ -39,15 +35,11 @@
     "time": "30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมดราฟต์การ์ดสร้างอารยธรรมโบราณ พัฒนาเมือง วิทยาศาสตร์ การค้า และการทหารผ่าน 3 ยุค",
     "components": [
       "กระดานสิ่งมหัศจรรย์ 7 แผ่น",
       "การ์ดยุคที่ 1–3",
       "เหรียญและโทเคนการรบ"
     ],
-    "setup": "สุ่มกระดานสิ่งมหัศจรรย์ให้ผู้เล่นคนละ 1 แผ่น รับเหรียญเริ่มต้น 3 เหรียญ และแจกการ์ดยุคที่ 1 คนละ 7 ใบ",
-    "rules": "เลือกการ์ด 1 ใบจากมือเพื่อสร้างสิ่งก่อสร้าง อัปเกรดสิ่งมหัศจรรย์ หรือขายแลกเหรียญ แล้วส่งการ์ดที่เหลือให้คนถัดไปพร้อมกัน",
-    "win": "จบยุคที่ 3 นับคะแนนรวมจากสิ่งก่อสร้าง การทหาร วิทยาศาสตร์ เหรียญ และสิ่งมหัศจรรย์ ใครสูงสุดชนะ",
     "infoSource": "Repos Production",
     "lastVerified": "2026-12-21",
     "coverEdition": "7 Wonders base game, Second Edition (SV01EN)",
@@ -69,16 +61,12 @@
     "time": "30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมดวล 2 คนที่ดัดแปลงจาก 7 Wonders แข่งกันชิงความได้เปรียบทั้งด้านคะแนน การทหาร และวิทยาศาสตร์",
     "components": [
       "กระดานกลาง",
       "การ์ดยุคที่ 1–3 และกิลด์",
       "การ์ดสิ่งมหัศจรรย์",
       "โทเคนความก้าวหน้าและเหรียญ"
     ],
-    "setup": "วางกระดานกลางและโทเคนทหารตรงกลาง ดราฟต์การ์ดสิ่งมหัศจรรย์คนละ 4 ใบ และจัดเรียงการ์ดยุคที่ 1 เป็นพีระมิด",
-    "rules": "ผลัดกันเลือกหยิบการ์ดที่เปิดหน้าอยู่จากผังกลางเพื่อสร้าง อัปเกรดสิ่งมหัศจรรย์ หรือขายเอาเหรียญ การหยิบจะเปิดการ์ดที่ถูกทับอยู่",
-    "win": "ชนะทันทีหากดันหมากทหารถึงเมืองคู่แข่ง หรือสะสมสัญลักษณ์วิทยาศาสตร์ครบ 6 แบบ มิฉะนั้นนับคะแนนรวมหลังจบยุคที่ 3",
     "videoUrl": "https://www.youtube.com/watch?v=74EEURrf3XA",
     "infoSource": "Repos Production",
     "lastVerified": "2026-12-21",
@@ -99,7 +87,6 @@
     "time": "30–60",
     "minutes": 60,
     "age": "6+",
-    "desc": "เกมเดินกระดานทอยลูกเต๋าธีมโดราเอมอน ซื้อพื้นที่ เก็บค่าผ่านทาง และใช้ของวิเศษช่วยพลิกสถานการณ์",
     "components": [
       "กระดานเกม",
       "หมากตัวละคร",
@@ -107,9 +94,6 @@
       "ธนบัตรและโฉนด",
       "การ์ดของวิเศษ"
     ],
-    "setup": "วางกระดานกลางโต๊ะ แจกหมากและเงินเริ่มต้นให้ผู้เล่นทุกคนเท่ากัน",
-    "rules": "ทอยลูกเต๋าเดินตามช่อง ซื้อที่ดินที่ยังไม่มีเจ้าของ จ่ายค่าผ่านทางเมื่อตกช่องคนอื่น และใช้การ์ดเมื่อตกช่องพิเศษ",
-    "win": "ผู้เล่นที่เหลือรอดเป็นคนสุดท้ายหรือมีทรัพย์สินรวมมากที่สุดเมื่อจบเกมเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=VmABxeiSaTM",
     "infoSource": "Doraemon Board Game Edition",
     "lastVerified": "2026-12-21"
@@ -126,15 +110,11 @@
     "time": "15–30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมปาร์ตี้สุดฮาที่ผู้เล่นต้องสวมคาดหัวคำต้องห้ามของตัวเอง แล้วหลอกล่อให้เพื่อนพูดคำต้องห้ามออกมา",
     "components": [
       "สายคาดหัว",
       "การ์ดคำต้องห้าม",
       "คู่มือโหมดการเล่น"
     ],
-    "setup": "ทุกคนสวมสายคาดหัวและเสียบการ์ดคำต้องห้ามโดยห้ามดูคำของตัวเอง แต่สามารถมองเห็นคำของเพื่อนทุกคนได้",
-    "rules": "สนทนากันตามปกติหรือเล่นตามโหมดที่เลือก พร้อมหาจังหวะหลอกล่อให้เพื่อนเผลอพูดคำบนหัวของตัวเอง",
-    "win": "ผู้เล่นที่หลบเลี่ยงคำต้องห้ามของตัวเองได้จนจบเกมหรือเหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=LPJC92vWCXI",
     "infoSource": "เทพลีลา / WAROX Catalog",
     "lastVerified": "2026-12-21"
@@ -151,14 +131,10 @@
     "time": "15–30",
     "minutes": 30,
     "age": "18+",
-    "desc": "ชุดคำต้องห้ามสำหรับวงปาร์ตี้ผู้ใหญ่ เพิ่มคำศัพท์ชวนขำและจังหวะปั่นประสาทในวงเพื่อน",
     "components": [
       "สายคาดหัว",
       "การ์ดคำต้องห้ามชุด 18+"
     ],
-    "setup": "สวมสายคาดหัวและเสียบการ์ดคำโดยไม่ให้เจ้าของการ์ดเห็นคำของตนเอง",
-    "rules": "พูดคุยหรือเล่นมินิเกมตามข้อตกลงของวงเพื่อล่อให้อีกฝ่ายหลุดพูดคำต้องห้าม",
-    "win": "ผู้ที่รอดจากการพูดคำต้องห้ามได้นานที่สุดหรือทำคะแนนได้ตามเป้าเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=kmWA00UDPVM",
     "infoSource": "เทพลีลา",
     "lastVerified": "2026-12-21"
@@ -176,15 +152,11 @@
     "time": "15–30",
     "minutes": 20,
     "age": "12+",
-    "desc": "เกมปาร์ตี้สืบสวนกลิ่นอายลี้ลับ ช่วยกันสื่อสารผ่านถ้วยแก้วเพื่อหาตัวคนร้ายหรือวิญญาณที่ซ่อนอยู่ในวง",
     "components": [
       "กระดานอักษรผีถ้วยแก้ว",
       "ถ้วยแก้ว",
       "การ์ดบทบาทและการ์ดเบาะแส"
     ],
-    "setup": "แจกการ์ดบทบาทลับให้ผู้เล่นทุกคน วางกระดานกลางวงและคว่ำถ้วยแก้วไว้ที่จุดเริ่มต้น",
-    "rules": "ผู้เล่นถามคำถามและร่วมกันเลื่อนถ้วยแก้วเพื่อตีความคำใบ้ พร้อมจับสังเกตว่าใครกำลังบิดเบือนคำตอบ",
-    "win": "ฝ่ายคนเป็นชนะเมื่อระบุตัวคนร้าย/วิญญาณได้ถูกต้อง ส่วนฝ่ายวิญญาณชนะหากปกปิดตัวตนได้สำเร็จ",
     "videoUrl": "https://www.youtube.com/watch?v=KDGZC6mB9-s",
     "infoSource": "BGN / The Haunted Glass",
     "lastVerified": "2026-12-21"
@@ -202,16 +174,12 @@
     "time": "45",
     "minutes": 45,
     "age": "10+",
-    "desc": "ออกสำรวจดันเจียน ปราบมอนสเตอร์ และนำวัตถุดิบมาปรุงอาหารเพื่อฟื้นพลังและทำคะแนน (ธีม Dungeon Meshi)",
     "components": [
       "การ์ดปาร์ตี้และตัวละคร",
       "การ์ดมอนสเตอร์และดันเจียน",
       "การ์ดวัตถุดิบและเมนูอาหาร",
       "ลูกเต๋าและโทเคน"
     ],
-    "setup": "จัดกองการ์ดดันเจียนและมอนสเตอร์ แจกทีมตัวละครและเสบียงเริ่มต้นให้ผู้เล่นแต่ละคน",
-    "rules": "เปิดการ์ดสำรวจดันเจียน เลือกต่อสู้หรือหลบเลี่ยง นำซากมอนสเตอร์มาปรุงอาหารตามสูตรเพื่อเพิ่มพลังให้ทีมและสะสมคะแนน",
-    "win": "ผู้เล่นที่พิชิตดันเจียนหรือมีคะแนนรวมจากการผจญภัยและเมนูอาหารมากที่สุดเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=PEMdpocOroM",
     "infoSource": "Siam Board Games",
     "lastVerified": "2026-12-21"
@@ -228,16 +196,12 @@
     "time": "15",
     "minutes": 15,
     "age": "8+",
-    "desc": "เกมคีบและเรียงชิ้นส่วนอาหารปิ้งย่างบนเตาในกล่องเหล็ก ใช้ความนิ่งและมือที่แม่นยำ",
     "components": [
       "กล่องเหล็กเตาปิ้งย่าง",
       "ที่คีบ",
       "ชิ้นไม้อาหารปิ้งย่าง",
       "การ์ดคำสั่ง"
     ],
-    "setup": "เปิดกล่องเหล็กใช้เป็นเตาย่าง วางชิ้นส่วนอาหารไว้ข้างเตาและสับกองการ์ดคำสั่ง",
-    "rules": "จั่วการ์ดเพื่อดูวัตถุดิบที่ต้องใช้ แล้วใช้ที่คีบหยิบไปวางซ้อนบนเตาย่างโดยไม่ให้ชิ้นส่วนอื่นร่วงหล่น",
-    "win": "ผู้เล่นที่ทำตามการ์ดคำสั่งครบตามกำหนดหรือทำอาหารตกน้อยที่สุดเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=8mdkeUveXxM",
     "infoSource": "Alley Cat Games",
     "lastVerified": "2026-12-21"
@@ -254,16 +218,12 @@
     "time": "15",
     "minutes": 15,
     "age": "6+",
-    "desc": "เกมพกพาวางท่อนฟืนและถ่านไฟด้วยคีมคีบ สร้างกองไฟสามมิติให้สูงขึ้นโดยไม่ให้ถล่ม",
     "components": [
       "กล่องเหล็กแผ่นรองกองไฟ",
       "คีมคีบ",
       "ท่อนไม้ฟืนและก้อนถ่าน",
       "การ์ดฟืน"
     ],
-    "setup": "วางฐานกองไฟกลางโต๊ะ และเตรียมกองการ์ดพร้อมท่อนฟืนและถ่านไว้ใกล้ตัว",
-    "rules": "จั่วการ์ดแล้วใช้คีมคีบหยิบท่อนฟืนและก้อนถ่านมาวางซ้อนบนกองไฟตามรูปในการ์ด",
-    "win": "หากผู้เล่นคนใดทำกองไฟถล่มจะแพ้ทันที ผู้เล่นที่เหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=ETU8qEZgcl4",
     "infoSource": "Alley Cat Games",
     "lastVerified": "2026-12-21"
@@ -281,16 +241,12 @@
     "time": "15",
     "minutes": 15,
     "age": "6+",
-    "desc": "ภาคกลางคืนของ Tinderblox เพิ่มลูกเล่นฟืนและกฎใหม่ที่ท้าทายความนิ่งยิ่งขึ้น สามารถเล่นเดี่ยวหรือรวมกับภาคหลักได้",
     "components": [
       "กล่องเหล็กฐานกองไฟ",
       "คีมคีบ",
       "ท่อนไม้และก้อนถ่านชุดกลางคืน",
       "การ์ดฟืน"
     ],
-    "setup": "ตั้งฐานกองไฟกลางวงและวางการ์ดชุดกลางคืนไว้ให้ทุกคนหยิบถึง",
-    "rules": "ผลัดกันจั่วการ์ดและใช้คีมคีบวางท่อนฟืนกับก้อนถ่านตามเงื่อนไขของการ์ดกลางคืนโดยห้ามทำไฟดับหรือพัง",
-    "win": "ผู้เล่นที่ไม่ทำกองไฟถล่มและอยู่รอดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=eJLuwSETJdI",
     "infoSource": "Alley Cat Games",
     "lastVerified": "2026-12-21"
@@ -307,13 +263,9 @@
     "time": "45–60",
     "minutes": 60,
     "age": "18+",
-    "desc": "การ์ดเกมสายปาร์ตี้ภาพประกอบกวนๆ โดย จ๊อด 8ริ้ว จั่วการ์ดทำภารกิจ บลัฟ และแกล้งเพื่อนร่วมวง",
     "components": [
       "สำรับการ์ดคำสั่งและเหตุการณ์ Spirit Dak"
     ],
-    "setup": "สับสำรับการ์ดให้เรียบร้อยแล้ววางคว่ำหน้าไว้กลางวง",
-    "rules": "ผู้เล่นผลัดกันจั่วการ์ดทีละใบ อ่านคำสั่งให้ทุกคนฟัง แล้วทำตามกติกาบนการ์ดใบนั้น",
-    "win": "เล่นต่อเนื่องเพื่อความสนุกในวงปาร์ตี้ หรือนับคะแนน/ผู้รอดตามกติกาที่ตกลงกัน",
     "infoSource": "Spirit Dak / Lanlalen",
     "lastVerified": "2026-12-21"
   },
@@ -329,15 +281,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมพ่อมดทายคาถาสุดป่วน คุณมองเห็นหินเวทมนตร์ของเพื่อนทุกคน แต่ไม่เห็นของตัวเอง ต้องเดาแล้วร่ายคาถาให้ถูก",
     "components": [
       "แท่นหินเวทมนตร์",
       "ลูกเต๋า",
       "การ์ดพลังชีวิตและโทเคนคะแนน"
     ],
-    "setup": "สุ่มแท่นหินเวทมนตร์ให้ทุกคนคนละ 5 ชิ้นหันหน้าออกให้คนอื่นเห็น ส่วนที่เหลือคว่ำไว้เป็นกองลับ",
-    "rules": "ในเทิร์นของคุณ เลือกทายและร่ายคาถาจากหินที่คิดว่ามีอยู่ด้านหน้า หากมีจริงจะได้ใช้เอฟเฟกต์และร่ายต่อได้ แต่ถ้าทายผิดจะเสียพลังชีวิต",
-    "win": "ผู้เล่นที่สะสมแต้มจากการกำจัดคู่แข่งหรือร่ายคาถาจนหินหมดก่อนครบตามรอบที่กำหนดเป็นผู้ชนะ",
     "infoSource": "Abraca...What? / Korea Boardgames",
     "lastVerified": "2026-12-21"
   },
@@ -353,15 +301,11 @@
     "time": "20–30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมร่วมมือไขปริศนาในยานอวกาศ ผู้เล่น 1 คนรับบท AI ที่ถูกรบกวนสัญญาณและต้องใบ้รหัสให้ลูกเรือแก้ก่อนเตาปฏิกรณ์ระเบิด",
     "components": [
       "กระดานสัญญาณ",
       "การ์ดสถานการณ์",
       "โทเคนคำใบ้และสัญลักษณ์"
     ],
-    "setup": "เลือก 1 คนเป็น AI และคนอื่นเป็นลูกเรือ ตั้งค่าสถานการณ์เริ่มต้นตามภารกิจที่เลือก",
-    "rules": "AI ส่งสัญญาณรหัสแบบจำกัดผ่านสัญลักษณ์บนกระดาน ลูกเรือช่วยกันวิเคราะห์และตั้งค่าตำแหน่งให้ตรงกับรหัสลับของ AI",
-    "win": "ทีมชนะร่วมกันเมื่อไขรหัสครบตามภารกิจก่อนเวลาหรือจำนวนรอบหมดลง",
     "infoSource": "Portal Games",
     "lastVerified": "2026-12-21"
   },
@@ -377,16 +321,12 @@
     "time": "60–120",
     "minutes": 120,
     "age": "14+",
-    "desc": "เกมสงครามเชิงกลยุทธ์แบบ 2 ผู้เล่น จำลองการรุกรานอังกฤษของกองทัพไวกิงปะทะแองโกล-แซกซอน",
     "components": [
       "แผนที่เกาะอังกฤษ",
       "หมากกองทัพและเรือ",
       "การ์ดกลยุทธ์",
       "ลูกเต๋าต่อสู้"
     ],
-    "setup": "เลือกฝ่ายไวกิงหรือแองโกล-แซกซอน จัดวางกองทัพเริ่มต้นตามสถานการณ์ที่ระบุ",
-    "rules": "ผลัดกันใช้การ์ดสั่งการ เคลื่อนทัพ ยกพลขึ้นบก ยึดพื้นที่ และทอยลูกเต๋าตัดสินการรบ",
-    "win": "ฝ่ายที่บรรลุเป้าหมายยึดเมืองสำคัญหรือทำคะแนนตามเงื่อนไขของสถานการณ์ได้ก่อนเป็นผู้ชนะ",
     "infoSource": "Amon Amarth Board Game",
     "lastVerified": "2026-12-21"
   },
@@ -403,15 +343,11 @@
     "time": "60–120",
     "minutes": 90,
     "age": "14+",
-    "desc": "เกมการ์ดร่วมมือแนวสืบสวนสยองขวัญจักรวาล Lovecraft รับบทนักสืบคลี่คลายคดีลึกลับและเอาชีวิตรอด",
     "components": [
       "การ์ดนักสืบและเด็คผู้เล่น",
       "การ์ดสถานที่และเนื้อเรื่อง",
       "โทเคนความโกลาหล เบาะแส และความเสียหาย"
     ],
-    "setup": "เลือกนักสืบ จัดเด็คส่วนตัว เตรียมกระเป๋าโทเคนความโกลาหล และตั้งค่าการ์ดบทนำของเนื้อเรื่อง",
-    "rules": "ผลัดกันใช้ 3 แอ็กชันต่อรอบในการเดินทาง สืบเบาะแส ต่อสู้กับอสุรกาย จากนั้นจั่วการ์ดภัยคุกคามจากฝั่งตำนาน",
-    "win": "ร่วมมือกันไขปริศนาของบทนั้นให้สำเร็จก่อนที่ตัวนับหายนะจะเต็มหรือนักสืบหมดสติทั้งหมด",
     "infoSource": "Fantasy Flight Games",
     "lastVerified": "2026-12-21"
   },
@@ -423,7 +359,6 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ยาก",
-    "desc": "วางแผนสร้างสวนสัตว์สมัยใหม่ จัดการพื้นที่ กรงสัตว์ การ์ดผู้สนับสนุน และโครงการอนุรักษ์",
     "cover": "https://www.goedkopegezelschapsspellen.nl/files/images/8799.jpg",
     "minutes": 150,
     "time": "90–150",
@@ -436,9 +371,6 @@
       "การ์ดสัตว์/ผู้สนับสนุน/โครงการ",
       "ไทล์กรงและโทเคน"
     ],
-    "setup": "รับกระดานสวนสัตว์ การ์ดแอ็กชัน 5 ใบเรียงช่อง 1–5 การ์ดเริ่มต้น และเงิน 25 เหรียญ",
-    "rules": "เลือกใช้การ์ดแอ็กชัน 1 ใบ (สร้างกรง, จั่วการ์ด, เลี้ยงสัตว์, สมาคม, ผู้สนับสนุน) ความแรงขึ้นอยู่กับช่องที่การ์ดอยู่ แล้ววนกลับไปช่อง 1",
-    "win": "เมื่อมีผู้เล่นทำคะแนนความน่าดึงดูดและอนุรักษ์มาบรรจบกัน จบรอบสุดท้ายแล้วใครมีผลต่างคะแนนมากที่สุดชนะ",
     "infoSource": "Feuerland Spiele",
     "lastVerified": "2026-12-21"
   },
@@ -455,16 +387,12 @@
     "time": "90–150",
     "minutes": 150,
     "age": "14+",
-    "desc": "ภาคเสริมของ Ark Nova เพิ่มสัตว์ทะเล พิพิธภัณฑ์สัตว์น้ำ มหาวิทยาลัยใหม่ และการ์ดแอ็กชันแบบอสมมาตร",
     "components": [
       "การ์ดสัตว์ทะเลและผู้สนับสนุน",
       "ไทล์พิพิธภัณฑ์สัตว์น้ำ",
       "การ์ดแอ็กชันทางเลือก",
       "โทเคนใหม่"
     ],
-    "setup": "นำการ์ดและไทล์พิพิธภัณฑ์สัตว์น้ำผสมเข้ากับชุดหลัก Ark Nova และดราฟต์การ์ดแอ็กชันใหม่ตามคู่มือ",
-    "rules": "ใช้กติกาหลักของ Ark Nova ร่วมกับความสามารถเฉพาะของสัตว์ทะเล ระบบคลื่นหมุนเวียนการ์ด และโบนัสมหาวิทยาลัยใหม่",
-    "win": "ใช้เงื่อนไขจบเกมและนับคะแนนเช่นเดียวกับภาคหลัก Ark Nova",
     "infoSource": "Feuerland Spiele",
     "lastVerified": "2026-12-21"
   },
@@ -476,7 +404,6 @@
     "hi": 10,
     "type": "จับโกหก",
     "level": "กลาง",
-    "desc": "แบ่งฝ่ายลับระหว่างอัศวินแห่งอาเธอร์กับสมุนมอร์เดร็ด จัดทีมทำภารกิจและจับผิดคนบ่อนทำลาย",
     "cover": "data:image/webp;base64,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",
     "minutes": 30,
     "time": "30",
@@ -488,9 +415,6 @@
       "การ์ดโหวตผ่าน/ล้มเหลว",
       "โทเคนผู้นำทีม"
     ],
-    "setup": "สุ่มแจกการ์ดฝ่ายดีและฝ่ายร้ายแบบลับ จากนั้นให้ฝ่ายร้าย (และเมอร์ลิน) ลืมตาดูพวกเดียวกันตามขั้นตอนเปิดเกม",
-    "rules": "ผู้นำเสนอชื่อทีมออกภารกิจ ทุกคนโหวตเห็นด้วยหรือไม่ หากทีมผ่านโหวต สมาชิกในทีมจะส่งการ์ดสำเร็จหรือล้มเหลวแบบลับ",
-    "win": "ฝ่ายดีชนะเมื่อทำภารกิจสำเร็จ 3 จาก 5 รอบ (และไม่โดนแอสซาซินสังหารเมอร์ลิน) ฝ่ายร้ายชนะเมื่อภารกิจล้มเหลว 3 รอบ",
     "infoSource": "Indie Boards & Cards",
     "lastVerified": "2026-12-21"
   },
@@ -502,7 +426,6 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "หยิบกระเบื้องสีจากโรงงานกลางมาจัดเรียงลงกำแพงพระราชวัง เพื่อทำคะแนนจากแนวตั้ง แนวนอน และชุดสี",
     "cover": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN_Azul1_3d_box-700x700.jpg",
     "minutes": 45,
     "time": "30–45",
@@ -515,9 +438,6 @@
       "กระเบื้องสี 100 ชิ้น",
       "ถุงผ้าและโทเคนผู้เล่นคนแรก"
     ],
-    "setup": "วางจานโรงงานตามจำนวนผู้เล่น สุ่มหยิบกระเบื้องสีวางจานละ 4 ชิ้น",
-    "rules": "ผลัดกันเลือกหยิบกระเบื้องสีเดียวกันทั้งหมดจาก 1 จาน (ที่เหลือปัดเข้ากลาง) แล้ววางลงแถวรอเพื่อนำไปติดกำแพงตอนจบเฟส",
-    "win": "เกมจบเมื่อมีคนเรียงกระเบื้องครบ 1 แนวนอนบนกำแพง นับคะแนนโบนัสแถว คอลัมน์ และชุดสี ใครสูงสุดชนะ",
     "infoSource": "Next Move Games",
     "lastVerified": "2026-12-21"
   },
@@ -533,15 +453,11 @@
     "time": "15",
     "minutes": 15,
     "age": "8+",
-    "desc": "เวอร์ชันทอยลูกเต๋าของเกมคาวบอยชื่อดัง ลุ้นยิงปืน เติมพลัง และเดาว่าใครเป็นนายอำเภอ คนร้าย หรือผู้ทรยศ",
     "components": [
       "ลูกเต๋าพิเศษ 5 ลูก",
       "การ์ดบทบาทและตัวละคร",
       "โทเคนกระสุนและลูกธนู"
     ],
-    "setup": "แจกการ์ดบทบาทลับ (นายอำเภอเปิดหน้า) แจกการ์ดตัวละครและกระสุนพลังชีวิตตามระบุ",
-    "rules": "ทอยลูกเต๋า 5 ลูก (ทอยซ้ำได้สูงสุด 2 ครั้ง ยกเว้นหน้าไดนาไมต์) เพื่อยิงคู่แข่ง ดื่มเบียร์เพิ่มเลือด หรือระวังลูกธนูอินเดียนแดง",
-    "win": "นายอำเภอและผู้ช่วยชนะเมื่อกำจัดโจรและผู้ทรยศหมด โจรชนะเมื่อนายอำเภอตาย ส่วนผู้ทรยศต้องเหลือรอดเป็นคนสุดท้าย",
     "infoSource": "dV Giochi",
     "lastVerified": "2026-12-21"
   },
@@ -557,15 +473,11 @@
     "time": "15",
     "minutes": 15,
     "age": "4+",
-    "desc": "เกมฝึกทักษะมือและความไวสำหรับเด็กและครอบครัว ใช้แม่เหล็กหรืออุปกรณ์ช่วยเก็บรวบรวมไข่มุกสีเข้าฐานของตัวเอง",
     "components": [
       "ฐานกระดาน",
       "ลูกปัดไข่มุกสี",
       "อุปกรณ์เก็บไข่มุก"
     ],
-    "setup": "เทลูกปัดไข่มุกไว้ตรงกลางฐานและแจกอุปกรณ์เก็บให้ผู้เล่นคนละชิ้น",
-    "rules": "เริ่มพร้อมกันหรือผลัดกันเก็บไข่มุกสีตามเป้าหมายที่กำหนดโดยไม่ให้ตกหล่น",
-    "win": "ผู้ที่เก็บไข่มุกได้ครบตามจำนวนหรือมากที่สุดเป็นผู้ชนะ",
     "infoSource": "Children / Family Board Game Catalog",
     "lastVerified": "2026-12-21"
   },
@@ -581,14 +493,10 @@
     "time": "15",
     "minutes": 15,
     "age": "8+",
-    "desc": "เกมการ์ดปาร์ตี้สุดฮาธีมหมี Betakkuma แข่งกันเอาตัวรอดและแกล้งเพื่อนด้วยการ์ดเอฟเฟกต์สายป่วน",
     "components": [
       "สำรับการ์ด Betakkuma Fart & Furious",
       "คู่มือกติกา"
     ],
-    "setup": "สับสำรับและแจกการ์ดเริ่มต้นให้ผู้เล่นทุกคน",
-    "rules": "ผลัดกันเล่นการ์ดเพื่อป้องกันตัว โจมตี หรือป่วนผู้เล่นคนอื่นในวง",
-    "win": "ผู้เล่นที่ทำตามเงื่อนไขชนะหรือเหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "infoSource": "Analog Games / Betakkuma",
     "lastVerified": "2026-12-21"
   },
@@ -604,15 +512,11 @@
     "time": "15–30",
     "minutes": 20,
     "age": "6+",
-    "desc": "เกมบิงโกคลาสสิกสำหรับเล่นเป็นกลุ่มใหญ่ สุ่มเรียกหมายเลขและลุ้นวางตัวมาร์คให้เรียงครบแถว",
     "components": [
       "การ์ดตารางบิงโก",
       "ตัวเลขสุ่ม",
       "เบี้ยวางช่อง"
     ],
-    "setup": "แจกการ์ดบิงโกให้ผู้เล่นคนละ 1 แผ่น พร้อมเบี้ยสำหรับวางช่องตัวเลข",
-    "rules": "ผู้ดำเนินเกมสุ่มเรียกตัวเลขทีละตัว ผู้เล่นที่มีเลขตรงกันให้วางเบี้ยลงในช่องนั้น",
-    "win": "ผู้ที่เรียงเบี้ยครบแถวแนวนอน แนวตั้ง หรือแนวทแยงตามกติกาและตะโกน “บิงโก!” ก่อนเป็นผู้ชนะ",
     "infoSource": "Standard Bingo Rules",
     "lastVerified": "2026-12-21"
   },
@@ -628,13 +532,9 @@
     "time": "20",
     "minutes": 20,
     "age": "12+",
-    "desc": "เกมทายปริศนาคดีสยอง 1 คนอ่านโจทย์สั้นๆ และรู้เฉลย ส่วนคนอื่นต้องช่วยกันถามคำถามที่ตอบได้แค่ “ใช่ / ไม่ใช่” เพื่อไขความจริง",
     "components": [
       "การ์ดปริศนา 50 ใบ (ด้านหน้าเป็นโจทย์ ด้านหลังเป็นเฉลย)"
     ],
-    "setup": "เลือก 1 คนเป็นผู้อ่านปริศนา หยิบการ์ด 1 ใบอ่านโจทย์ให้ทุกคนฟังโดยห้ามเปิดเผยคำเฉลยด้านหลัง",
-    "rules": "ผู้เล่นคนอื่นช่วยกันตั้งคำถามปลายปิด ผู้อ่านตอบได้เพียง “ใช่”, “ไม่ใช่” หรือ “ไม่เกี่ยวข้อง” จนกว่าจะปะติดปะต่อเรื่องราวได้",
-    "win": "เกมจบเมื่อผู้เล่นร่วมกันไขความจริงเบื้องหลังปริศนาได้ครบถ้วน",
     "infoSource": "Moses. Verlag",
     "lastVerified": "2026-12-21"
   },
@@ -651,13 +551,9 @@
     "time": "20",
     "minutes": 20,
     "age": "12+",
-    "desc": "ภาคเสริมธีมเหตุการณ์สุดพังและเรื่องราวชวนอึ้งในชุด Black Stories ทายความจริงจากคำถาม ใช่ / ไม่ใช่",
     "components": [
       "การ์ดปริศนา 50 ใบ (โจทย์และเฉลย)"
     ],
-    "setup": "เลือกผู้อ่าน 1 คน หยิบการ์ด 1 ใบอ่านโจทย์หน้าการ์ดให้ทุกคนฟังโดยไม่เปิดเผยเฉลย",
-    "rules": "ผู้เล่นคนอื่นช่วยกันตั้งคำถามปลายปิดให้ผู้อ่านตอบ “ใช่”, “ไม่ใช่” หรือ “ไม่เกี่ยวข้อง” เพื่อปะติดปะต่อเรื่องราว",
-    "win": "ผู้เล่นร่วมกันไขความจริงเบื้องหลังเหตุการณ์ได้ครบถ้วนถือว่าจบปริศนา",
     "infoSource": "Moses. Verlag",
     "lastVerified": "2026-12-21"
   },
@@ -673,15 +569,11 @@
     "time": "20–30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมร่วมมือกู้ระเบิดสุดลุ้น ผู้เล่นต้องสื่อสารและคาดเดาตัวเลขสายไฟเพื่อตัดสายให้ถูกคู่ก่อนระเบิดทำงาน",
     "components": [
       "แท่นวางสายไฟและไทล์สายไฟ",
       "การ์ดตัวละครและอุปกรณ์",
       "กระดานชนวนระเบิดและโทเคน"
     ],
-    "setup": "เลือกภารกิจ แจกไทล์สายไฟวางเรียงบนแท่นส่วนตัวจากน้อยไปมาก และตั้งค่าตัวนับความผิดพลาด",
-    "rules": "ในเทิร์นของคุณ เลือกชี้สายไฟของเพื่อน 1 เส้นที่คิดว่าเป็นตัวเลขเดียวกับสายไฟในแท่นของคุณ หากทายถูกให้ตัดออกทั้งคู่ หากผิดตัวนับระเบิดจะขยับขึ้น",
-    "win": "ทีมชนะร่วมกันเมื่อตัดสายไฟทั้งหมดได้สำเร็จก่อนตัวนับระเบิดถึงขีดสุด",
     "videoUrl": "https://www.youtube.com/watch?v=QlVaZABu0tY",
     "infoSource": "Cocktail Games / STAYgo",
     "lastVerified": "2026-12-21"
@@ -698,16 +590,12 @@
     "time": "60–120",
     "minutes": 120,
     "age": "14+",
-    "desc": "เกมวางแผนเศรษฐกิจยุคปฏิวัติอุตสาหกรรม สร้างเครือข่ายคลองและรางรถไฟ พัฒนาโรงงาน และส่งขายสินค้า",
     "components": [
       "กระดานแผนที่เบอร์มิงแฮม",
       "กระดานผู้เล่นและไทล์โรงงาน",
       "การ์ดสถานที่และอุตสาหกรรม",
       "โทเคนถ่านหิน เหล็ก เบียร์ และเงิน"
     ],
-    "setup": "วางตลาดทรัพยากรและไทล์ผู้ค้า แจกการ์ดคนละ 8 ใบ เงินเริ่มต้น 17 ปอนด์ และจัดเรียงไทล์อุตสาหกรรมบนกระดานส่วนตัว",
-    "rules": "เล่น 2 ยุค (ยุคคลอง และยุครถไฟ) ในแต่ละเทิร์นใช้การ์ด 2 ใบเพื่อทำแอ็กชัน เช่น สร้างโรงงาน สร้างเส้นทาง พัฒนาเทคโนโลยี ขายสินค้า หรือกู้เงิน",
-    "win": "จบยุครถไฟนับคะแนนรวมจากเครือข่ายเส้นทางและโรงงานที่พลิกหน้าแล้ว ใครคะแนนสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=feHGwLw57Gs",
     "infoSource": "Roxley Games",
     "lastVerified": "2026-12-21",
@@ -730,15 +618,11 @@
     "time": "30–45",
     "minutes": 45,
     "age": "10+",
-    "desc": "เกมดวล 2 คน แข่งกันบริหารหมู่บ้านคู่แข่ง ผลิตทั้งขนมปังและเบียร์ตลอด 6 ปีอุดมสมบูรณ์และปีแล้ง",
     "components": [
       "กระดานหมู่บ้าน",
       "การ์ดวัตถุดิบ/สูตร/อัปเกรด",
       "โทเคนข้าวสาลี ข้าวบาร์เลย์ น้ำ ฮอปส์ ขนมปัง และเบียร์"
     ],
-    "setup": "วางกระดานกลาง เตรียมทรัพยากรในโกดัง และแจกการ์ดเริ่มต้นคนละ 5 ใบ",
-    "rules": "สลับกันเล่น 6 รอบ (ปีอุดมสมบูรณ์สลับปีแล้ง) ใช้การ์ดเพื่อเก็บเกี่ยวทรัพยากร อบขนมปัง/ต้มเบียร์ หรืออัปเกรดหมู่บ้าน",
-    "win": "หลังจบปีที่ 6 คะแนนของคุณจะเท่ากับค่าที่ “ต่ำกว่า” ระหว่างคะแนนขนมปังกับคะแนนเบียร์ ใครสูงกว่าชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=oLiEaNL9RI8",
     "infoSource": "Deep Print Games",
     "lastVerified": "2026-12-21"
@@ -755,15 +639,11 @@
     "time": "15",
     "minutes": 15,
     "age": "7+",
-    "desc": "เกมปาร์ตี้ตัวต่อเลโก้จับคู่ 2 คน คนหนึ่งถือแบบแล้วบอกใบ้ อีกคนต้องต่อตัวต่อตามคำบอกให้ไวที่สุด",
     "components": [
       "ตัวต่อ LEGO",
       "การ์ดแบบจำลอง",
       "การ์ดท้าทายและนาฬิกาทราย"
     ],
-    "setup": "จับคู่ทีมละ 2 คน แบ่งหน้าที่เป็น “คนบอก” กับ “คนต่อ” และวางตัวต่อไว้ตรงกลาง",
-    "rules": "คนบอกจั่วการ์ดแบบจำลองแล้วอธิบายด้วยคำพูดเท่านั้น (ห้ามชี้หรือจับตัวต่อ) ให้คนต่อประกอบให้ตรงแบบก่อนหมดเวลา",
-    "win": "ทีมที่สะสมคะแนนจากการต่อแบบสำเร็จมากที่สุดหลังจบรอบที่กำหนดเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=fnMlFF3nlFo",
     "infoSource": "Dotted Games / Asmodee",
     "lastVerified": "2026-12-21"
@@ -780,16 +660,12 @@
     "time": "20–40",
     "minutes": 40,
     "age": "13+",
-    "desc": "เกมรถม้าหนีโรคระบาดปี 1350 ผู้เล่นต้องรีบขึ้นรถม้าออกจากเมืองให้ได้โดยไม่ติดเชื้อจากเพื่อนร่วมทางที่อาจป่วยอยู่",
     "components": [
       "เสื่อกระดานรถม้า",
       "หมากรถม้าและตัวละคร",
       "การ์ดอาการป่วยและแอปเปิล",
       "ลูกเต๋า"
     ],
-    "setup": "วางรถม้า 3 คันเรียงต่อกัน สุ่มแจกการ์ดอาการป่วยแบบลับให้ผู้เล่นทุกคน และวางหมากตัวละครบนรถม้า",
-    "rules": "ในเทิร์นของคุณ เลือกทอยลูกเต๋าเพื่อขยับรถม้า สับเปลี่ยนที่นั่ง หรือใช้การ์ดไอเทมและแลกการ์ดอาการป่วย",
-    "win": "ผู้เล่นที่ไม่ได้ติดเชื้อและพาตัวเองบนรถม้าเข้าเส้นชัยได้ก่อนเป็นผู้ชนะ (หากติดเชื้อหมด ทุกคนแพ้หรือผู้ติดเชื้อชนะตามเงื่อนไข)",
     "videoUrl": "https://www.youtube.com/watch?v=Bh8cERTD_6Y",
     "infoSource": "Facade Games",
     "lastVerified": "2026-12-21"
@@ -806,14 +682,10 @@
     "time": "30–45",
     "minutes": 45,
     "age": "10+",
-    "desc": "แข่งขันกันสร้างหอคอยบาเบลให้สูงเสียดฟ้า บริหารการ์ดก่อสร้างและร่วมมือหรือขัดขวางคู่แข่งเพื่อทำคะแนนสูงสุด",
     "components": [
       "การ์ดหอคอยและสิ่งก่อสร้าง",
       "โทเคนคะแนนและทรัพยากร"
     ],
-    "setup": "สับกองการ์ดก่อสร้าง แจกการ์ดเริ่มต้นให้ผู้เล่นทุกคนเท่ากันและวางพื้นที่ก่อสร้างกลางโต๊ะ",
-    "rules": "ผลัดกันเล่นการ์ดเพื่อต่อเติมชั้นหอคอย ใช้ความสามารถพิเศษของชั้นต่าง ๆ หรือทำลายจังหวะของคู่แข่ง",
-    "win": "เมื่อหอคอยสร้างครบตามเงื่อนไขหรือกองการ์ดหมด ผู้เล่นที่มีคะแนนรวมสูงสุดเป็นผู้ชนะ",
     "infoSource": "Builders of Babel Rules",
     "lastVerified": "2026-12-21"
   },
@@ -825,7 +697,6 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "เกมต่อผ้าห่มแสนน่ารัก หยิบแผ่นผ้าสีและลวดลายมาวางบนกระดานเพื่อดึงดูดน้องแมวและเย็บกระดุมให้ครบสี",
     "thaiName": "คาลิโก้",
     "time": "30–45",
     "minutes": 45,
@@ -835,9 +706,6 @@
       "ไทล์ผ้าลวดลายและสี",
       "ไทล์แบบร่างและโทเคนแมว/กระดุม"
     ],
-    "setup": "รับกระดานผ้าห่ม ไทล์แบบร่าง 3 ชิ้น และไทล์ผ้าเริ่มต้นบนมือ 2 ชิ้น พร้อมสุ่มแมว 3 ตัวไว้กลางโต๊ะ",
-    "rules": "ในแต่ละเทิร์น วางไทล์ผ้า 1 ชิ้นลงบนกระดานของคุณ จากนั้นหยิบไทล์ใหม่จากตลาด 1 ชิ้น",
-    "win": "เมื่อวางครบทุกช่องบนกระดาน นับคะแนนจากไทล์แบบร่าง แมวที่ดึงดูดได้ และกระดุมสี ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=OtFx0ceevXE",
     "infoSource": "Flatout Games",
     "lastVerified": "2026-12-21",
@@ -856,7 +724,6 @@
     "hi": 8,
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "เกมทายผลแข่งอูฐสุดป่วน อูฐขี่คอกันได้และอาจมีอูฐบ้าวิ่งย้อนศร วางเดิมพันให้แม่นแล้วรวยที่สุด",
     "thaiName": "คาเมลอัพ",
     "time": "30",
     "minutes": 30,
@@ -867,9 +734,6 @@
       "อูฐไม้ 7 ตัว",
       "การ์ดเดิมพันและเหรียญ"
     ],
-    "setup": "วางอูฐ 5 สีในจุดเริ่มต้นตามผลทอยเต๋า แจกเงินเริ่มต้นและการ์ดเดิมพันให้ผู้เล่นทุกคน",
-    "rules": "ผลัดกันเลือกทำ 1 อย่าง: หยิบใบเดิมพันรอบนั้น, ทอยเต๋าจากพีระมิดเพื่อเดินอูฐ, วางไทล์ทะเลทราย หรือทายแชมป์/บ๊วยของเกม",
-    "win": "เมื่ออูฐตัวแรกเข้าเส้นชัย นับเงินรางวัลจากการ์ดทายผลทั้งหมด ใครรวยที่สุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=_zwQt80cIFM",
     "infoSource": "Pretzel Games",
     "lastVerified": "2026-12-21"
@@ -886,15 +750,11 @@
     "time": "30",
     "minutes": 30,
     "age": "14+",
-    "desc": "เกมสะสมการ์ดภาพใสมาซ้อนทับกันเป็นงานศิลปะ เพื่อจัดองค์ประกอบไอคอนให้ตรงตามเงื่อนไขคะแนน",
     "components": [
       "การ์ดภาพใสพร้อมซอง",
       "การ์ดเป้าหมายคะแนน",
       "โทเคนแรงบันดาลใจและริบบิ้นคะแนน"
     ],
-    "setup": "เปิดการ์ดภาพใส 5 ใบเรียงแถวบนเสื่อผ้า สุ่มการ์ดเป้าหมาย 4 ใบ และแจกโทเคนแรงบันดาลใจคนละ 4 ชิ้น",
-    "rules": "เลือกรับการ์ดภาพใส 1 ใบ (ใช้โทเคนวางข้ามใบที่ไม่เอา) หรือนำการ์ดภาพใส 3 ใบมาซ้อนกันเพื่อสร้างภาพวาดรับริบบิ้นคะแนน",
-    "win": "เมื่อทุกคนสร้างภาพวาดครบคนละ 3 ภาพ นับคะแนนจากริบบิ้นทั้งหมด ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=i25Yd36gOoQ",
     "infoSource": "Road To Infamy Games",
     "lastVerified": "2026-12-21"
@@ -911,15 +771,11 @@
     "time": "20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมโจรสลัดลุ้นดวง จั่วไทล์ลูกเรือจากถุงแล้วตัดสินใจว่าจะเก็บหน้านี้หรือพลิกไปอีกด้านเพื่อจัดวางลงบนเรือ",
     "components": [
       "กระดานเรือโจรสลัด",
       "ไทล์ตัวละครสองหน้า",
       "เหรียญทองและแผนที่สมบัติ"
     ],
-    "setup": "แจกกระดานเรือให้ผู้เล่นคนละ 1 แผ่น วางไทล์ตัวละครทั้งหมดลงในถุงผ้า",
-    "rules": "จั่วไทล์ 1 ชิ้นจากถุง หากไม่พอใจสามารถพลิกดูอีกด้านได้ 1 ครั้ง (แต่ต้องใช้ด้านนั้นทันที) แล้ววางลงในคอลัมน์บนเรือ",
-    "win": "เมื่อมีผู้เล่นเติมไทล์เต็ม 4 คอลัมน์ จบรอบแล้วนับคะแนนเหรียญและความสามารถลูกเรือ ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=fYdzvJH-V4A",
     "infoSource": "PlayPunk / Tower Tactic Games",
     "lastVerified": "2026-12-21",
@@ -942,16 +798,12 @@
     "time": "30–45",
     "minutes": 45,
     "age": "10+",
-    "desc": "เกม Flip & Write วาดแผนที่อาณาจักรตามการ์ดรูปร่างที่เปิดได้ในแต่ละฤดูกาล พร้อมรับมือสัตว์ประหลาดที่มาป่วน",
     "components": [
       "กระดาษแผนที่",
       "การ์ดสำรวจและฤดูกาล",
       "การ์ดคำสั่งพระราชินี (คะแนน)",
       "ดินสอ"
     ],
-    "setup": "แจกกระดาษแผนที่คนละ 1 แผ่น สุ่มการ์ดคะแนน 4 ใบประจำฤดูกาล A–D และวางกองการ์ดสำรวจ",
-    "rules": "เปิดการ์ดสำรวจพร้อมกันทุกคน แล้ววาดรูปร่างและประเภทภูมิประเทศลงบนแผนที่ของตัวเอง หากเจอการ์ดซุ่มโจมตีให้แลกกระดาษกับเพื่อนวาดสัตว์ประหลาด",
-    "win": "เล่นครบ 4 ฤดูกาล นับคะแนนรวมจากเป้าหมายแต่ละฤดูกาลหักลบช่องว่างรอบสัตว์ประหลาด ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=Qixm0rpn4f8",
     "infoSource": "Thunderworks Games",
     "lastVerified": "2026-12-21"
@@ -964,7 +816,6 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "จัดวางภูมิประเทศและจับคู่สัตว์ป่าแห่งแปซิฟิกตะวันตกเฉียงเหนือ เพื่อสร้างระบบนิเวศที่สมดุลและทำคะแนนสูงสุด",
     "thaiName": "คาสคาเดีย",
     "time": "30–45",
     "minutes": 45,
@@ -975,9 +826,6 @@
       "การ์ดเงื่อนไขคะแนนสัตว์",
       "โทเคนลูกสน"
     ],
-    "setup": "แจกไทล์เริ่มต้นคนละ 1 ชุด สุ่มการ์ดเงื่อนไขสัตว์ 5 ใบ และเปิดตลาดไทล์คู่โทเคนสัตว์ 4 ชุด",
-    "rules": "ผลัดกันเลือกคู่ไทล์ภูมิประเทศและโทเคนสัตว์จากตลาด 1 ชุด นำมาต่อขยายแผนที่และวางสัตว์บนถิ่นที่อยู่อาศัยที่รองรับ",
-    "win": "เล่นครบ 20 รอบ นับคะแนนจากการ์ดสัตว์ทั้ง 5 ชนิดและพื้นที่ภูมิประเทศที่ใหญ่ที่สุด ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=ItTpLTkSQUw",
     "infoSource": "Flatout Games",
     "lastVerified": "2026-12-21",
@@ -1000,16 +848,12 @@
     "time": "30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมโจรปล้นธนาคารแบ่งสมบัติสุดฮา ชี้ปืนโฟมใส่เพื่อนพร้อมกัน แล้วลุ้นว่ากระบอกไหนมีกระสุนจริงหรือกระสุนเปล่า",
     "components": [
       "ปืนโฟม",
       "การ์ดกระสุนจริง/หลอก",
       "การ์ดสมบัติและเงินสด",
       "โทเคนบาดแผลและเจ้าพ่อ"
     ],
-    "setup": "แจกปืนโฟมและชุดการ์ดกระสุน (จริง 3 ใบ หลอก 5 ใบ) ให้ทุกคน และเปิดการ์ดสมบัติรอบแรก 8 ใบ",
-    "rules": "ทุกคนแอบเลือกการ์ดกระสุนคว่ำไว้ นับ 1–2–3 ชี้ปืนใส่เป้าหมาย แล้วเลือกจะหมอบยอมแพ้หรือวัดใจยืนรับกระสุนเพื่อชิงส่วนแบ่ง",
-    "win": "ผู้เล่นที่รอดชีวิตและสะสมมูลค่าสมบัติรวมมากที่สุดหลังจบ 8 รอบเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=G-O40IPquT8",
     "infoSource": "Repos Production",
     "lastVerified": "2026-12-21"
@@ -1022,14 +866,10 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "สร้างหมู่บ้าน ถนน และเมืองบนเกาะคาทาน ทอยเต๋าเก็บทรัพยากรและเจรจาแลกเปลี่ยนเพื่อสะสมครบ 10 แต้ม",
     "cover": "https://www.calendarclub.ca/cdn/shop/files/Catan_Base_Game_6th_Edition.jpg?v=1781717549&width=2048",
     "banner": "data:image/webp;base64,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",
     "minutes": 90,
     "time": "60–120",
-    "setup": "ประกอบเกาะคาทานวางตัวเลขสุ่ม และผลัดกันตั้งหมู่บ้านพร้อมถนนเริ่มต้นคนละ 2 ชุด",
-    "rules": "ทอยลูกเต๋า 2 ลูกเพื่อแจกทรัพยากรตามช่องตัวเลข จากนั้นเจรจาแลกเปลี่ยนกับเพื่อนและจ่ายทรัพยากรสร้างถนน หมู่บ้าน เมือง หรือการ์ดพัฒนา",
-    "win": "ผู้เล่นคนแรกที่สะสมคะแนนชัยชนะถึง 10 แต้มในเทิร์นของตนเองเป็นผู้ชนะ",
     "coverSource": "https://www.calendarclub.ca/collections/traditions-are-created-here",
     "thaiName": "คาทาน",
     "age": "10+",
@@ -1057,15 +897,11 @@
     "time": "60–120",
     "minutes": 120,
     "age": "10+",
-    "desc": "ชุดขยายของเกม Catan เพื่อให้เล่นได้สูงสุด 5–6 คน พร้อมกฎพิเศษสร้างระหว่างเทิร์น",
     "components": [
       "แผ่นภูมิประเทศเพิ่มเติม",
       "หมากผู้เล่นสีน้ำตาลและเขียว",
       "การ์ดทรัพยากรและพัฒนาเพิ่ม"
     ],
-    "setup": "นำแผ่นภูมิประเทศและทรัพยากรของภาคเสริมรวมกับภาคหลัก Catan เพื่อขยายแผนที่ให้ใหญ่ขึ้น",
-    "rules": "ใช้กติกาหลักของ Catan ร่วมกับช่วงก่อสร้างพิเศษหลังจบเทิร์นของผู้เล่นทุกคนเพื่อให้เกมลื่นไหลเมื่อเล่น 5–6 คน",
-    "win": "ผู้เล่นคนแรกที่สะสมครบ 10 แต้มเป็นผู้ชนะ",
     "infoSource": "Catan Studio",
     "lastVerified": "2026-12-21"
   },
@@ -1081,16 +917,12 @@
     "time": "30",
     "minutes": 30,
     "age": "6+",
-    "desc": "คาทานฉบับเข้าใจง่ายสำหรับครอบครัวและเด็ก เล่นเป็นโจรสลัดสร้างค่ายและเรือสำรวจเกาะมหาสมบัติ",
     "components": [
       "กระดานเกาะโจรสลัด",
       "ค่ายโจรสลัดและเรือ",
       "ไทล์ทรัพยากร",
       "การ์ดนกแก้วโคโคและลูกเต๋า"
     ],
-    "setup": "วางกระดานกลาง แจกค่ายโจรสลัดเริ่มต้นให้ทุกคนตามสีและทรัพยากรเริ่มต้น",
-    "rules": "ทอยลูกเต๋า 1 ลูกเพื่อรับทรัพยากร (หรือขยับกัปตันผีหากออกเลข 6) แล้วนำไม้ ดาบ ทอง สับปะรด ไปสร้างค่ายและเรือ",
-    "win": "ผู้เล่นคนแรกที่สร้างค่ายโจรสลัดครบ 7 แห่งบนเกาะเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=wpa3JTkiqVU",
     "infoSource": "Catan Studio",
     "lastVerified": "2026-12-21",
@@ -1113,15 +945,11 @@
     "time": "20–40",
     "minutes": 30,
     "age": "13+",
-    "desc": "เกม Trick-Taking แนวควอนตัม การ์ดในมือไม่มีสีตายตัวจนกว่าคุณจะลงเล่น และต้องเดาจำนวนรอบที่จะชนะให้แม่นยำ",
     "components": [
       "การ์ดแมวสีดำเลข 1–9",
       "กระดานวิจัยกลาง",
       "กระดานผู้เล่นและโทเคน"
     ],
-    "setup": "แจกการ์ดตามจำนวนผู้เล่น จากนั้นทุกคนเลือกทิ้งการ์ด 1 ใบ และทายจำนวนครั้งที่จะชนะในรอบนั้น",
-    "rules": "ลงการ์ดตามกติกา Trick-Taking โดยประกาศสีของการ์ดตอนลงเล่น พร้อมวางโทเคนลงบนตารางวิจัยกลาง (ห้ามซ้ำช่องที่มีคนลงแล้ว)",
-    "win": "เล่นตามจำนวนรอบที่กำหนด นับคะแนนจากจำนวนที่ชนะบวกโบนัสกลุ่มโทเคนและการทายถูก ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=ToeI887Xnw8",
     "infoSource": "Bezier Games",
     "lastVerified": "2026-12-21"
@@ -1138,15 +966,11 @@
     "time": "15–30",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมดราฟต์การ์ด 3x3 เลือกรับน้องแมว อาหาร ของเล่น และคอสตูมมาดูแลให้ครบถ้วนโดยไม่ให้เหลือแมวหิว",
     "components": [
       "การ์ดแมว อาหาร ของเล่น คอสตูม สเปรย์",
       "โทเคนแมวจรและอาหาร",
       "แผ่นจดคะแนน"
     ],
-    "setup": "วางการ์ด 9 ใบเป็นตาราง 3x3 กลางโต๊ะ และวางหมากแมวไว้ที่ขอบแถว/คอลัมน์ที่เพิ่งถูกหยิบไป",
-    "rules": "ผลัดกันเลือกหยิบการ์ดทั้งแถวหรือทั้งคอลัมน์ (3 ใบ) จากตาราง 3x3 แล้วเติมการ์ดใหม่แทนที่",
-    "win": "เมื่อกองการ์ดหมด นับคะแนนจากแมวที่ให้อาหารครบ ของเล่น คอสตูม และแมวจร ใครสูงสุดชนะ",
     "infoSource": "AEG",
     "lastVerified": "2026-12-21"
   },
@@ -1162,15 +986,11 @@
     "time": "20–50",
     "minutes": 35,
     "age": "14+",
-    "desc": "บอร์ดเกม Trick-Taking ฝีมือคนไทย รับบทผู้บัญชาการกองทัพแมว ส่งแมวลงสังเวียนโคลอสเซียมและใช้สกิลชิงชัย",
     "components": [
       "การ์ดนักรบแมว",
       "กระดานสังเวียนและแทร็กคะแนน",
       "โทเคนสกิลและพลัง"
     ],
-    "setup": "เลือกผู้บัญชาการแมว แจกการ์ดในมือและเตรียมสนามประลองกลางโต๊ะ",
-    "rules": "เล่นการ์ดประชันพลังในแต่ละรอบแบบ Trick-Taking ผสมความสามารถพิเศษของนักรบแมวเพื่อคุมความได้เปรียบและเก็บแต้ม",
-    "win": "ผู้เล่นที่สะสมคะแนนชัยชนะในสังเวียนได้สูงสุดเมื่อจบรอบที่กำหนดเป็นผู้ชนะ",
     "infoSource": "Meeple Geek / Catlosseum",
     "lastVerified": "2026-12-21"
   },
@@ -1186,15 +1006,11 @@
     "time": "15",
     "minutes": 15,
     "age": "6+",
-    "desc": "เกมปาร์ตี้ฝึกความไวและปฏิกิริยาตอบสนอง แข่งกันใช้อุ้งเท้าแมวตะครุบหนูให้ตรงตามสีหรือเงื่อนไขที่กำหนด",
     "components": [
       "อุ้งเท้าแมว",
       "การ์ด/ฟิกเกอร์หนู",
       "ลูกเต๋าหรือการ์ดคำสั่ง"
     ],
-    "setup": "วางหนูไว้กลางโต๊ะและแจกอุ้งเท้าแมวให้ผู้เล่นคนละชิ้น",
-    "rules": "ทอยลูกเต๋าหรือเปิดการ์ดโจทย์ ทุกคนแข่งกันใช้อุ้งเท้าตะครุบหนูเป้าหมายให้ไวที่สุด",
-    "win": "ผู้ที่ตะครุบหนูได้ถูกต้องมากที่สุดตามเป้าหมายเป็นผู้ชนะ",
     "infoSource": "Family Action Game Catalog",
     "lastVerified": "2026-12-21"
   },
@@ -1210,16 +1026,12 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมวัดใจบนเรือเหาะ ทุกคนนั่งเรือไปด้วยกัน กัปตันต้องทอยเต๋าฝ่าภัยพิบัติ ส่วนผู้โดยสารต้องตัดสินใจว่าจะโดดลงเอาสมบัติหรืออยู่ต่อ",
     "components": [
       "เรือเหาะ 3 มิติ",
       "ไทล์เมืองลอยฟ้า 9 แห่ง",
       "ลูกเต๋าภัยพิบัติ",
       "การ์ดอุปกรณ์และสมบัติ"
     ],
-    "setup": "วางไทล์เมืองเรียงตามลำดับมูลค่า วางเรือเหาะที่เมืองแรก และแจกการ์ดอุปกรณ์เริ่มต้นให้ทุกคน",
-    "rules": "กัปตันทอยเต๋าดูภัยพิบัติ ผู้โดยสารแต่ละคนผลัดกันตัดสินใจว่าจะ “อยู่ต่อ” หรือ “ลงจากเรือ” เพื่อรับสมบัติเมืองนั้น จากนั้นกัปตันต้องลงการ์ดแก้ภัยให้ครบ",
-    "win": "เล่นหลายรอบจนมีผู้เล่นสะสมสมบัติรวมถึง 50 คะแนนขึ้นไปเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=XpFXOUcroy0",
     "infoSource": "BLAM!",
     "lastVerified": "2026-12-21"
@@ -1236,15 +1048,11 @@
     "time": "15",
     "minutes": 15,
     "age": "8+",
-    "desc": "เกมจับโกหกสุดป่วนในคืนหลับตา หนูหัวขโมยแอบตื่นมากินชีสตอนกลางคืน ส่วนหนูตัวอื่นต้องสังเกตและโหวตจับคนร้าย",
     "components": [
       "ถ้วยทอยเต๋าและลูกเต๋า",
       "การ์ดบทบาทหนู",
       "โทเคนชีส"
     ],
-    "setup": "แจกการ์ดบทบาทลับ (หนูง่วงนอนหรือหนูขโมยชีส) และให้ทุกคนทอยเต๋าในถ้วยเพื่อดูเวลาตื่นของตัวเอง",
-    "rules": "ทุกคนหลับตา ไล่เวลาตื่น 1–6 นาฬิกา หนูที่ตื่นพร้อมกันจะเห็นว่าใครขโมยชีส จากนั้นตื่นขึ้นมาคุยและโหวตจับตัวหัวขโมย",
-    "win": "หนูง่วงนอนชนะเมื่อโหวตจับหนูขโมยชีสได้ถูก ฝ่ายขโมยชนะหากรอดจากการโหวต",
     "infoSource": "Cheese Thief / Jolly Dutch",
     "lastVerified": "2026-12-21"
   },
@@ -1260,13 +1068,9 @@
     "time": "20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมจัดวางการ์ดไดโนเสาร์ สร้างระบบนิเวศกินพืชและกินเนื้อพร้อมทำภารกิจเป้าหมายให้ได้คะแนนสูงสุด",
     "components": [
       "การ์ดไดโนเสาร์สองด้าน (ไดโนเสาร์/เป้าหมาย)"
     ],
-    "setup": "แจกการ์ดเป้าหมายส่วนตัวให้ผู้เล่น และเปิดตลาดการ์ดไดโนเสาร์กลางโต๊ะ",
-    "rules": "ผลัดกันเลือกหยิบการ์ดมาต่อขยายพื้นที่ไดโนเสาร์ของตนเอง (8 ใบต่อ 1 เกม) โดยจัดวางให้สัตว์กินเนื้อ สัตว์กินพืช และอาหารสอดคล้องกัน",
-    "win": "เมื่อทุกคนวางครบ 8 ใบ นับคะแนนจากการ์ดไดโนเสาร์และการ์ดเป้าหมาย ใครสูงสุดชนะ",
     "infoSource": "Allplay / BoardGameTables",
     "lastVerified": "2026-12-21"
   },
@@ -1283,15 +1087,11 @@
     "time": "15",
     "minutes": 15,
     "age": "10+",
-    "desc": "เกมใบ้คำแบ่ง 2 ทีม หัวหน้าสายลับต้องใบ้คำ 1 คำพร้อมตัวเลข เพื่อเชื่อมโยงคำหลายใบให้ลูกทีมทายถูกโดยไม่โดนมือสังหาร",
     "components": [
       "การ์ดคำศัพท์ภาษาไทย/อังกฤษ",
       "การ์ดแผนที่รหัสลับ",
       "การ์ดสายลับและมือสังหาร"
     ],
-    "setup": "แบ่งผู้เล่นเป็น 2 ทีม (แดง/น้ำเงิน) เลือกหัวหน้าทีมละ 1 คน วางการ์ดคำ 25 ใบเป็นตาราง 5x5 และเปิดการ์ดแผนที่เฉพาะหัวหน้าดู",
-    "rules": "หัวหน้าทีมพูดคำใบ้ 1 คำ + ตัวเลขจำนวนคำที่เกี่ยวข้อง ลูกทีมช่วยกันชี้ทายคำให้ครบก่อนอีกทีม",
-    "win": "ทีมที่ทายคำของฝ่ายตัวเองครบทุกใบก่อนชนะ (หากเผลอชี้โดนการ์ดมือสังหารจะแพ้ทันที)",
     "infoSource": "Czech Games Edition / Siam Board Games",
     "lastVerified": "2026-12-21"
   },
@@ -1307,15 +1107,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "รับบทบาริสต้าแข่งกันชงเครื่องดื่มตามออเดอร์ที่หลั่งไหลเข้ามา เก็บคะแนนให้มากที่สุดก่อนโดนออเดอร์ค้างทับร้าน",
     "components": [
       "กระดานวัตถุดิบ",
       "แก้วเครื่องดื่มและโทเคนวัตถุดิบ",
       "การ์ดออเดอร์และอัปเกรด"
     ],
-    "setup": "วางกระดานและกองออเดอร์กลางโต๊ะ แจกกระดานผู้เล่น แก้ว 3 ใบ และไทล์อัปเกรด 4 ชิ้น ให้ผู้เล่นคนแรกวางออเดอร์ 2 ใบที่ช่อง 1 และ 1 ใบที่ช่อง 2 ส่วนคนอื่นวางช่องละ 1 ใบ จากนั้นวางตัวหมากและรับวัตถุดิบเริ่มต้น ถ้าเล่น 2 คน ให้ใช้ตัวหมากคนละ 2 ตัวตามกติกาหน้า 8",
-    "rules": "ก่อนเดินสามารถแลกออเดอร์ที่ทำสำเร็จ 3 ใบเพื่อเปิดอัปเกรด 1 ชิ้น จากนั้นเดินแนวตั้งหรือแนวนอน 1–3 ช่องเพื่อเก็บวัตถุดิบ แบ่งลงแก้วและเสิร์ฟเมื่อส่วนผสมตรงตามออเดอร์ ส่งออเดอร์ใหม่ให้ผู้เล่นถัดไปตามจำนวนที่เสิร์ฟ แล้วเลื่อนออเดอร์ที่ค้างลงหนึ่งช่อง ออเดอร์ที่หลุดจากช่อง 4 กลายเป็นใบปรับ เล่น 2 คนให้ขยับตัวหมากเพียงตัวเดียวต่อเทิร์นและจั่วออเดอร์เพิ่มให้ตัวเองท้ายเทิร์น",
-    "win": "เมื่อจั่วออเดอร์ไม่ได้หรือมีคนสะสมใบปรับอย่างน้อย 5 ใบ ให้เล่นจนจบรอบตามกติกา นับออเดอร์สำเร็จที่ยังเก็บไว้ใบละ +1 อัปเกรดที่เปิดแล้วชิ้นละ +2 และใบปรับใบละ −1 คะแนนสูงสุดชนะ ถ้าเสมอให้เทียบจำนวนออเดอร์สำเร็จ แล้วเทียบโทเคนเร่งด่วน ถ้ายังเท่ากันให้ชนะร่วมกัน",
     "videoUrl": "https://www.youtube.com/watch?v=QDnlpSYDszY",
     "infoSource": "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2024/01/Web_Coffee_Rush_Rulebook_EN.pdf",
     "lastVerified": "2026-12-21"
@@ -1333,16 +1129,12 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "ภาคเสริม Coffee Rush ที่ต้องใช้เกมหลัก เพิ่มออเดอร์พร้อมเค้ก การ์ดเค้กสำหรับเปิดใช้ความสามารถ และไทล์อัปเกรดใหม่",
     "components": [
       "กระดานผู้เล่นภาคเสริม 4 แผ่น",
       "ออเดอร์ภาคเสริม 30 ใบ",
       "ชิ้นเค้ก 32 ชิ้น และการ์ดเค้ก 60 ใบ",
       "ตัวหมาก 2 ตัว ไทล์อัปเกรด 12 ชิ้น และถาดวัตถุดิบ 2 ถาด"
     ],
-    "setup": "ใช้กระดานผู้เล่นจากภาคเสริม สุ่มนำออเดอร์ภาคหลักออก 30, 20 หรือ 10 ใบ เมื่อเล่น 2, 3 หรือ 4 คนตามลำดับ ผสมออเดอร์ที่เหลือกับออเดอร์ภาคเสริม แยกกองการ์ดเค้กและแจกคนละ 1 ใบ แล้วเลือกด้านกระดานและวางไทล์อัปเกรดชุดเดียวกันสำหรับทุกคน",
-    "rules": "ใช้ลำดับเทิร์นของภาคหลัก เมื่อจั่วออเดอร์แล้วใบบนสุดของกองที่เปิดขึ้นใหม่มีสัญลักษณ์เค้ก ให้วางชิ้นเค้กบนออเดอร์ที่เพิ่งจั่ว เสิร์ฟออเดอร์นั้นสำเร็จแล้วจั่วการ์ดเค้ก 1 ใบ ก่อนเสิร์ฟออเดอร์สามารถเล่นการ์ดเค้กเพื่อใช้ความสามารถ หรือทิ้ง 2 ใบแลกโทเคนเร่งด่วน 1 อัน จบเทิร์นเก็บการ์ดเค้กได้ไม่เกิน 3 ใบ",
-    "win": "ใช้เงื่อนไขจบเกมและนับคะแนนรวมเช่นเดียวกับภาคหลัก Coffee Rush",
     "videoUrl": "https://www.youtube.com/watch?v=K5so5UzWmv8",
     "infoSource": "https://cdnfile.koreaboardgames.com/_data/QR/Rules_EN/Coffee%20Rush%20Piece%20Of%20Cake_Rules_EN_web.pdf",
     "lastVerified": "2026-12-21",
@@ -1360,14 +1152,10 @@
     "time": "15",
     "minutes": 15,
     "age": "10+",
-    "desc": "เกมบลัฟสุดเข้มข้น ใช้ความสามารถของการ์ดตัวละคร 2 ใบในมือแบบคว่ำหน้า จะพูดจริงหรือโกหกก็ได้แต่อย่าโดนจับได้",
     "components": [
       "การ์ดตัวละคร (Duke, Assassin, Captain, Ambassador, Contessa)",
       "เหรียญเงิน"
     ],
-    "setup": "แจกการ์ดตัวละครคว่ำหน้าให้ทุกคนคนละ 2 ใบ และเหรียญเริ่มต้นคนละ 2 เหรียญ",
-    "rules": "ผลัดกันประกาศใช้แอ็กชัน (จะอ้างความสามารถการ์ดที่ไม่มีก็ได้) ผู้เล่นอื่นสามารถท้าจับโกหก หรือใช้การ์ดขวางได้",
-    "win": "ผู้ที่เสียการ์ดครบ 2 ใบจะตกรอบ ผู้เล่นที่เหลือรอดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=1mxqFzWC1xM",
     "infoSource": "Indie Boards & Cards",
     "lastVerified": "2026-12-21"
@@ -1380,7 +1168,6 @@
     "hi": 6,
     "type": "จับโกหก",
     "level": "ง่าย",
-    "desc": "เกม Coup เวอร์ชันภาษาไทย อ่านง่าย เล่นไว บลัฟและจับผิดเพื่อชิงอำนาจเป็นคนสุดท้ายที่เหลือรอด",
     "thaiName": "คูป โค่นอำนาจ (ฉบับภาษาไทย)",
     "edition": "Thailand Edition",
     "time": "15",
@@ -1390,9 +1177,6 @@
       "การ์ดตัวละครภาษาไทย",
       "เหรียญเงินและแผ่นสรุปกติกา"
     ],
-    "setup": "แจกการ์ดบทบาทคว่ำหน้าคนละ 2 ใบ และเงินเริ่มต้น 2 เหรียญ",
-    "rules": "เลือกทำแอ็กชันพื้นฐานหรืออ้างความสามารถตัวละคร ใครสงสัยสามารถท้าเปิดการ์ดได้ หากจับโกหกสำเร็จอีกฝ่ายต้องเสียการ์ด 1 ใบ",
-    "win": "ผู้เล่นคนสุดท้ายที่ยังมีการ์ดเหลืออยู่เป็นผู้ชนะ",
     "infoSource": "Siam Board Games",
     "lastVerified": "2026-12-21"
   },
@@ -1408,15 +1192,11 @@
     "time": "20–30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมวางแผนชิงอิทธิพลในราชสำนัก เล่นการ์ด 3 ใบต่อรอบ: 1 ใบให้ตัวเอง 1 ใบให้คู่แข่ง และ 1 ใบปั้นคะแนนในวังราชินี",
     "components": [
       "เสื่อผ้ากระดานโต๊ะราชินี",
       "การ์ดขุนนาง 6 ตระกูล",
       "การ์ดภารกิจลับ"
     ],
-    "setup": "ปูแผ่นโต๊ะราชินี สับการ์ดขุนนางแล้วสุ่มนำออก 30, 18, 6 หรือ 0 ใบ สำหรับผู้เล่น 2, 3, 4 หรือ 5 คนตามลำดับ แจกขุนนางคนละ 3 ใบกับภารกิจลับคนละ 2 ใบ สีฟ้าและสีขาวอย่างละใบ แล้วตั้งกองขุนนางที่เหลือ",
-    "rules": "เล่นการ์ดในมือครบ 3 ใบในเทิร์นเดียว แบ่งลงโต๊ะราชินี หน้าตัวเอง และหน้าคู่แข่งหนึ่งคน อย่างละใบ ที่โต๊ะราชินีให้เลือกวางเหนือหรือใต้ตำแหน่งตระกูลของการ์ด ใช้ความสามารถพิเศษของการ์ดตามบทบาท จากนั้นจั่วใหม่ 3 ใบไว้เล่นเทิร์นถัดไปถ้ากองยังมีการ์ด",
-    "win": "เมื่อกองจั่วและมือทุกคนหมด ให้เปิดสายลับแล้วเทียบจำนวนการ์ดเหนือและใต้โต๊ะราชินีแยกตามตระกูล การ์ดในพื้นที่ผู้เล่นมีค่า +1 ถ้าตระกูลนั้นอยู่ฝ่ายบนมากกว่า −1 ถ้าฝ่ายล่างมากกว่า หรือ 0 ถ้าเท่ากัน ขุนนางนับเป็นสองใบทั้งตอนเทียบและคิดคะแนน ภารกิจลับที่สำเร็จเพิ่มใบละ 3 คะแนน ผู้มีคะแนนสูงสุดชนะและชนะร่วมกันได้",
     "videoUrl": "https://www.youtube.com/watch?v=bwdO_yaJOiQ",
     "infoSource": "https://catchupgames.com/nos-jeux/courtisans/",
     "lastVerified": "2026-12-21"
@@ -1433,13 +1213,9 @@
     "time": "15",
     "minutes": 15,
     "age": "6+",
-    "desc": "เกมการ์ดความไวและสังเกต จับคู่สี ตัวเลข หรือสัญลักษณ์จากการพลิกการ์ดให้ไวที่สุด",
     "components": [
       "สำรับการ์ด Crazy Flip"
     ],
-    "setup": "แจกการ์ดให้ผู้เล่นทุกคนเท่ากันหรือวางกองกลางตามกติกาที่เลือก",
-    "rules": "พลิกการ์ดและแข่งกันลงหรือตบการ์ดที่ตรงเงื่อนไขให้เร็วกว่าคู่แข่ง",
-    "win": "ผู้เล่นที่กำจัดการ์ดในมือหมดก่อนหรือสะสมคะแนนได้สูงสุดเป็นผู้ชนะ",
     "infoSource": "Crazy Flip Card Game",
     "lastVerified": "2026-12-21"
   },
@@ -1455,16 +1231,12 @@
     "time": "60",
     "minutes": 60,
     "age": "12+",
-    "desc": "ส่งเชฟสัตว์ต่างขนาด 3 ตัวไปแย่งซื้อวัตถุดิบในตลาดแบบซ่อนแผน เพื่อนำมาปรุงอาหารเสิร์ฟนักวิจารณ์",
     "components": [
       "กระดานตลาดวัตถุดิบ",
       "เชฟสัตว์ 3 ขนาด",
       "การ์ดสถานที่และนักวิจารณ์",
       "โทเคนวัตถุดิบและดาว"
     ],
-    "setup": "วางกระดานตลาด 7 สถานที่ เปิดการ์ดนักวิจารณ์ 3 ใบ และรับฉากกั้นพร้อมเชฟ 3 ตัวประจำสี",
-    "rules": "วางโทเคนสถานที่หลังฉากกั้นแล้วเปิดพร้อมกัน เชฟตัวเล็กได้เลือกของก่อนแต่ถือได้น้อย ส่วนตัวใหญ่ถือได้เยอะกว่า",
-    "win": "จบ 7 รอบ ปรุงจานสุดท้ายให้นักวิจารณ์ นับดาวรวมจากอาหารที่เสิร์ฟและข่าวลือ ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=TgNweQQXGFc",
     "infoSource": "Cardboard Alchemy / Tower Tactic Games",
     "lastVerified": "2026-12-21"
@@ -1481,15 +1253,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมกบกระโดดชิงบึง พาฝูงกบของคุณกระโดดข้ามใบบัวและแกล้งกบคู่แข่งให้อยู่รอดเป็นตัวสุดท้าย",
     "components": [
       "กระดานบึงใบบัว",
       "โทเคนกบประจำสี",
       "ใบบัวเอฟเฟกต์พิเศษ"
     ],
-    "setup": "ต่อแผ่นบึงใบบัวแบบสุ่มและวางราชินีกบกับกบลูกน้องของแต่ละคนลงบนบึง",
-    "rules": "ผลัดกันเดินกบ 1 ช่องเพื่อเปิดใบบัวและใช้ความสามารถของใบบัวนั้น (เช่น กระโดดซ้ำ, ดีดกบตัวอื่น)",
-    "win": "ผู้เล่นที่เหลือราชินีกบบนบึงเป็นคนสุดท้ายเป็นผู้ชนะ",
     "infoSource": "Croak! Board Game",
     "lastVerified": "2026-12-21"
   },
@@ -1505,15 +1273,11 @@
     "time": "15–20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมชี้เลือกอัญมณีพร้อมกัน ถ้าชี้ซ้ำกับเพื่อนจะอดทั้งคู่ หรือเลือกชี้ขโมยอัญมณีที่เพื่อนถืออยู่แทน",
     "components": [
       "แผ่นเห็ดอัญมณี",
       "อัญมณีสีต่าง ๆ",
       "โทเคนตัวผู้เล่น"
     ],
-    "setup": "วางแผ่นเห็ดตรงกลางและสุ่มอัญมณีวางบนเห็ดแต่ละดอกตามจำนวนผู้เล่น",
-    "rules": "นับ 1–2–3 แล้วชี้เห็ดหรือกระเป๋าอัญมณีของเพื่อนพร้อมกัน ถ้ามีคนชี้เห็ดดอกเดียวกับคุณจะไม่ได้ของ ถ้าชี้คนเดียวจะได้อัญมณีทั้งหมดบนเห็ดนั้น",
-    "win": "เมื่ออัญมณีหมดกอง นับคะแนนจากจำนวนและชุดสี (ชุดละ 3 สีได้โบนัส) ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=4mIacJSpQXQ",
     "infoSource": "Playte / Lanlalen",
     "lastVerified": "2026-12-21"
@@ -1530,15 +1294,11 @@
     "time": "20",
     "minutes": 20,
     "age": "14+",
-    "desc": "เกมสืบสวนจับฆาตกรแบบซ่อนบทบาท (Deception) นิติเวชใบ้เบาะแสด้วยแผ่นวิเคราะห์ ส่วนฆาตกรต้องปั่นหัวให้ทุกคนสงสัยผิดคน",
     "components": [
       "การ์ดอาวุธและหลักฐาน",
       "การ์ดบทบาท",
       "กระดานฉากนิติเวชและกระสุนปืน"
     ],
-    "setup": "แจกการ์ดอาวุธและหลักฐานคนละ 4 ใบ แจกบทบาทลับ (นิติเวชเปิดหน้า) จากนั้นให้ฆาตกรเลือกอาวุธ+หลักฐาน 1 คู่ให้นิติเวชดูตอนทุกคนหลับตา",
-    "rules": "นิติเวชวางกระสุนชี้คำใบ้บนกระดานฉาก (ห้ามพูด) ทุกคนอภิปรายและมีสิทธิ์ยิงจับผู้ต้องสงสัยได้คนละ 1 ครั้ง",
-    "win": "ทีมสืบสวนชนะเมื่อทายคู่ “อาวุธ+หลักฐาน” ของฆาตกรถูก ฝ่ายฆาตกรชนะหากไม่มีใครทายถูกจนจบ 3 รอบ",
     "videoUrl": "https://www.youtube.com/watch?v=HFEASIID2oU",
     "infoSource": "Grey Fox Games / Siam Board Games",
     "lastVerified": "2026-12-21"
@@ -1555,13 +1315,9 @@
     "time": "20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมการ์ดนกเหลี่ยมสุดน่ารัก จัดแถวการ์ดนกบนกิ่งไม้เพื่อรวบรวมฝูงนกชนิดเดียวกันให้ครบเซต",
     "components": [
       "การ์ดนก 8 สายพันธุ์ (110 ใบ)"
     ],
-    "setup": "วางการ์ดนก 4 แถวบนโต๊ะ (แถวละ 3 ใบต่างชนิด) แจกการ์ดขึ้นมือคนละ 8 ใบ และนกเริ่มต้นคนละ 1 ตัว",
-    "rules": "เลือกการ์ดนก 1 ชนิดจากมือทั้งหมดไปวางต่อหัวหรือท้ายแถว หากประกบชนนกชนิดเดียวกันได้ จะเก็บนกที่คั่นอยู่ตรงกลางทั้งหมดขึ้นมือ แล้วสะสมฝูงลงหน้าตัวเอง",
-    "win": "ผู้เล่นคนแรกที่สะสมฝูงนกครบ 7 ชนิดต่างกัน หรือ 2 ชนิดที่มีฝูงละ 3 ฝูงเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=x5eauAF2LLg",
     "infoSource": "Catch Up Games",
     "lastVerified": "2026-12-21"
@@ -1578,14 +1334,10 @@
     "time": "15–30",
     "minutes": 25,
     "age": "8+",
-    "desc": "เกมถอดรหัสตัวเลข (Da Vinci Code) ทายตัวเลขเรียงลำดับสีขาว-ดำที่ซ่อนอยู่ด้านหน้าของคู่แข่ง",
     "components": [
       "ไทล์ตัวเลข 0–11 (สีดำและสีขาว)",
       "ไทล์ขีด (-)"
     ],
-    "setup": "คว่ำไทล์ทั้งหมดแล้วสุ่มหยิบคนละ 4 ชิ้น (3 ชิ้นถ้าเล่น 4 คน) ตั้งเรียงจากน้อยไปมากโดยหันตัวเลขเข้าหาตัว",
-    "rules": "จั่วไทล์ใหม่ 1 ชิ้นแล้วชี้ทายตัวเลขของคู่แข่ง 1 ตัว หากทายถูกคู่แข่งต้องหงายไทล์นั้นและคุณทายต่อได้ หากผิดต้องหงายไทล์ที่เพิ่งจั่วมา",
-    "win": "ผู้เล่นที่ยังเหลือไทล์คว่ำหน้าอยู่เป็นคนสุดท้ายเป็นผู้ชนะ",
     "infoSource": "Da Vinci Code Board Game",
     "lastVerified": "2026-12-21"
   },
@@ -1601,16 +1353,12 @@
     "time": "45–60",
     "minutes": 60,
     "age": "14+",
-    "desc": "เกมเอาชีวิตรอด 4v1 จากเกมดัง ฝ่ายผู้รอดชีวิตต้องซ่อมเครื่องปั่นไฟหนี ส่วนฆาตกรต้องไล่ล่าจับแขวนตะขอ",
     "components": [
       "กระดานแผนที่ 2 ด้าน",
       "ฟิกเกอร์ผู้รอดชีวิตและฆาตกร",
       "การ์ดเคลื่อนที่และทักษะ",
       "ลูกเต๋าทักษะและโทเคน"
     ],
-    "setup": "เลือก 1 คนเป็นฆาตกร ที่เหลือเป็นผู้รอดชีวิต วางเครื่องปั่นไฟ ตะขอ และตู้เก็บของบนแผนที่ตามระบุ",
-    "rules": "ทุกคนวางแผนเลือกการ์ดเคลื่อนที่แบบคว่ำหน้าพร้อมกัน จากนั้นเปิดทีละคนเพื่อเดิน ซ่อมเครื่องปั่นไฟ หรือไล่ล่าโจมตี",
-    "win": "ผู้รอดชีวิตชนะเมื่อซ่อมเครื่องปั่นไฟครบและเปิดประตูหนีออกได้ ฆาตกรชนะเมื่อเก็บแต้มสังเวยครบตามกำหนด",
     "videoUrl": "https://www.youtube.com/watch?v=uB1Zh7qjRcs",
     "infoSource": "Level 99 Games",
     "lastVerified": "2026-12-21"
@@ -1627,15 +1375,11 @@
     "time": "90",
     "minutes": 60,
     "age": "14+",
-    "desc": "เกมปาร์ตี้ฮั้วกันโหวตกำจัดเพื่อน! รวมหัวกันโหวตคัดคนออกทีละคนเพื่อแบ่งทองคำแท่ง แต่ระวังอย่าไว้ใจใครมากเกินไป",
     "components": [
       "การ์ดโหวตประจำสีผู้เล่น",
       "แท่งทองคำ",
       "การ์ดซุ่มโจมตี"
     ],
-    "setup": "แจกการ์ดประจำสีของทุกคนให้ผู้เล่นแต่ละคน และเปิดแท่งทองคำรอบแรก 4 แท่งกลางโต๊ะ",
-    "rules": "เจรจาลับหรือเปิดเผยเพื่อเลือกเป้าหมายที่จะโหวตคัดออก จากนั้นโหวตพร้อมกัน ใครได้เสียงข้างมากตกรอบ (ยกเว้นโดนการ์ดซุ่มโจมตีสวนกลับ)",
-    "win": "แบ่งทองกันเมื่อเหลือ 2 คนสุดท้าย เล่นหลายรอบจนมีผู้เล่นสะสมทองครบ 25 แต้มเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=FhjxJaWEu8Q",
     "infoSource": "Smirk & Dagger Games",
     "lastVerified": "2026-12-21"
@@ -1652,14 +1396,10 @@
     "time": "15–20",
     "minutes": 20,
     "age": "10+",
-    "desc": "ส่งฝูงเพนกวินดำน้ำลึกขึ้นเรื่อย ๆ เพื่อจับปลาทำคะแนน แต่ระวังฉลามและวาฬเพชฌฆาตที่ซ่อนอยู่ในทะเล",
     "components": [
       "ไทล์มหาสมุทร (ปลาและนักล่า)",
       "หมากเพนกวินไม้"
     ],
-    "setup": "วางไทล์มหาสมุทร 5 แถวความลึกแบบคว่ำหน้า แจกเพนกวินคนละ 3 ตัว",
-    "rules": "ส่งเพนกวินดำลงไปเปิดไทล์ทีละชั้น ยิ่งลึกปลายิ่งแต้มสูง แต่ถ้าเจอสัตว์นักล่าครบ 2 ตัวเมื่อไหร่เพนกวินที่ยังไม่ขึ้นฝั่งจะตกใจและไม่ได้คะแนน",
-    "win": "เมื่อไทล์หมดหรือเล่นครบตามรอบ นับคะแนนรวมจากเซตปลาแต่ละสี ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=SsoESVko2XA",
     "infoSource": "Flatout Games / AEG",
     "lastVerified": "2026-12-21",
@@ -1682,14 +1422,10 @@
     "time": "15",
     "minutes": 15,
     "age": "8+",
-    "desc": "เกมความจำสุดป่วน เปิดการ์ดสิ่งของทีละใบ ถ้าเห็นสิ่งของชิ้นไหนโผล่มาเป็น “ครั้งที่สอง” ให้รีบคว้าโทเคนชิ้นนั้นทันที",
     "components": [
       "โทเคนสิ่งของ 36 ชิ้น",
       "การ์ดสิ่งของ 36 ใบ"
     ],
-    "setup": "วางโทเคนสิ่งของทั้งหมดกระจายไว้รอบโต๊ะ สับสำรับการ์ดและหยิบออก 3 ใบแบบไม่ดู",
-    "rules": "เปิดการ์ดทีละใบ เมื่อเห็นภาพสิ่งของใดปรากฏซ้ำเป็นครั้งที่ 2 ในรอบนั้น ให้รีบคว้าโทเคนชิ้นนั้นมาเก็บไว้ (หากหยิบผิดจะตกรอบ)",
-    "win": "เล่นครบ 3 รอบ ผู้เล่นที่สะสมโทเคนได้มากที่สุดเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=nU0kbF6E_k0",
     "infoSource": "Amigo Spiele",
     "lastVerified": "2026-12-21"
@@ -1706,15 +1442,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมวาดรูปบนแผ่นใสตามรูปภาพที่คนอื่นไม่เห็น แล้วทายว่าใครวาดภาพไหนได้ดีและตรงโจทย์ที่สุด",
     "components": [
       "การ์ดภาพโจทย์",
       "แผ่นใสวาดรูป",
       "ปากกาและกระดานรองวาด"
     ],
-    "setup": "แจกแผ่นใสและปากกาให้ผู้เล่นทุกคน สุ่มการ์ดโจทย์ 1 ใบให้ทุกคนเห็นหรือแยกตามกติการอบ",
-    "rules": "วาดเส้นตามแบบหรือต่อเติมภาพบนแผ่นใสให้ตรงจุดสำคัญที่สุดในเวลาจำกัด แล้วนำมาทายและให้คะแนน",
-    "win": "ผู้เล่นที่สะสมคะแนนจากการทายถูกและภาพวาดได้มากที่สุดเป็นผู้ชนะ",
     "infoSource": "Helvetiq / Dekalko",
     "lastVerified": "2026-12-21"
   },
@@ -1730,14 +1462,10 @@
     "time": "20",
     "minutes": 20,
     "age": "10+",
-    "desc": "เกมสืบสวนปาร์ตี้ช่วยกันวิเคราะห์เบาะแสและคำให้การเพื่อหาตัวคนร้ายในกลุ่ม",
     "components": [
       "การ์ดเบาะแสและตัวละคร",
       "แผ่นบันทึกการสืบสวน"
     ],
-    "setup": "แจกการ์ดเบาะแสและบทบาทให้ผู้เล่นตามคู่มือ",
-    "rules": "ผลัดกันเปิดเผยเบาะแส ถามคำถาม และเชื่อมโยงหลักฐานเพื่อจับพิรุธ",
-    "win": "ฝ่ายสืบสวนชนะเมื่อระบุตัวคนร้ายและแรงจูงใจได้ถูกต้อง",
     "infoSource": "Detective Party Rules",
     "lastVerified": "2026-12-21"
   },
@@ -1753,15 +1481,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมทอยเต๋าล่าสัตว์ยุคหิน เสี่ยงดวงทอยลูกเต๋าจับคู่สัญลักษณ์เพื่อล่าสัตว์ใหญ่และสะสมแต้มอาหาร",
     "components": [
       "ลูกเต๋าพิเศษ",
       "การ์ดสัตว์ยุคหิน",
       "โทเคนเนื้อและคะแนน"
     ],
-    "setup": "เปิดกองการ์ดสัตว์ยุคหินกลางโต๊ะและแจกอุปกรณ์เริ่มต้นให้ทุกคน",
-    "rules": "ในเทิร์นของคุณ ทอยลูกเต๋าและเลือกเก็บหน้าที่ต้องการเพื่อจับคู่เงื่อนไขการล่าสัตว์ หากโลภเกินไปอาจพลาดไม่ได้อะไรเลย",
-    "win": "ผู้เล่นที่สะสมคะแนนจากสัตว์ที่ล่าได้มากที่สุดเมื่อจบเกมเป็นผู้ชนะ",
     "infoSource": "Dice Age: The Hunt",
     "lastVerified": "2026-12-21"
   },
@@ -1773,7 +1497,6 @@
     "hi": 6,
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "เกมเล่าเรื่องจากภาพชวนฝัน คนเล่าใบ้คำ 1 ประโยคจากภาพในมือ คนอื่นส่งภาพที่ใกล้เคียงมาปะปน แล้วทายว่าใบไหนของคนเล่า",
     "thaiName": "ดิกซิท",
     "time": "30",
     "minutes": 30,
@@ -1783,9 +1506,6 @@
       "กระดานคะแนนและหมากกระต่าย",
       "โทเคนโหวต"
     ],
-    "setup": "แจกการ์ดภาพคนละ 6 ใบ วางหมากกระต่ายที่จุด 0 บนกระดานคะแนน",
-    "rules": "คนเล่าพูดคำใบ้แล้วคว่ำการ์ด 1 ใบ คนอื่นเลือกการ์ดที่เข้ากับคำใบ้ส่งมารวมกัน สับแล้วเปิดหงาย ทุกคน (ยกเว้นคนเล่า) โหวตทายภาพของคนเล่า",
-    "win": "คนเล่าจะได้แต้มถ้ามีคนทายถูก “บางคน” (ห้ามถูกหมดหรือผิดหมด) ผู้เล่นที่เดินกระต่ายถึง 30 แต้มก่อนชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=D1pG-AzUpeo",
     "infoSource": "Libellud",
     "lastVerified": "2026-12-21"
@@ -1803,13 +1523,9 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "การ์ดภาพชุดเสริม 84 ใบสำหรับเกม Dixit (หรือเล่นแยกด้วยอุปกรณ์โหวตเสริม) เพิ่มภาพวาดแฟนตาซีชุดใหม่",
     "components": [
       "การ์ดภาพชุด Dixit Quest 84 ใบ"
     ],
-    "setup": "นำการ์ดภาพชุด Quest ผสมกับชุดหลัก Dixit หรือใช้แทนกองเดิม",
-    "rules": "ใช้กติกาการเล่าเรื่องและโหวตภาพเช่นเดียวกับภาคหลัก Dixit",
-    "win": "ผู้เล่นคนแรกที่ทำคะแนนถึง 30 แต้มเป็นผู้ชนะ",
     "infoSource": "Libellud",
     "lastVerified": "2026-12-21",
     "cover": "/images/game-covers/BG071.webp",
@@ -1831,14 +1547,10 @@
     "time": "15–20",
     "minutes": 20,
     "age": "10+",
-    "desc": "เกมการ์ดสุดป่วนจากตัวละคร Dumb Ways to Die รักษาชีวิตตัวละครของคุณให้รอดพ้นจากอุบัติเหตุสุดฮา",
     "components": [
       "การ์ดตัวละครและเหตุการณ์",
       "การ์ดป้องกันและแกล้งเพื่อน"
     ],
-    "setup": "แจกการ์ดตัวละครและไพ่เริ่มต้นบนมือให้ผู้เล่นทุกคน",
-    "rules": "ผลัดกันเล่นการ์ดเหตุการณ์ใส่คู่แข่งหรือใช้การ์ดป้องกันเพื่อไม่ให้ตัวละครของตัวเองตายครบตามจำนวน",
-    "win": "ผู้เล่นที่เหลือตัวละครรอดชีวิตเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=3eX6ZxVN0dw",
     "infoSource": "Spin Master",
     "lastVerified": "2026-12-21"
@@ -1856,16 +1568,12 @@
     "time": "60–120",
     "minutes": 120,
     "age": "12+",
-    "desc": "ชุดเริ่มต้นสำหรับเล่นเกมสวมบทบาท D&D 5e พร้อมแคมเปญ Dragon of Icespire Peak, ฉากกั้น DM และชุดลูกเต๋า",
     "components": [
       "สมุดกฎและสมุดผจญภัย Dragon of Icespire Peak",
       "ฉากกั้น DM และแผนที่",
       "การ์ดไอเทม/เควสต์/สหาย",
       "ชุดลูกเต๋า Polyhedral 11 ลูก"
     ],
-    "setup": "เลือก 1 คนเป็น Dungeon Master (DM) ผู้เล่นที่เหลือสร้างตัวละครและเลือกบทบาทตามคู่มือ",
-    "rules": "DM บรรยายสถานการณ์และโลกแฟนตาซี ผู้เล่นตัดสินใจการกระทำและทอยลูกเต๋า 20 หน้า (d20) เพื่อตัดสินผลลัพธ์",
-    "win": "ร่วมมือกันทำภารกิจและผจญภัยปราบมังกรขาวแห่งยอดเขา Icespire ให้สำเร็จ",
     "infoSource": "Wizards of the Coast",
     "lastVerified": "2026-12-21"
   },
@@ -1881,15 +1589,11 @@
     "time": "20",
     "minutes": 20,
     "age": "12+",
-    "desc": "เกมปาร์ตี้จาก Oink Games เหยื่อที่กำลังจะตายพยายามส่งข้อความลับ 4 ช่องเพื่อชี้ตัวคนร้ายจากบัตรคำนับสิบใบ",
     "components": [
       "แผ่นข้อความเบาะแส",
       "การ์ดคำศัพท์",
       "โทเคนหน้ากากและคะแนน"
     ],
-    "setup": "เลือก 1 คนเป็นเหยื่อ 1 คนเป็นคนร้าย ที่เหลือเป็นนักสืบ วางการ์ดคำศัพท์ 6–8 ใบไว้กลางวง",
-    "rules": "เหยื่อเลือกใบ้เบาะแสทีละส่วนบนแผ่นข้อความเพื่อสื่อถึงคำศัพท์ของคนร้าย โดยไม่ให้คนร้ายรู้ตัวหรือเดาคำเป้าหมายถูกก่อน",
-    "win": "นักสืบและเหยื่อชนะเมื่อทายคำของคนร้ายถูก คนร้ายชนะหากรอดหรือเดาเป้าหมายของตัวเองถูกก่อน",
     "videoUrl": "https://www.youtube.com/watch?v=1QpGf-4jjbI",
     "infoSource": "Oink Games",
     "lastVerified": "2026-12-21"
@@ -1906,15 +1610,11 @@
     "time": "60–75",
     "minutes": 75,
     "age": "14+",
-    "desc": "รับบทนักวิทยาศาสตร์สำรวจเกาะเกิดใหม่ ทอยเต๋าพัฒนาแผ่นเกาะ ปลูกพืช และค้นคว้าสายพันธุ์สัตว์ท้องถิ่น",
     "components": [
       "กระดานวิจัยของแต่ละผู้เล่น",
       "ลูกเต๋าแอ็กชัน",
       "แผ่นเกาะ 3 มิติและโมเดลพืช/สัตว์"
     ],
-    "setup": "รับกระดานวิจัยส่วนตัวพร้อมหมุดปรับค่าและลูกเต๋าเริ่มต้น เตรียมโมเดลเกาะและสิ่งมีชีวิตไว้กลางโต๊ะ",
-    "rules": "ทอยลูกเต๋าพร้อมกันแล้ววางลงบนช่องวิจัยเพื่อปลดล็อกแอ็กชัน: ขยายเกาะ เพิ่มพืชพรรณ หรือค้นพบสัตว์ใหม่ ๆ เพื่อบันทึกข้อมูล",
-    "win": "เล่นครบ 8 รอบ นับคะแนนจากเกาะที่พัฒนา พืช สัตว์ และเป้าหมายการค้นคว้า ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=39soLfL5jfw",
     "infoSource": "Pandasaurus Games",
     "lastVerified": "2026-12-21",
@@ -1937,16 +1637,12 @@
     "time": "60",
     "minutes": 60,
     "age": "16+",
-    "desc": "เกมหนีออกจากห้องจำลองสถานการณ์จริง ร่วมมือกันไขปริศนาและเสียบกุญแจเข้าเครื่อง Chrono Decoder ก่อนหมดเวลา 60 นาที",
     "components": [
       "เครื่อง Chrono Decoder",
       "กุญแจ 16 ดอก",
       "ซองปริศนา 4 ภารกิจ",
       "การ์ดคำใบ้"
     ],
-    "setup": "ใส่ถ่านเปิดเครื่อง Chrono Decoder เลือกภารกิจและเปิดซองแรกเมื่อพร้อมจับเวลา",
-    "rules": "ช่วยกันถอดรหัสจากเอกสารในซองเพื่อหาลำดับกุญแจ 4 ดอกที่ถูกต้อง แล้วเสียบเข้าเครื่อง Chrono Decoder เพื่อผ่านด่าน (ใส่ผิดถูกหักเวลา 1 นาที)",
-    "win": "ทีมชนะร่วมกันเมื่อไขรหัสผ่านครบทั้ง 3 ด่านของภารกิจภายในเวลา 60 นาที",
     "videoUrl": "https://www.youtube.com/watch?v=TPkQTT_kXE0",
     "infoSource": "Identity Games",
     "lastVerified": "2026-12-21"
@@ -1959,7 +1655,6 @@
     "hi": 5,
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "เกมรัสเซียนรูเล็ตต์ฉบับแมวเหมียว จั่วการ์ดเอาตัวรอดจาก Exploding Kitten ด้วยการ์ดปลดระเบิดและแกล้งเพื่อน",
     "thaiName": "เหมียวระเบิด",
     "time": "15",
     "minutes": 15,
@@ -1967,9 +1662,6 @@
     "components": [
       "สำรับการ์ด Exploding Kittens 56 ใบ"
     ],
-    "setup": "นำการ์ด Exploding Kitten และ Defuse ออกจากกอง แจกการ์ดคนละ 7 ใบ + Defuse คนละ 1 ใบ แล้วสับ Exploding Kitten (จำนวนผู้เล่น - 1 ใบ) กลับเข้ากอง",
-    "rules": "ในเทิร์นของคุณ เล่นการ์ดแอ็กชันกี่ใบก็ได้ (หรือผ่าน) แล้วต้องจั่วการ์ดจากกองกลาง 1 ใบ หากจั่วเจอ Exploding Kitten ต้องใช้ Defuse เพื่อรอด",
-    "win": "ผู้เล่นที่รอดชีวิตจากการระเบิดเป็นคนสุดท้ายเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=0h1D1nq4eR0",
     "infoSource": "Exploding Kittens",
     "lastVerified": "2026-12-21"
@@ -1987,13 +1679,9 @@
     "time": "15",
     "minutes": 15,
     "age": "18+",
-    "desc": "เหมียวระเบิดฉบับภาพประกอบและมุกผู้ใหญ่ 18+ กติกาเหมือนภาคหลักหรือใช้รวมเพิ่มผู้เล่นได้",
     "components": [
       "สำรับการ์ด Exploding Kittens NSFW 56 ใบ"
     ],
-    "setup": "แยก Exploding Kitten และ Defuse ออก แจกการ์ดคนละ 7 ใบ + Defuse 1 ใบ แล้วสับการ์ดระเบิดกลับเข้ากอง",
-    "rules": "เล่นการ์ดแอ็กชันเพื่อข้ามเทิร์น ดูอนาคต หรือบังคับเพื่อนจั่ว แล้วจบเทิร์นด้วยการจั่วการ์ด 1 ใบ",
-    "win": "ผู้เล่นคนสุดท้ายที่ยังไม่โดนเหมียวระเบิดเป็นผู้ชนะ",
     "infoSource": "Exploding Kittens",
     "lastVerified": "2026-12-21"
   },
@@ -2010,13 +1698,9 @@
     "time": "15",
     "minutes": 15,
     "age": "7+",
-    "desc": "ชุดเหมียวระเบิดสำหรับวงใหญ่ รองรับผู้เล่นสูงสุด 10 คน พร้อมการ์ดความสามารถเสริมจากชุด Imploding Kittens",
     "components": [
       "สำรับการ์ด Party Pack 120 ใบ"
     ],
-    "setup": "ปรับจำนวนการ์ดที่ใช้ตามจำนวนผู้เล่นตามคู่มือ แจก Defuse คนละ 1 ใบและไพ่เริ่มต้นคนละ 7 ใบ",
-    "rules": "เล่นการ์ดแอ็กชันและจั่วการ์ดปิดท้ายเทิร์น ระวังการ์ดระเบิดและเอฟเฟกต์กลับทิศทาง",
-    "win": "ผู้เล่นที่รอดชีวิตเป็นคนสุดท้ายเป็นผู้ชนะ",
     "infoSource": "Exploding Kittens",
     "lastVerified": "2026-12-21"
   },
@@ -2032,15 +1716,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "ช่วยกันวางแผ่นดินแดนนิทานและนำเจ้าหญิง อัศวิน และมังกรเดินทางไปให้ตรงตามการ์ดหน้าหนังสือนิทานของตัวเอง",
     "components": [
       "ไทล์ภูมิประเทศ",
       "โมเดลเจ้าหญิง อัศวิน และมังกร",
       "การ์ดหน้านิทาน"
     ],
-    "setup": "วางไทล์เริ่มต้น 3 แผ่นและวางโมเดลทั้ง 3 ตัว แจกการ์ดหน้านิทานให้ทุกคนเท่า ๆ กัน",
-    "rules": "ในเทิร์นของคุณ เลือกวางไทล์ดินแดนใหม่ 1 ชิ้น หรือเคลื่อนย้ายตัวละคร 1 ตัว หากเงื่อนไขตรงกับการ์ดใบบนสุดของคุณให้เปิดทำคะแนน",
-    "win": "ผู้เล่นคนแรกที่เปิดการ์ดหน้านิทานของตัวเองจนหมดกองเป็นผู้ชนะ",
     "infoSource": "IELLO",
     "lastVerified": "2026-12-21"
   },
@@ -2056,16 +1736,12 @@
     "time": "60",
     "minutes": 60,
     "age": "10+",
-    "desc": "สวมบทผู้ดูแลมังกรไฟ พามังกรช่างฝีมือตัวจิ๋วไปช่วยงานตามร้านค้าในเมืองเพื่อรวบรวมวัตถุดิบ ร่ายมนตร์ และเก็บชื่อเสียง",
     "components": [
       "เสื่อเมืองนีโอเพรน",
       "โมเดลมังกรไม้",
       "การ์ดร้านค้า มังกรช่าง และมนตร์",
       "โทเคนทรัพยากรและเหรียญ"
     ],
-    "setup": "ปูเสื่อเมือง วางการ์ดร้านค้าเริ่มต้น 6 ร้านพร้อมมังกรประจำร้าน แจกมังกรช่างคนละ 2 ตัวและทรัพยากรเริ่มต้น",
-    "rules": "ย้ายมังกรของคุณไปร้านค้าใหม่ (จ่ายทรัพยากรเพิ่มหากมีคนอยู่) เพื่อเก็บของ วางมังกรช่วยงาน หรือร่ายมนตร์อัปเกรดร้าน",
-    "win": "เมื่อกองการ์ดมังกรหรือมนตร์หมด จบรอบสุดท้ายแล้วนับคะแนนชื่อเสียงรวม ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=Cvf_niS7Tb0",
     "infoSource": "Cardboard Alchemy",
     "lastVerified": "2026-12-21"
@@ -2082,13 +1758,9 @@
     "time": "20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกม Press-your-luck สุดตื่นเต้น จั่วการ์ดตัวเลขสะสมแต้มไปเรื่อย ๆ แต่ถ้าจั่วได้เลขซ้ำกับที่มีอยู่จะชวดคะแนนทั้งรอบ",
     "components": [
       "สำรับการ์ดตัวเลข (1–12) และการ์ดพิเศษ Flip 7"
     ],
-    "setup": "สับสำรับการ์ดวางคว่ำหน้ากลางโต๊ะและเตรียมกระดาษจดคะแนน",
-    "rules": "ในรอบนั้นผู้เล่นผลัดกันเลือกว่าจะ “จั่วเพิ่ม (Hit)” หรือ “หยุดเก็บคะแนน (Stay)” หากจั่วได้เลขซ้ำจะเสียแต้มรอบนั้นทันที แต่ถ้าสะสมได้ครบ 7 ใบไม่ซ้ำรับโบนัส +15 แต้ม",
-    "win": "เล่นหลายรอบจนมีผู้เล่นทำคะแนนรวมถึง 200 แต้มก่อนเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=M9dFAubA3g0",
     "infoSource": "The Op / Tower Tactic Games",
     "lastVerified": "2026-12-21"
@@ -2105,15 +1777,11 @@
     "time": "20–30",
     "minutes": 30,
     "age": "10+",
-    "desc": "เกมประมูลซื้ออสังหาริมทรัพย์ตั้งแต่กล่องกระดาษยันสถานีอวกาศ แล้วนำไปขายต่อในเฟสสองเพื่อฟันกำไรสูงสุด",
     "components": [
       "การ์ดอสังหาริมทรัพย์ (1–30)",
       "การ์ดเช็คเงินสด",
       "เหรียญเงิน"
     ],
-    "setup": "แจกเหรียญเงินเริ่มต้นให้ทุกคน (14,000 หรือ 18,000 ตามจำนวนคน) และเปิดการ์ดบ้านรอบแรกเท่าจำนวนผู้เล่น",
-    "rules": "เฟส 1: ผลัดกันประมูลซื้อบ้าน (คนหมอบจ่ายครึ่งราคาและได้ใบต่ำสุด) เฟส 2: เลือกบ้านในมือ 1 หลังคว่ำหน้าเปิดพร้อมกันเพื่อรับเช็คเงินสดตามมูลค่า",
-    "win": "จบเฟส 2 นับเงินสดจากเช็คและเหรียญที่เหลือรวมกัน ใครรวยที่สุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=vL4iLTihyyE",
     "infoSource": "Uberplay / Eagle-Gryphon Games",
     "lastVerified": "2026-12-21"
@@ -2130,14 +1798,10 @@
     "time": "20–30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมจัดสวนและปลูกดอกไม้แข่งกันวางแปลงดอกไม้ให้ตรงตามรูปแบบหรือสีที่ทำคะแนนสูงสุด",
     "components": [
       "ไทล์แปลงดอกไม้",
       "การ์ดเป้าหมายและคะแนน"
     ],
-    "setup": "แจกไทล์เริ่มต้นและวางตลาดกลางตามคู่มือ",
-    "rules": "ผลัดกันหยิบไทล์หรือการ์ดมาต่อขยายสวนของตัวเองให้เข้ากับเงื่อนไขคะแนน",
-    "win": "ผู้เล่นที่จัดสวนได้คะแนนรวมสูงสุดเมื่อจบเกมเป็นผู้ชนะ",
     "infoSource": "Gardener Board Game",
     "lastVerified": "2026-12-21"
   },
@@ -2153,15 +1817,11 @@
     "time": "30–60",
     "minutes": 45,
     "age": "10+",
-    "desc": "เกมญี่ปุ่นแนวบลัฟและเจรจา รับบทหัวหน้าแก๊งสกู๊ตเตอร์ส่งลูกน้องไปยึดพื้นที่และท้าดวลกัน",
     "components": [
       "กระดานพื้นที่เมือง",
       "การ์ดแก๊งและลูกน้อง",
       "โทเคนพลัง"
     ],
-    "setup": "แจกการ์ดแก๊งและลูกน้องให้ผู้เล่นทุกคน วางกระดานพื้นที่กลางโต๊ะ",
-    "rules": "วางการ์ดคว่ำหน้าเพื่อส่งลูกน้องเข้าชิงพื้นที่ พร้อมบลัฟและใช้ความสามารถพิเศษเพื่อคุมเมือง",
-    "win": "ผู้เล่นที่ยึดครองพื้นที่และสะสมคะแนนอิทธิพลได้มากที่สุดเป็นผู้ชนะ",
     "infoSource": "Genchari Bancho",
     "lastVerified": "2026-12-21"
   },
@@ -2177,16 +1837,12 @@
     "time": "40–50",
     "minutes": 50,
     "age": "14+",
-    "desc": "เกมสร้างเครื่องจักรกลไกสุดลื่นไหล เก็บลูกแก้วพลังงานมาสร้างการ์ดอุปกรณ์ที่ต่อคอมโบเชนเอฟเฟกต์ต่อเนื่องกันไม่หยุด",
     "components": [
       "รางปล่อยลูกแก้วพลังงาน 3 มิติ",
       "ลูกแก้ว 4 สี",
       "การ์ดกลไก 3 ระดับ",
       "กระดานและแหวนเก็บลูกแก้ว"
     ],
-    "setup": "ประกอบรางปล่อยลูกแก้ว เตรียมแถวการ์ดกลไก 3 ระดับ และรับกระดานผู้เล่นพร้อมการ์ดไฟล์เริ่มต้น",
-    "rules": "เลือกทำ 1 แอ็กชัน: เก็บไฟล์การ์ด, หยิบลูกแก้ว 1 ลูก, สร้างกลไกจากแถวกลาง หรือค้นคว้า เมื่อเงื่อนไขตรงกับกลไกที่มี เอฟเฟกต์จะทำงานต่อเนื่องเป็นคอมโบ",
-    "win": "เมื่อมีผู้เล่นสร้างครบ 16 ใบ หรือมีกลไกระดับ 3 ครบ 4 ใบ จบรอบแล้วนับคะแนนรวม ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=DbKEDYM1y80",
     "infoSource": "CMON",
     "lastVerified": "2026-12-21"
@@ -2203,14 +1859,10 @@
     "time": "15",
     "minutes": 15,
     "age": "4+",
-    "desc": "เกมแอ็กชันสำหรับเด็กและครอบครัว กดปุ่มให้เต่ายืดคอออกไปงับลูกปัดกลางถาดให้ได้มากที่สุดแข่งกับเพื่อน",
     "components": [
       "ถาดเกมเต่า 4 ตัว",
       "ลูกปัดอาหาร"
     ],
-    "setup": "เทลูกปัดทั้งหมดลงตรงกลางถาดเกมและให้ผู้เล่นจับคันโยกเต่าคนละตัว",
-    "rules": "นับถอยหลังแล้วรัวกดปุ่มให้เต่าอ้าปากงับลูกปัดเข้าตัวให้ไวที่สุด",
-    "win": "เมื่อลูกปัดกลางถาดหมด ผู้ที่เต่ากินลูกปัดได้มากที่สุดเป็นผู้ชนะ",
     "infoSource": "Gluttonous Turtles",
     "lastVerified": "2026-12-21"
   },
@@ -2222,7 +1874,6 @@
     "hi": 5,
     "type": "ร่วมมือ",
     "level": "ง่าย",
-    "desc": "เกมร่วมมือจุดพลุสุดคลาสสิก คุณจะไม่เห็นการ์ดในมือตัวเอง แต่เห็นของเพื่อนทุกคน ต้องให้คำใบ้สีหรือตัวเลขเพื่อเรียงพลุ 1–5 ให้ครบสี",
     "thaiName": "ฮานาบิ",
     "time": "25",
     "minutes": 25,
@@ -2232,9 +1883,6 @@
       "โทเคนคำใบ้ 8 ชิ้น",
       "โทเคนข้อผิดพลาด 3 ชิ้น"
     ],
-    "setup": "แจกการ์ดคนละ 4–5 ใบโดยหันหน้าการ์ดออกให้เพื่อนดู (ห้ามดูของตัวเอง) วางโทเคนคำใบ้ 8 ชิ้น",
-    "rules": "เลือกทำ 1 อย่าง: ใช้ 1 โทเคนบอกคำใบ้สีหรือเลขให้เพื่อน, ทิ้งการ์ดเพื่อคืน 1 โทเคน, หรือเสี่ยงลงการ์ดจากมือเรียงตามลำดับ 1–5",
-    "win": "ร่วมมือกันทำคะแนนจากพลุที่จุดสำเร็จได้สูงสุดเต็ม 25 คะแนนก่อนกองการ์ดหมดหรือพลาดครบ 3 ครั้ง",
     "videoUrl": "https://www.youtube.com/watch?v=23ZzMSxadc0",
     "infoSource": "Cocktail Games / Tower Tactic Games",
     "lastVerified": "2026-12-21"
@@ -2251,16 +1899,12 @@
     "time": "60–90",
     "minutes": 90,
     "age": "12+",
-    "desc": "เกมบริหารโรงกลั่นเบียร์อารามโบราณ เดินหมากบนถนนทรัพยากร ปลูกฮอปส์ ผลิตเบียร์ และเลื่อนระดับนักบวชอย่างสมดุล",
     "components": [
       "กระดานกลาง",
       "กระดานอารามผู้เล่น",
       "ไทล์วัตถุดิบและนักบวช",
       "ถังเบียร์และเหรียญ"
     ],
-    "setup": "วางไทล์วัตถุดิบและนักบวชบนกระดานกลาง แจกกระดานอารามและเงินเริ่มต้นให้ผู้เล่นทุกคน",
-    "rules": "เดินหมากบนเส้นทางวงกลมไปข้างหน้าเท่านั้น (เดินไกลได้ของดีแต่เสียโอกาสเดินซ้ำ) เพื่อซื้อไทล์มาวางฝั่งแดด (หาเงิน) หรือฝั่งเงา (ให้คะแนน) และกระตุ้นการให้คะแนน",
-    "win": "นับคะแนนจากผลคูณของระดับนักบวชกับค่าทรัพยากรที่ต่ำที่สุดบนแทร็กคะแนน ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=yDZtpMx9_No",
     "infoSource": "eggertspiele",
     "lastVerified": "2026-12-21"
@@ -2278,15 +1922,11 @@
     "time": "60–90",
     "minutes": 90,
     "age": "12+",
-    "desc": "ภาคเสริมของ Heaven & Ale เพิ่มระบบส่งถังเบียร์ด้วยรถม้า พื้นที่อารามใหม่ และกลยุทธ์การทำคะแนนที่หลากหลายขึ้น",
     "components": [
       "กระดานเสริมและรถม้า",
       "ไทล์ถังเบียร์และวัตถุดิบใหม่",
       "การ์ดภารกิจ"
     ],
-    "setup": "นำกระดานเสริมและไทล์ถังเบียร์เชื่อมต่อกับชุดหลัก Heaven & Ale ตามคู่มือ",
-    "rules": "เล่นตามกติกาหลักพร้อมโมดูลจัดส่งถังเบียร์และรางวัลพิเศษเพิ่มเติม",
-    "win": "นับคะแนนรวมเช่นเดียวกับภาคหลักบวกโบนัสจากโมดูลภาคเสริม",
     "infoSource": "eggertspiele",
     "lastVerified": "2026-12-21"
   },
@@ -2302,16 +1942,12 @@
     "time": "30–60",
     "minutes": 45,
     "age": "10+",
-    "desc": "จัดปาร์ตี้ฮีโร่สัตว์สุดน่ารัก สวมอุปกรณ์ ร่ายเวท และทอยเต๋าล่ามอนสเตอร์ พร้อมแกล้งขัดขวางปาร์ตี้ของเพื่อน",
     "components": [
       "การ์ดผู้นำปาร์ตี้",
       "การ์ดมอนสเตอร์",
       "การ์ดฮีโร่/ไอเทม/เวทมนตร์",
       "ลูกเต๋า 2 ลูก"
     ],
-    "setup": "เลือกผู้นำปาร์ตี้คนละ 1 ใบ เปิดการ์ดมอนสเตอร์ 3 ตัว และแจกการ์ดเริ่มต้นคนละ 5 ใบ",
-    "rules": "ในเทิร์นของคุณมี 3 แอ็กชันพอยต์สำหรับจั่วการ์ด ลงฮีโร่ ใช้สกิล ทิ้งไพ่ หรือท้าสู้มอนสเตอร์ด้วยลูกเต๋า",
-    "win": "ผู้เล่นคนแรกที่ล่ามอนสเตอร์ครบ 3 ตัว หรือรวบรวมฮีโร่ในปาร์ตี้ครบ 6 คลาสต่างกันเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=x0MuWiWIiDk",
     "infoSource": "Unstable Games",
     "lastVerified": "2026-12-21"
@@ -2329,15 +1965,11 @@
     "time": "30–60",
     "minutes": 45,
     "age": "10+",
-    "desc": "ภาคเสริมเพิ่ม 2 คลาสใหม่ (นักรบ และ ฤาษี) พร้อมผู้นำปาร์ตี้ มอนสเตอร์ และการ์ดไอเทมชุดใหม่",
     "components": [
       "การ์ดผู้นำปาร์ตี้ใหม่ 2 ใบ",
       "การ์ดมอนสเตอร์ใหม่",
       "การ์ดฮีโร่/เวทมนตร์คลาสนักรบและฤาษี"
     ],
-    "setup": "นำการ์ดภาคเสริมผสมรวมกับสำรับหลัก Here to Slay",
-    "rules": "ใช้กติกาหลักร่วมกับความสามารถของคลาสนักรบและฤาษี (ต้องสะสมฮีโร่ 7 คลาสต่างกันหากชนะด้วยวิธีรวมคลาส)",
-    "win": "ล่ามอนสเตอร์ครบ 3 ตัว หรือสะสมฮีโร่ครบ 7 คลาสต่างกัน",
     "infoSource": "Unstable Games",
     "lastVerified": "2026-12-21"
   },
@@ -2353,14 +1985,10 @@
     "time": "20",
     "minutes": 20,
     "age": "8+",
-    "desc": "เกมกระโดดเก็บปลากลางทะเลน้ำแข็ง เดินเพนกวินเป็นเส้นตรงเพื่อกินปลาแล้วถอดแผ่นน้ำแข็งทิ้ง ขังคู่แข่งไม่ให้ขยับ",
     "components": [
       "ไทล์แผ่นน้ำแข็งรูปปลา 60 ชิ้น",
       "โมเดลเพนกวิน 16 ตัว"
     ],
-    "setup": "ต่อไทล์น้ำแข็งเป็นแผ่นสี่เหลี่ยม 8 แถว (7–8 ชิ้นสลับแถว) แล้วผลัดกันวางเพนกวินบนแผ่นที่มีปลา 1 ตัว",
-    "rules": "เลือกเดินเพนกวิน 1 ตัวเป็นเส้นตรงกี่ช่องก็ได้ (ห้ามข้ามช่องว่างหรือเพนกวินอื่น) แล้วเก็บไทล์ที่เพิ่งเดินจากมาเป็นคะแนน",
-    "win": "เมื่อไม่มีเพนกวินตัวใดเดินต่อได้ นับจำนวนปลารวมจากไทล์ที่เก็บได้ ใครมากที่สุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=VyXbj0V9lT0",
     "infoSource": "Fantasy Flight Games / Lanlalen",
     "lastVerified": "2026-12-21"
@@ -2377,16 +2005,12 @@
     "time": "20–40",
     "minutes": 30,
     "age": "14+",
-    "desc": "เกมซ่อนบทบาทในกองถ่ายภาพยนตร์ปี 1947 รับบทผู้รักชาติ คอมมิวนิสต์ หรือดาวรุ่ง แข่งกันใส่ข้อความลับลงในบทหนัง",
     "components": [
       "เสื่อเกมกองถ่าย",
       "การ์ดบทบาทลับ",
       "การ์ดโปรเจกต์ภาพยนตร์และลูกเต๋า",
       "การ์ดข้อความลับ"
     ],
-    "setup": "แจกการ์ดบทบาทลับให้ทุกคน รับบทบาทตำแหน่งงานในกองถ่ายและลูกเต๋าประจำตัว",
-    "rules": "ทอยลูกเต๋าเพื่อเข้าตำแหน่งงานและใส่การ์ดข้อความลับลงในกองถ่ายหนังแต่ละเรื่อง ก่อนโหวตจับคนแทรกแซง",
-    "win": "ฝ่ายที่ผลักดันบทหนังตามอุดมการณ์ของฝ่ายตัวเองครบตามเป้า (เช่น ผู้รักชาติหรือคอมมิวนิสต์ครบ 4 เรื่อง) เป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=Aym1QKtmEuw",
     "infoSource": "Facade Games",
     "lastVerified": "2026-12-21"
@@ -2403,15 +2027,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมใบ้เฉดสีจาก 480 เฉดบนกระดาน! คนใบ้พูดคำ 1–2 คำที่นึกถึงสีนั้น แล้วให้ทุกคนวางหมากทายว่าอยู่ช่องสีไหน",
     "components": [
       "กระดานเฉดสี 480 ช่อง",
       "การ์ดสี 100 ใบ",
       "หมากผู้เล่นและกรอบคะแนน 3x3"
     ],
-    "setup": "วางกระดานกลางโต๊ะ แจกหมากคนละ 2 ชิ้น (1 ชิ้นไว้วางทาย 1 ชิ้นไว้นับคะแนน)",
-    "rules": "คนใบ้จั่วการ์ดสี เลือก 1 สีแล้วพูดคำใบ้ 1 คำ (ห้ามพูดชื่อสี) ทุกคนวางหมากทายรอบแรก จากนั้นคนใบ้พูดคำใบ้ 2 คำ และทุกคนวางหมากทายเม็ดที่สอง",
-    "win": "วางกรอบ 3x3 รอบสีเฉลยเพื่อแจกแต้ม (ตรงเป๊ะ 3 แต้ม, ในกรอบ 2 แต้ม, ติดขอบ 1 แต้ม) ใครแต้มสูงสุดหลังจบรอบที่กำหนดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=JyKNRHfowrk",
     "infoSource": "The Op",
     "lastVerified": "2026-12-21"
@@ -2427,14 +2047,10 @@
     "level": "ง่าย",
     "time": "30",
     "age": "10+",
-    "desc": "เกมปาร์ตี้แนว Captcha & Social Deduction ทายว่าใครคือมนุษย์และใครคือหุ่นยนต์ที่แฝงตัวตอบคำถามอยู่",
     "components": [
       "การ์ดโจทย์ภาพและคำถาม",
       "การ์ดบทบาทและตัวเลือก"
     ],
-    "setup": "แจกบทบาทลับ (มนุษย์หรือหุ่นยนต์) และเตรียมการ์ดโจทย์กลางโต๊ะ",
-    "rules": "ทุกคนตอบคำถามจากภาพโจทย์แล้วอภิปรายจับผิดคำตอบที่ดูไม่เหมือนมนุษย์",
-    "win": "ฝ่ายมนุษย์ชนะเมื่อจับหุ่นยนต์ได้ครบ ฝ่ายหุ่นยนต์ชนะหากหลอกเนียนจนจบเกม",
     "infoSource": "I'm Not a Robot Board Game",
     "lastVerified": "2026-12-21"
   },
@@ -2450,14 +2066,10 @@
     "time": "30–60",
     "minutes": 45,
     "age": "10+",
-    "desc": "เกมสร้างเหมืองต่อคอมโบการ์ดพร้อมกัน ขุดลงใต้ดินลึกขึ้นเรื่อย ๆ เพื่อกระตุ้นเอฟเฟกต์การ์ดในชั้นบนทุกใบ",
     "components": [
       "การ์ดเหมืองและกระดานพื้นผิว",
       "โทเคนแร่ เพชร เครื่องจักร และคะแนน"
     ],
-    "setup": "เลือกกระดานพื้นผิว 1 แผ่น จั่วการ์ดเหมืองเริ่มต้นและเตรียมกองโทเคน",
-    "rules": "ดราฟต์การ์ดเหมืองแล้วนำไปต่อลงชั้นใต้ดินพร้อมกัน จากนั้นเปิดใช้งานเอฟเฟกต์ไล่จากชั้นที่เพิ่งวางย้อนขึ้นไปถึงผิวดิน",
-    "win": "เล่นครบ 10 รอบ นับคะแนนรวมจากอัญมณี ความก้าวหน้า และการ์ดเหมือง ใครสูงสุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=DTxXgB-aEpE",
     "infoSource": "Portal Games",
     "lastVerified": "2026-12-21"
@@ -2474,15 +2086,11 @@
     "time": "45–60",
     "minutes": 60,
     "age": "12+",
-    "desc": "เกมเจรจาธุรกิจสุดป่วน! ผู้เล่นต่อรองแบ่งหุ้นส่วนผลกำไรในการเปิดดีลบริษัท โดยใช้การ์ดอิทธิพลแทรกแซงหรือขโมยดีลกันได้ตลอดเวลา",
     "components": [
       "กระดานดีล 15 รอบ",
       "การ์ดอิทธิพลและนักลงทุน",
       "เงินสดล้านดอลลาร์"
     ],
-    "setup": "วางกระดานกลาง แจกการ์ดนักลงทุนเริ่มต้นและการ์ดอิทธิพลคนละ 5 ใบ",
-    "rules": "เปิดการ์ดดีลประจำรอบ บอสประจำรอบเสนอส่วนแบ่งเงินให้ผู้เล่นที่ถือการ์ดนักลงทุนที่ต้องการ ทุกคนเจรจาและเล่นการ์ดแทรกแซงได้ทันที",
-    "win": "จบครบ 15 ดีล (หรือหยุดเมื่อจั่วเจอ Stop) ผู้เล่นที่มีเงินสดมากที่สุดเป็นผู้ชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=kj0UBN-OcWQ",
     "infoSource": "Eagle-Gryphon Games",
     "lastVerified": "2026-12-21"
@@ -2499,15 +2107,11 @@
     "time": "30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมผจญภัยวัดใจในวิหารอินคา เปิดการ์ดเก็บอัญมณีไปเรื่อย ๆ แต่ถ้าเจอภัยพิบัติชนิดเดิมซ้ำ 2 ครั้งจะเสียสมบัติรอบนั้นทั้งหมด",
     "components": [
       "การ์ดสำรวจ (สมบัติ ภัยพิบัติ โบราณวัตถุ)",
       "การ์ดตัดสินใจเดินต่อ/กลับแคมป์",
       "อัญมณีและหีบสมบัติ"
     ],
-    "setup": "รับหีบสมบัติและชุดการ์ดตัดสินใจคนละ 2 ใบ สับกองการ์ดสำรวจรอบที่ 1",
-    "rules": "เปิดการ์ดสำรวจ 1 ใบแล้วแบ่งอัญมณีเท่า ๆ กัน จากนั้นทุกคนแอบเลือกการ์ดว่าจะ “เดินต่อ” หรือ “กลับแคมป์” เพื่อเก็บของเข้าหีบอย่างปลอดภัย",
-    "win": "เล่นครบ 5 รอบ (5 วิหาร) ใครสะสมมูลค่าอัญมณีและโบราณวัตถุในหีบได้มากที่สุดชนะ",
     "videoUrl": "https://www.youtube.com/watch?v=wb53CGJenkw",
     "infoSource": "Eagle-Gryphon Games",
     "lastVerified": "2026-12-21"
@@ -2525,15 +2129,11 @@
     "time": "15",
     "minutes": 15,
     "age": "9+",
-    "desc": "ภาคสีดำของเกมทายคำลับซ่อนตัวบงการ ทายคำให้ได้ก่อนหมดเวลา แต่ต้องจับให้ได้ว่าใครคือ Insider ที่แอบรู้คำตอบอยู่แล้ว",
     "components": [
       "การ์ดบทบาท (Master, Insider, Commons)",
       "การ์ดคำศัพท์ชุด Black",
       "นาฬิกาทราย"
     ],
-    "setup": "สุ่มแจกบทบาทลับ Master เปิดตัวและดูคำตอบลับพร้อมกับ Insider ตอนทุกคนหลับตา",
-    "rules": "ทุกคนถามคำถาม Master เพื่อทายคำให้ถูกภายในเวลา หากทายถูกต้องช่วยกันโหวตหาตัว Insider ที่แอบชี้นำคำตอบ",
-    "win": "หากทายคำไม่ทันทุกคนแพ้ หากทายถูกแล้วจับ Insider ได้ ชาวบ้านและ Master ชนะ (ถ้าจับผิด Insider ชนะ)",
     "videoUrl": "https://www.youtube.com/watch?v=wBLjEFLdxtU",
     "infoSource": "Oink Games",
     "lastVerified": "2026-12-21"
@@ -2551,15 +2151,11 @@
     "time": "15",
     "minutes": 15,
     "age": "9+",
-    "desc": "ผลัดกันถามเพื่อทายคำลับ แต่คนหนึ่งรู้คำตอบอยู่แล้วและพยายามพากลุ่มไปให้ถูกโดยไม่เปิดเผยตัว",
     "components": [
       "การ์ดคำ 42 ใบ",
       "การ์ดบทบาท 8 ใบ",
       "นาฬิกาทราย 1 อัน"
     ],
-    "setup": "สุ่มการ์ดบทบาทตามจำนวนผู้เล่น ให้ผู้คุมเกมเปิดเผยตัวแล้วให้คนอื่นหลับตา ผู้คุมเกมเปิดการ์ดคำและใช้เลขบนหลังการ์ดใบบนสุดของกองที่เหลือเลือกคำ จากนั้นให้เฉพาะอินไซเดอร์ลืมตาดูคำก่อนปิดการ์ดและเริ่มจับเวลา",
-    "rules": "ภายใน 5 นาที ผู้เล่นถามคำถามกับผู้คุมเกมซึ่งตอบได้เพียง ใช่ ไม่ใช่ หรือไม่รู้ อินไซเดอร์ช่วยชี้ทางผ่านคำถามโดยปิดบังตัวตน เมื่อมีคนทายคำถูก ให้กลุ่มอภิปรายและลงคะแนนเพื่อหาอินไซเดอร์",
-    "win": "หากทายคำไม่ทัน ทุกคนแพ้ หากทายคำทันและจับอินไซเดอร์ได้ ผู้คุมเกมกับผู้เล่นทั่วไปชนะ หากจับพลาด อินไซเดอร์ชนะ",
     "infoSource": "https://oinkgames.com/en/games/analog/insider/",
     "videoUrl": "https://www.youtube.com/watch?v=8bqohjVevGo",
     "lastVerified": "2026-12-21"
@@ -2576,16 +2172,12 @@
     "time": "20–30",
     "minutes": 30,
     "age": "8+",
-    "desc": "นักธรรมชาติวิทยาล่องเรือบีเกิล เลือกศึกษาสัตว์และเก็บแรงบันดาลใจจากบุคคลต่าง ๆ ลงสมุดเพื่อสร้างทฤษฎีและตีพิมพ์งาน",
     "components": [
       "กระดานเดินทางและตัวเรือบีเกิล",
       "สมุดนักธรรมชาติวิทยา 5 เล่ม",
       "แผ่นสัตว์และบุคคล 69 แผ่น",
       "แผ่นทฤษฎี 28 แผ่นและโทเคนต่าง ๆ"
     ],
-    "setup": "วางกระดานด้านเดินทางและตัวเรือไว้ที่จุดเริ่ม แจกสมุด แผ่นทฤษฎี และโทเคนผู้นำทางอย่างละ 1 ให้แต่ละคน สุ่มแผ่นสัตว์หรือบุคคลหงายบนกระดาน 9 แผ่น แล้วเตรียมกองจั่วอีก 12 แผ่นต่อผู้เล่นหนึ่งคน เปิดแผ่นทฤษฎีส่วนกลาง 3 แผ่น",
-    "rules": "เลือกหนึ่งในสามแผ่นที่เรือหันหา วางในสมุดและทำโบนัสบนแผ่น แล้วเดินเรือ 1–3 ช่องตามระยะของแผ่นที่หยิบและเติมช่องว่าง วางสัตว์ทับช่องชนิดและทวีปเดียวกันเพื่อพัฒนาทฤษฎี หรือเติมเต็มแถวหรือคอลัมน์เพื่อตีพิมพ์",
-    "win": "จบเมื่อทุกคนวางครบ 12 แผ่น รวมคะแนนการค้นพบ แผนที่คูณจำนวนเข็มทิศ งานตีพิมพ์ ทฤษฎี และโบนัสจากโทเคนดาร์วิน คะแนนรวมสูงสุดชนะ หากเสมอให้เทียบคะแนนทฤษฎี ถ้ายังเท่ากันให้ชนะร่วมกัน",
     "infoSource": "https://medias.sorryweare.fr/wp-content/uploads/2023/03/Rules_Darwin_EN.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=ufLceMkAsG8",
     "lastVerified": "2026-12-21"
@@ -2602,15 +2194,11 @@
     "time": "10",
     "minutes": 10,
     "age": "8+",
-    "desc": "เกมร่วมมือเรียงเลขที่ทุกคนเก็บตัวเลขของตัวเองเป็นความลับ แล้วสื่อสารด้วยคำใบ้จากหัวข้อเดียวกัน",
     "components": [
       "การ์ดหมายเลข 1–100",
       "การ์ดเลข 0",
       "การ์ดหัวข้อสองด้านและการ์ดผู้เล่น"
     ],
-    "setup": "แต่ละคนเลือกสีการ์ดผู้เล่น วางการ์ดเลข 0 กลางโต๊ะ สับกองตัวเลขและกองหัวข้อแยกกัน แจกตัวเลขลับคนละหนึ่งใบ แล้วเลือกหนึ่งหัวข้อจากการ์ดหัวข้อที่เปิด",
-    "rules": "แต่ละคนยกตัวอย่างในหัวข้อให้สื่อว่าตัวเลขของตนน้อยหรือมาก โดยไม่บอกตัวเลขจริง พูดคุยและวางไพ่คว่ำเรียงจากน้อยไปมากต่อจากเลข 0 เมื่อทุกคนตกลงตำแหน่งแล้ว เปิดตรวจตามลำดับ",
-    "win": "ทุกคนชนะร่วมกันเมื่อการ์ดที่เปิดเรียงจากน้อยไปมากทั้งหมด หากลำดับผิด กลุ่มแพ้รอบนั้น เล่นระดับยากขึ้นได้โดยค่อย ๆ เพิ่มจำนวนไพ่ลับ",
     "infoSource": "https://www.arcanewonders.com/wp-content/uploads/2024/09/ito_Rules_V2.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=bgexM3PBFvE",
     "lastVerified": "2026-12-21"
@@ -2635,13 +2223,9 @@
     "time": "20–30",
     "minutes": 30,
     "age": "8+",
-    "desc": "เกมบลัฟที่ต้องส่งไพ่สัตว์คว่ำให้คนอื่นพร้อมอ้างว่าเป็นสัตว์ชนิดไหน ใครอ่านใจพลาดจะได้ไพ่ไปกองหน้าตัวเอง",
     "components": [
       "การ์ดสัตว์ 64 ใบ แบ่งเป็นสัตว์ 8 ชนิด"
     ],
-    "setup": "สับไพ่แล้วแจกทั้งหมดแบบคว่ำหน้าให้ผู้เล่น ถ้าเล่น 2 คน สุ่มนำไพ่ออก 10 ใบโดยไม่เปิดดูก่อนแจก",
-    "rules": "ผู้เริ่มส่งไพ่คว่ำจากมือให้ผู้เล่นหนึ่งคนแล้วบอกชนิดสัตว์ ผู้รับเลือกทายว่าจริงหรือเท็จแล้วเปิดไพ่ ถ้าทายถูกคนส่งรับไพ่ ถ้าทายผิดคนรับเก็บไพ่ อีกทางคือแอบดูแล้วส่งให้คนที่ยังไม่เคยเห็นพร้อมคำอ้างเดิมหรือใหม่ เล่น 2 คนใช้การทายเท่านั้น คนที่ได้ไพ่หงายเป็นผู้เริ่มตาถัดไป",
-    "win": "ผู้เล่นคนแรกที่สะสมไพ่หงายชนิดเดียวกัน 4 ใบ หรือถึงตาเริ่มแต่ไม่มีไพ่ในมือ เป็นผู้แพ้ คนอื่นชนะร่วมกัน กติกา 2 คนใช้เกณฑ์ไพ่ชนิดเดียวกัน 5 ใบ",
     "infoSource": "https://www.schmidtspiele.de/files/Onlinespiele/Produkte/40829%20-%20Kakerlakenpoker/40829_Kakerlakenpoker_DE_GB_FR_IT.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=LBE0mODJgoY",
     "lastVerified": "2026-12-21"
@@ -2709,7 +2293,6 @@
     "lastVerified": "2026-12-21",
     "thaiName": "คฤหาสน์วิปลาส",
     "edition": "Second Edition",
-    "desc": "เกมสืบสวนสยองขวัญแบบร่วมมือ ผู้เล่นรับบทนักสืบในอาร์คัม ใช้แอป Mansions of Madness เปิดแผนที่ทีละส่วน เล่าเหตุการณ์ และควบคุมสัตว์ประหลาด",
     "components": [
       "แผ่นแผนที่ 24 แผ่น",
       "การ์ดและตัวหมากนักสืบ 8 ชุด",
@@ -2717,9 +2300,6 @@
       "การ์ดไอเทม คาถา สถานะ ความเสียหายและความหวาดกลัว",
       "โทเคนเบาะแสและลูกเต๋า 5 ลูก"
     ],
-    "setup": "แยกสำรับการ์ดและโทเคนตามชนิด สับสำรับความเสียหายกับความหวาดกลัวแยกกัน เปิดแอปแล้วเลือกฉากและนักสืบ หากเล่นคนเดียวให้ควบคุมนักสืบ 2 คน รับไอเทมเริ่มต้นและวางแผนที่กับตัวหมากตามแอป ครั้งแรกเริ่มที่ Cycle of Eternity ได้",
-    "rules": "แต่ละรอบมีช่วงนักสืบและช่วงเหตุการณ์ นักสืบแต่ละคนทำได้สูงสุด 2 แอ็กชัน เช่น เดิน สำรวจ ค้นเบาะแส หรือโจมตี เมื่อทุกคนจบเทิร์น ให้แอปเดินเหตุการณ์ ควบคุมสัตว์ประหลาด และตรวจความหวาดกลัวตามที่ระบุ",
-    "win": "เป้าหมายจริงของแต่ละฉากจะค่อย ๆ เปิดเผยเมื่อสืบสวนคืบหน้า ตามเบาะแสและทำภารกิจสุดท้ายที่แอประบุให้สำเร็จ หากใช้เวลานานเกินไปอาจแพ้หรือเจอเป้าหมายที่ยากขึ้น การ์ดวิปลาสบางใบอาจเปลี่ยนเงื่อนไขชนะของนักสืบรายนั้น",
     "videoUrl": "https://www.youtube.com/watch?v=a2dsq2GsMSs",
     "infoSource": "https://www.fantasyflightgames.com/product/mansions-of-madness-second-edition/"
   },
@@ -2738,16 +2318,12 @@
     "edition": "ภาคเสริมของฉบับที่ 2",
     "requiresGameId": "BG113",
     "thaiName": "คฤหาสน์วิปลาส ภาคเสริม ไขประตูสู่วิวรณ์",
-    "desc": "เปิดสองคดีใหม่ Vengeful Impulses และ Gates of Silverwood Manor เพิ่มนักสืบ 2 คน แผนที่ที่อาจขยับตำแหน่ง และโทเคนกุญแจ",
     "components": [
       "แผ่นแผนที่ 6 แผ่น",
       "การ์ดและตัวหมากนักสืบ 2 ชุด",
       "โทเคนกุญแจ 4 ชิ้น",
       "สัตว์ประหลาด การ์ด และโทเคนเพิ่มเติม"
     ],
-    "setup": "ผสมอุปกรณ์ภาคเสริมเข้ากับกองชนิดเดียวกันของภาคหลัก ใส่โทเคนกุญแจในกองส่วนกลาง อัปเดตแอปแล้วเพิ่มภาคเสริมนี้ใน Collection Manager ก่อนเลือกฉาก",
-    "rules": "เล่นตามรอบของภาคหลัก เมื่อแอปสั่งย้ายแผ่นแผนที่ ให้ย้ายแผ่นพร้อมตัวหมาก โทเคน และการ์ดที่อยู่บนแผ่น โดยรักษาตำแหน่งบนแผ่นเดิม และใช้โทเคนกุญแจตามคำสั่งในแอป",
-    "win": "สืบเบาะแสและทำเป้าหมายสุดท้ายของฉากที่เลือกตามที่แอประบุ เงื่อนไขเปลี่ยนไปตามคดีและการ์ดสถานะ",
     "infoSource": "https://images-cdn.fantasyflightgames.com/filer_public/37/20/372073da-9fb0-441e-8c03-461bedc9ea66/mad23_rules_eng.pdf"
   },
   {
@@ -2765,16 +2341,12 @@
     "edition": "ภาคเสริมของฉบับที่ 2",
     "requiresGameId": "BG113",
     "thaiName": "คฤหาสน์วิปลาส ภาคเสริม วิหารแห่งสนธยา",
-    "desc": "สืบเรื่องสมาคม Silver Twilight Lodge ในสองฉาก Behind Closed Doors และ Twilight Diadem เพิ่มนักสืบ 2 คนและโทเคนพันธนาการ",
     "components": [
       "แผ่นแผนที่ 5 แผ่น",
       "การ์ดและตัวหมากนักสืบ 2 ชุด",
       "โทเคนพันธนาการ 20 ชิ้น",
       "สัตว์ประหลาด การ์ด และโทเคนเพิ่มเติม"
     ],
-    "setup": "ผสมการ์ดและอุปกรณ์ภาคเสริมเข้ากับกองของภาคหลักตามชนิด วางโทเคนพันธนาการไว้กลางโต๊ะ เพิ่มภาคเสริมใน Collection Manager แล้วเลือกฉากในแอป",
-    "rules": "ใช้กติกาภาคหลัก ภายในช่องที่มีโทเคนพันธนาการ นักสืบไม่ต้องหลบหลีกสัตว์ประหลาดในช่องนั้น เมื่อสัตว์ประหลาดเริ่มทำงาน ทีมอาจทิ้งโทเคนจากช่องของมัน 1 ชิ้นเพื่อให้มันข้ามการเคลื่อนที่ จัดวางแผนที่ซ้อนกันตามคำสั่งแอปและคู่มือ",
-    "win": "ทำภารกิจสุดท้ายของฉากตามที่แอปเปิดเผยก่อนที่คดีจะจบลงด้วยความพ่ายแพ้",
     "infoSource": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/sanctum_of_twilight_rules.pdf"
   },
   {
@@ -2792,7 +2364,6 @@
     "edition": "ภาคเสริมของฉบับที่ 2",
     "requiresGameId": "BG113",
     "thaiName": "คฤหาสน์วิปลาส ภาคเสริม ถนนลี้ลับแห่งอาร์คัม",
-    "desc": "ออกสืบสามคดีใหม่ในเมืองอาร์คัม ได้แก่ Gangs of Arkham, Astral Alchemy และ Ill-Fated Exhibit พร้อมนักสืบใหม่ 4 คน การ์ดน้ำยา และโทเคนเพิ่มทักษะ",
     "components": [
       "แผ่นแผนที่ 17 แผ่น",
       "การ์ดและตัวหมากนักสืบ 4 ชุด",
@@ -2800,9 +2371,6 @@
       "โทเคนเพิ่มทักษะ 30 ชิ้น",
       "สัตว์ประหลาด การ์ด และโทเคนเพิ่มเติม"
     ],
-    "setup": "สับกองน้ำยาแล้ววางให้หงายด้านภาพ วางโทเคนเพิ่มทักษะไว้กลางโต๊ะ ผสมอุปกรณ์ที่เหลือตามชนิด เพิ่มภาคเสริมใน Collection Manager แล้วเลือกฉาก",
-    "rules": "ใช้กติกาภาคหลัก อ่านผลด้านหลังการ์ดน้ำยาเมื่อเอฟเฟกต์สั่งให้พลิกเท่านั้น โทเคนเพิ่มทักษะเพิ่มค่าที่พิมพ์ไว้ 1 แต้มและเพิ่มได้ครั้งเดียวต่อทักษะ ทำปริศนาและจัดการเหตุการณ์ตามแอป",
-    "win": "รวบรวมเบาะแสและทำภารกิจสุดท้ายตามเงื่อนไขของฉากที่เลือก แอปจะแจ้งผลเมื่อการสืบสวนจบ",
     "infoSource": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/madk043_d6570__rules.pdf"
   },
   {
@@ -2817,16 +2385,12 @@
     "age": "14+",
     "time": "45–75",
     "minutes": 75,
-    "desc": "นำฝูงผีเสื้อจักรพรรดิออกจากเม็กซิโก ไปหาอาหารและขยายรุ่น ก่อนพาผีเสื้อรุ่นที่สี่กลับสู่มิโชอากังในฤดูใบไม้ร่วง",
     "components": [
       "แผนที่และกระดานจุดพัก",
       "ตัวหมากผีเสื้อแยกตามรุ่นและตัวนับคะแนน",
       "การ์ดแอ็กชัน การ์ดเป้าหมายฤดูกาล และการ์ดวงจรชีวิต",
       "โทเคนดอกไม้และลูกเต๋าดอกไม้"
     ],
-    "setup": "วางแผนที่และสุ่มเป้าหมายฤดูละใบ เปิดเป้าฤดูใบไม้ผลิก่อน จัดกองการ์ดและโทเคน แจกการ์ดแอ็กชันคนละ 2 ใบ วางผีเสื้อรุ่นที่หนึ่งของแต่ละคนที่มิโชอากัง แล้วจัดผีเสื้อรุ่นถัดไปกับโทเคนเมืองตามผังในคู่มือ",
-    "rules": "เล่นการ์ดแอ็กชันหนึ่งใบเพื่อขยับผีเสื้อ รับดอกไม้หรือผลของจุดพักตามช่องที่หยุด และใช้ดอกไม้ขยายรุ่นเมื่อเข้าเงื่อนไข จากนั้นจั่วการ์ดทดแทน เล่นฤดูใบไม้ผลิ 4 เทิร์น ฤดูร้อน 5 เทิร์น และฤดูใบไม้ร่วง 6 เทิร์นต่อคน โดยนับเป้าหมายเมื่อจบแต่ละฤดู",
-    "win": "รวมคะแนนเป้าหมายสามฤดู คะแนนผีเสื้อรุ่นที่สี่ที่กลับถึงมิโชอากัง และคะแนนวงจรชีวิตที่ทำได้ ผู้ที่คะแนนสูงสุดชนะ ถ้าเสมอเทียบจำนวนผีเสื้อในมิโชอากัง จากนั้นเทียบดอกไม้และการ์ดวงจรชีวิตตามลำดับ",
     "infoSource": "https://www.alderac.com/mariposas/",
     "videoUrl": "https://www.youtube.com/watch?v=_nGQ3MtGS6Y",
     "lastVerified": "2026-12-21",
@@ -2849,16 +2413,12 @@
     "age": "8+",
     "time": "20",
     "minutes": 20,
-    "desc": "พ่อค้าแข่งกันปูพรมในตลาดมาร์ราเกช พาอัสซัมเดินให้ลงบนพื้นที่ของคู่แข่งน้อยที่สุด และรักษาพื้นที่พรมของตัวเองไว้ให้มากที่สุด",
     "components": [
       "กระดานตลาด",
       "พรมผ้าสี่สี",
       "เหรียญดิรฮัม",
       "ตัวหมากอัสซัมและลูกเต๋าไม้"
     ],
-    "setup": "วางอัสซัมกลางกระดาน แจกเงินคนละ 30 ดิรฮัม ถ้าเล่น 3 คนให้พรมสีเดียวคนละ 15 ผืน ถ้าเล่น 4 คนให้คนละ 12 ผืน ส่วนเกม 2 คนให้แต่ละคนสับพรมสองสีรวม 24 ผืนเป็นกองจั่วของตน",
-    "rules": "เลือกให้อัสซัมหันตรงหรือหมุนซ้ายหรือขวา 90 องศาก่อนทอย แล้วเดินตามแต้ม ถ้าหยุดบนพรมคู่แข่ง จ่าย 1 ดิรฮัมต่อช่องสีเดียวกันที่เชื่อมต่อด้านข้างกับจุดที่หยุด จากนั้นปูพรมชิดช่องอัสซัม ห้ามใช้พรมผืนเดียวปิดพรมเดิมทั้งผืนในครั้งเดียว",
-    "win": "เมื่อปูพรมผืนสุดท้าย ให้นับพรมที่ยังมองเห็นช่องละ 1 คะแนน และเงินที่เหลือดิรฮัมละ 1 คะแนน คะแนนรวมมากที่สุดชนะ ถ้าเสมอผู้ที่มีเงินมากกว่าชนะ",
     "infoSource": "https://en.gigamic.com/games-for-family/87-marrakech.html",
     "videoUrl": "https://www.youtube.com/watch?v=LuTpTnr7vF0",
     "lastVerified": "2026-12-21"
@@ -2876,16 +2436,12 @@
     "time": "30",
     "minutes": 30,
     "edition": "เกมหลัก Marvel United",
-    "desc": "เล่นเป็นฮีโร่มาร์เวลและร่วมมือกันหยุดแผนของวายร้าย โดยใช้สัญลักษณ์จากการ์ดของตัวเองร่วมกับการ์ดฮีโร่ใบก่อนหน้า",
     "components": [
       "กรอบภารกิจและแผงวายร้าย",
       "แผ่นสถานที่",
       "ตัวละครและสำรับฮีโร่",
       "การ์ดแผนร้ายและโทเคนภารกิจ"
     ],
-    "setup": "วางกรอบและการ์ดภารกิจสามใบ เลือกวายร้ายแล้วเตรียมแผงและสำรับของเขา สุ่มสถานที่ 6 แห่งวางรอบกรอบและเติมโทเคนตามช่อง เลือกฮีโร่และเตรียมสำรับของแต่ละคน เกมคนเดียวใช้กติกา S.H.I.E.L.D. ในคู่มือ",
-    "rules": "สลับเปิดการ์ดแผนร้ายกับการเล่นการ์ดฮีโร่ตามลำดับเรื่องราว ใช้สัญลักษณ์บนการ์ดที่เพิ่งลงและการ์ดฮีโร่ใบก่อนหน้าเพื่อเดิน โจมตี ช่วยพลเมือง หรือจัดการภัยคุกคาม เมื่อภารกิจแรกสำเร็จ วายร้ายจะเดินแผนถี่ขึ้น",
-    "win": "ทีมต้องทำอย่างน้อยสองภารกิจจึงเริ่มทำความเสียหายแก่วายร้ายได้ จากนั้นลดพลังชีวิตของวายร้ายให้หมดก่อนเข้าเงื่อนไขแพ้ตามคู่มือหรือแผงวายร้าย",
     "infoSource": "https://www.cmon.com/products/marvel-united/",
     "videoUrl": "https://www.youtube.com/watch?v=k3RtuB6yB_g",
     "lastVerified": "2026-12-21"
@@ -2902,15 +2458,11 @@
     "age": "8+",
     "time": "30–45",
     "minutes": 45,
-    "desc": "เลือกผ้าขนหนูจากตลาดมาวางบนชายหาดส่วนตัว ต่อให้ลายตรงกันและใช้ตำแหน่งใกล้ทะเลหรือร่มไม้ทำคะแนน",
     "components": [
       "กระดานชายหาดรายคน กระดานตลาดและกระดานคะแนน",
       "แผ่นผ้าขนหนู 60 แผ่นและถุงสุ่ม",
       "โทเคนร่ม เหรียญทราย ไข่มุก และโทเคนค่าปรับ"
     ],
-    "setup": "วางตลาดและกระดานคะแนน เติมตลาดด้วยผ้าจากถุง ผู้เล่นเลือกกระดานชายหาดด้านร่ม รับเหรียญทราย 1 เหรียญและตัวนับคะแนนของตน สุ่มร่ม 8 อันลงช่องที่กำหนดแล้วเปิด และจั่วผ้าเริ่มต้น 1 แผ่นวางที่ท่าเทียบฝั่งซ้าย",
-    "rules": "แต่ละเทิร์นเลือกเก็บเหรียญทรายทั้งหมดจากตลาดหนึ่งแถว หรือหยิบผ้าโดยจ่ายตามช่อง แล้วต่อทางขวาให้ลายตรงกันอย่างน้อยหนึ่งจุด เลื่อนตัวนับคะแนนตามลายและแถวที่เชื่อม รับผลจากร่มที่วางทับและลงค่าปรับหากผ้าล้ำเขต หากต่อไม่ได้และตลาดไม่มีเหรียญ ใช้กติกาผ้าสำรองตามคู่มือ",
-    "win": "เมื่อมีคนวางผ้าผืนที่ 12 ให้เล่นจบรอบ รวมคะแนนจากแถบคะแนน ไข่มุก และเหรียญทราย แล้วหักค่าปรับ ผู้ที่คะแนนสูงสุดชนะ ถ้าเสมอให้เทียบผู้ที่วางผ้าน้อยกว่า แล้วเทียบเหรียญทรายและลำดับผู้เล่นตามคู่มือ",
     "infoSource": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN-Maui-Rulebook-V4e_compressed.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=-KMv2dKjGrY",
     "lastVerified": "2026-12-21"
@@ -2927,16 +2479,12 @@
     "age": "10+",
     "time": "30–45",
     "minutes": 45,
-    "desc": "ใช้ตัวต่อ LEGO สร้างบันไดร่วมกันบนแผนที่ แข่งกันเลือกจุดเริ่มและต่อโค้งเพื่อแลกการ์ดลิงที่ให้ทั้งชิ้นส่วนและคะแนน",
     "components": [
       "แผ่นฐาน LEGO และแผนที่สองด้าน",
       "ชิ้นส่วน LEGO 231 ชิ้นและถาด",
       "การ์ดลิง 67 ใบ การ์ดโบนัส 14 ใบ และการ์ดถ้วยรางวัล 3 ใบ",
       "กระดานผู้เล่น 4 แผ่น"
     ],
-    "setup": "แยกชิ้นส่วนในถาด วางตัวต่อมุมและแผนที่บนฐาน ใช้แผนที่ 1 สำหรับครั้งแรก สร้างบันไดเริ่มต้นตามตำแหน่งบนแผนที่ แยกและสับการ์ดลิงตามสีและราคา แจกกระดานผู้เล่นพร้อมชิ้นส่วนเริ่มต้นตามหมายเลข",
-    "rules": "สร้างบันไดหนึ่งสายจากแผนที่ให้ปลายเป็นชิ้นโค้ง วางของตกแต่งตามสีของจุดเริ่ม นับเครดิตจากชิ้นโค้งที่ใช้และส่วนเพิ่มตามกติกา แลกการ์ดลิงตามสี รับชิ้นส่วนจากการ์ดและกระดาน และรับโบนัสหรือถ้วยรางวัลเมื่อเข้าเงื่อนไข",
-    "win": "เมื่อชิ้นส่วนชนิดหนึ่งไม่พอให้ผู้เล่นรับตอนจบเทิร์น ให้เล่นจนจบรอบ นับคะแนนกล้วยจากการ์ดลิง โบนัส และถ้วยรางวัล คะแนนสูงสุดชนะ ถ้าเสมอผู้ถือถ้วยรางวัลลิงในกลุ่มที่เสมอชนะ หากไม่มีให้ชนะร่วมกัน",
     "infoSource": "https://www.dottedgames.com/monkeypalace/",
     "videoUrl": "https://www.youtube.com/watch?v=tMdphQNuHYQ",
     "lastVerified": "2026-12-21"
@@ -2961,16 +2509,12 @@
     "time": "20",
     "minutes": 20,
     "edition": "เกมหลัก ฉบับภาษาไทย",
-    "desc": "ทอยลูกเต๋าแล้วจับกลุ่มผลรวมเพื่อไต่ภูเขาหกยอด ยึดยอดไว้เก็บคะแนนก่อนถูกแพะของคู่แข่งเบียดลงมา",
     "components": [
       "การ์ดภูเขา 18 ใบ",
       "แพะ 24 ตัว",
       "ลูกเต๋า 4 ลูก",
       "โทเคนคะแนนและโบนัส"
     ],
-    "setup": "เรียงการ์ดเป็นภูเขาหกแถวเลข 5–10 ตามคู่มือ แยกกองคะแนนประจำยอดและกองโบนัส แล้วให้ผู้เล่นวางแพะสีของตนที่เชิงเขาแถวละหนึ่งตัว",
-    "rules": "ทอยลูกเต๋า 4 ลูก หากออก 1 อย่างน้อยสองลูก ให้เก็บไว้หนึ่งลูกและปรับลูกที่ออก 1 ที่เหลือเป็นเลขใดก็ได้ จากนั้นแบ่งลูกเต๋าเป็นกลุ่มเพื่อให้ได้ผลรวมตรงเลขภูเขา แต่ละกลุ่มใช้ขยับแพะขึ้นหนึ่งขั้น เมื่อขึ้นถึงยอดหรือใช้ผลเดิมขณะครองยอดจะได้โทเคนคะแนน หากขึ้นไปเจอแพะคู่แข่ง ให้ส่งแพะตัวนั้นกลับเชิงเขา รับโบนัสเมื่อเก็บโทเคนคะแนนจากภูเขาครบทั้งหกลูกอย่างละหนึ่งอัน โดยโทเคนที่นับไปแล้วใช้รับโบนัสชุดถัดไปไม่ได้",
-    "win": "เมื่อโบนัสหมดหรือภูเขาสามยอดไม่มีโทเคนคะแนน ให้เล่นจนทุกคนได้จำนวนเทิร์นเท่ากัน แล้วรวมคะแนนจากโทเคนปกติและโบนัส ผู้ที่มีคะแนนมากที่สุดชนะ",
     "infoSource": "https://www.towertacticgames.com/collections/wholesale-product/products/motg-001",
     "videoUrl": "https://www.youtube.com/watch?v=rXv24MQWPew",
     "lastVerified": "2026-12-21"
@@ -2995,16 +2539,12 @@
     "age": "10+",
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "ปลูกเห็ด แข่งขันเพื่อพื้นที่ และใช้การย่อยสลายเพื่อปลดความสามารถใหม่ให้เครือข่ายเส้นใยของตน",
     "components": [
       "แผ่นพื้นที่สามเหลี่ยม",
       "การ์ดเห็ดและแผงผู้เล่น",
       "เห็ดแม่ ตัวเห็ด และสปอร์",
       "ลูกเต๋าทิศทางลมและโทเคนแมลง"
     ],
-    "setup": "สุ่มแผ่นพื้นที่ 12 แผ่นวางเป็นรูปดาว วางโทเคนแมลงบนช่องที่มีสัญลักษณ์ แจกการ์ดเห็ดคนละ 3 ใบและโทเคนแมลงคนละ 1 อัน เตรียมแผงเห็ดคนละ 5 ช่อง แล้ววางเห็ดแม่ลงในช่องกลางคนละช่องตามลำดับย้อนกลับก่อนเปิดตลาดเห็ด 3 ใบ เกม 2 คนให้ผู้เล่นคนที่สองเริ่มด้วยการ์ดเพิ่ม 1 ใบ ส่วนเกมคนเดียวใช้กติกา Automata",
-    "rules": "ในหนึ่งเทิร์นเลือกทำ 2 แอ็กชันที่ต่างกัน จากการย้ายเห็ดแม่ สำรวจเพิ่มแผ่นพื้นที่ กระจายสปอร์ตามทิศลม ใช้สปอร์ปลูกเห็ด หยิบการ์ดเห็ด หรือย่อยสลายเห็ดเพื่อใช้ความสามารถบนการ์ด ใช้สปอร์จากพื้นที่ในเครือข่ายให้ตรงเงื่อนไขของการ์ดเมื่อปลูกเห็ด",
-    "win": "เกมจบทันทีเมื่อผู้เล่นคนหนึ่งย่อยสลายเห็ดครบทั้ง 5 ช่องของแผง ผู้จบเกมได้ 5 คะแนน ทุกคนรวมคะแนนเห็ดที่ปลูกทั้งที่ยังอยู่และย่อยสลายแล้ว บวก 1 คะแนนต่อโทเคนแมลง 2 อัน ผู้มีคะแนนสูงสุดชนะ หากเสมอให้ดูจำนวนเห็ดที่ปลูก แล้วจึงดูจำนวนโทเคนแมลง",
     "infoSource": "https://fliphtml5.com/jazge/lefi/MYC_Rulebook_V8_sml/",
     "videoUrl": "https://www.youtube.com/watch?v=6tKw5jaYF9w",
     "lastVerified": "2026-12-22"
@@ -3022,7 +2562,6 @@
     "age": "7+",
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "ผลัดกันตั้งเสาไฟและแขวนแมวบนเกาะสี่เขต ใช้มือประคองเสาให้สมดุลโดยไม่ให้สายไฟแตะกัน",
     "components": [
       "กระดานเกาะ 4 เขต",
       "ชุดเสาไฟไม้พร้อมสาย",
@@ -3030,9 +2569,6 @@
       "ถุงกับลูกบาศก์สี",
       "ตัวแมวและแผงนับระดับ"
     ],
-    "setup": "วางกระดานเกาะบนพื้นราบ แยกชุดเสาไฟตามสีสาย ใส่ลูกบาศก์ลงถุง เตรียมแมว ลูกเต๋า และแผงนับระดับ จากนั้นตกลงว่าจะเล่นแบบแข่งขันหรือร่วมมือ",
-    "rules": "ทอยลูกเต๋าเขตสองลูกและสุ่มหยิบลูกบาศก์เพื่อเลือกสีสายไฟ วางเสาแต่ละต้นในเขตที่ลูกเต๋าระบุโดยจับเฉพาะเสา ห้ามกลับหัวหรือม้วนสายไฟ และอย่าให้สายแตะพื้นกระดาน สายอื่น หรือเสาที่ไม่ใช่ของชุดนั้น เมื่อลูกบาศก์ดำออกให้จัดการแมวตามโหมดที่เลือก สายหนึ่งเส้นแขวนแมวได้ตัวเดียวและแมวต้องไม่แตะกระดาน เสา หรือสายเส้นอื่น",
-    "win": "แบบแข่งขัน ผู้ที่ทำโครงสร้างถล่มเป็นฝ่ายแพ้ แบบร่วมมือหรือเล่นคนเดียว พยายามทำให้ถึงระดับสูงสุดก่อนถล่ม โดยนับเฉพาะระดับที่วางได้ครบตามแผงนับระดับ",
     "infoSource": "https://unfriendly-games.com/en/nekojima",
     "videoUrl": "https://www.youtube.com/watch?v=9qhkKgYRlGA",
     "lastVerified": "2026-12-22"
@@ -3057,7 +2593,6 @@
     "age": "10+",
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "รับบทจิ้งจอกนักเวท แข่งกันร่ายคาถาเพื่อเก็บวัตถุดิบ ปรุงยา และทำเป้าหมายในป่าต้องมนตร์",
     "components": [
       "แผ่นวัตถุดิบป่า",
       "โทเคนคาถาและโทเคนผ่าน",
@@ -3065,9 +2600,6 @@
       "กระดานทูตแห่งป่า",
       "ชุดการ์ดสำหรับเล่นคนเดียว"
     ],
-    "setup": "เลือกสีและรับโทเคนคาถาตามจำนวนผู้เล่น จัดผังป่าจากแผ่นไอเทมและเตรียมกระดานทูตแห่งป่า เปิดการ์ดเป้าหมายของรอบสนธยาและแสงจันทร์ แล้วแจกสูตรปรุงยาเริ่มต้นตามคู่มือ หากเล่นคนเดียวให้เตรียมการ์ดคู่แข่งสำหรับโหมดโซโล",
-    "rules": "เกมมีสองรอบคือสนธยาและแสงจันทร์ ผู้เริ่มรอบวางคาถาค่าต่ำสุด จากนั้นผลัดกันวางคาถาที่มีค่าสูงกว่าเดิมบนแผ่นที่ติดด้านข้างกับคาถาค่าสูงสุด หรือเลือกผ่าน เมื่อคนอื่นผ่านหมด ผู้ร่ายค่าสูงสุดเก็บไอเทมที่ตนวางคาถาไว้ ระหว่างรอบเก็บวัตถุดิบให้ตรงสูตรและแข่งขันชิงไอเทมจากทูตแห่งป่าตามคู่มือ",
-    "win": "หลังจบรอบแสงจันทร์ รวมคะแนนจากชุดไอเทม สูตรปรุงยาที่ทำสำเร็จ และเป้าหมายของทั้งสองรอบตามใบบันทึกคะแนน ผู้มีคะแนนสูงสุดชนะ",
     "infoSource": "https://www.alderac.com/wp-content/uploads/2024/06/NOCTURNE_RULEBOOK.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=56P1V2I7qFs",
     "lastVerified": "2026-12-22"
@@ -3085,7 +2617,6 @@
     "age": "14+",
     "type": "กลยุทธ์",
     "level": "ยาก",
-    "desc": "ขยายเครือข่ายรถไฟ สร้างโรงงาน และจ่ายไฟให้อาคารในแซกโซนีเพื่อทำสัญญาและทำคะแนน",
     "components": [
       "กระดานแผนที่และกระดานตลาด",
       "แผงผู้เล่นและชุดการทดลอง",
@@ -3093,9 +2624,6 @@
       "ชิ้นโรงไฟฟ้า กังหัน และเหมือง",
       "เงิน คนงาน และยูเรเนียม"
     ],
-    "setup": "ใช้ด้านแผนที่และจัดตลาดแอ็กชันกับสัญญาตามจำนวนผู้เล่น วางโรงไฟฟ้า อาคารกลาง และนิวเคลียมตามการ์ดจัดเกม แจกแผงผู้เล่น ชุดการทดลอง สัญญาเริ่มต้น และทรัพยากรตามคู่มือ เกมคนเดียวใช้กติกาคู่แข่งอัตโนมัติ",
-    "rules": "แต่ละเทิร์นเลือกทำอย่างใดอย่างหนึ่ง คือเล่นแผ่นแอ็กชันลงแผงตัวเองเพื่อใช้ความสามารถ ใช้แผ่นแอ็กชันเป็นรางรถไฟบนแผนที่และทำแอ็กชันเมื่อสีเชื่อมตรงกัน หรือเก็บแผ่นจากแผงกลับมือเพื่อรับรายได้ ใช้การสร้างอาคาร วางราง และจ่ายไฟให้ครบเงื่อนไขเพื่อทำสัญญาและปลดเทคโนโลยี",
-    "win": "ในการเล่นหลายคน เมื่อเงื่อนไขจบเกมครบ 2 ข้อ หรือ 3 ข้อสำหรับเกม 2 คน ให้ดำเนินเทิร์นสุดท้ายตามคู่มือ แล้วรวมคะแนนระหว่างเกมกับคะแนนท้ายเกมจากอาคารที่จ่ายไฟ เป้าหมายความสำเร็จ เทคโนโลยีและทรัพยากรตามคู่มือ ผู้มีคะแนนสูงสุดชนะ",
     "infoSource": "https://boardanddice.com/nucleum/",
     "videoUrl": "https://www.youtube.com/watch?v=LmFdsXxQZ-M",
     "lastVerified": "2026-12-22"
@@ -3113,7 +2641,6 @@
     "age": "10+",
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "ประมูลสิทธิ์ออกเรือ วางเครือข่ายดักจับอาหารทะเล และแข่งกันตั้งแผงค้าทั่วอ่าวโอกิโยะ",
     "components": [
       "กระดานอ่าว สัญลักษณ์ผู้เริ่ม และถุงทรัพยากร",
       "ฉากแก๊งแมวและเรือสีผู้เล่น",
@@ -3121,9 +2648,6 @@
       "แผ่นทรัพยากรและแผงค้า",
       "แผงตลาดใหญ่"
     ],
-    "setup": "วางกระดานและแผงตลาดใหญ่ ใส่แผ่นทรัพยากรลงถุง แต่ละคนรับฉากกับเรือตามสี รวมทั้งเหรียญและแผงค้าตามจำนวนผู้เล่น ให้ผู้เล่นอายุมากสุดรับเครื่องหมายผู้เริ่ม",
-    "rules": "เริ่มรอบด้วยการสุ่มทรัพยากรลงช่องหมายเลข จากนั้นกำเหรียญประมูลและเปิดพร้อมกัน ลำดับประมูลกำหนดว่าใครวางเรือก่อนและได้วางกี่ลำ วางเรือเพื่อเข้าถึงทรัพยากรและเชื่อมไปถึงฝั่ง จากนั้นใช้ทรัพยากรที่เก็บได้สร้างแผงค้าตามเงื่อนไขของช่อง",
-    "win": "ผู้เล่นที่สร้างแผงค้าปกติของตนครบแล้ว และสร้างแผงตลาดใหญ่ได้เป็นคนแรก ชนะทันที",
     "infoSource": "https://www.cmon.com/wp-content/uploads/2024/09/NYA-rulebook-20-Digital.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=unoAt6QnbY8",
     "lastVerified": "2026-12-22"
@@ -3148,15 +2672,11 @@
     "age": "10+",
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "แข่งชิงอิทธิพลด้วยการซ่อนตัวละคร วางกับดัก และเลือกจังหวะเปิดไพ่ในแถวกลาง",
     "components": [
       "การ์ดตระกูล 5 สี",
       "โทเคนอิทธิพล",
       "ตัวระบุผู้เริ่มและทิศทางแก้ผล"
     ],
-    "setup": "แต่ละคนรับการ์ดตระกูล 10 ใบ สับแล้วสุ่มคว่ำไว้ 3 ใบ เก็บ 7 ใบขึ้นมือ รับอิทธิพลคนละ 1 แต้ม แล้ววางตัวบอกทิศทางสำหรับแถวกลาง",
-    "rules": "เล่น 6 รอบ ผลัดกันวางการ์ดคว่ำคนละ 1 ใบที่หัวหรือท้ายแถว หรือซ้อนการ์ดตระกูลของตนตามกติกา จากนั้นแก้ผลตามลูกศร เจ้าของการ์ดคว่ำเลือกเก็บอิทธิพลไว้บนการ์ดอีก 1 แต้ม หรือหงายเพื่อรับแต้มที่สะสมและใช้ความสามารถ การ์ดที่หงายอยู่แล้วใช้ความสามารถเมื่อถึงคิว",
-    "win": "หลังจบรอบที่ 6 ผู้ที่สะสมอิทธิพลไว้กับตัวมากที่สุดชนะ",
     "infoSource": "https://studio-h-games.com/rules/Oriflamme/%5BOriflamme%5D_Rules_EN.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=xjBteGoL9zU",
     "lastVerified": "2026-12-22"
@@ -3169,7 +2689,6 @@
     "hi": 4,
     "type": "ร่วมมือ",
     "level": "กลาง",
-    "desc": "ร่วมมือกันควบคุมโรคระบาดและค้นหาวิธีรักษาก่อนสถานการณ์เกินควบคุม",
     "thaiName": "แพนเดมิก",
     "edition": "เกมหลักของ Z-Man Games",
     "time": "45",
@@ -3182,9 +2701,6 @@
       "ลูกบาศก์โรค 4 สี",
       "สถานีวิจัยและตัวนับสถานะ"
     ],
-    "setup": "วางสถานีวิจัยและตัวเดินที่แอตแลนตา แจกบทบาทและการ์ดเริ่มต้นตามจำนวนผู้เล่น เปิดการ์ดติดเชื้อ 9 ใบ วางลูกบาศก์โรคตามเมืองที่เปิด กลุ่มละ 3, 2 และ 1 ลูก แล้วแทรกการ์ด Epidemic ในกองการ์ดผู้เล่นตามระดับความยาก",
-    "rules": "ทำได้สูงสุด 4 แอ็กชันต่อเทิร์น เช่น เดินทาง รักษาโรค สร้างสถานีวิจัย แลกข้อมูล หรือค้นพบวิธีรักษาที่สถานีด้วยการ์ดเมืองสีเดียวกัน 5 ใบ จากนั้นจั่วการ์ดผู้เล่น 2 ใบแล้วเปิดการ์ดติดเชื้อตามอัตราปัจจุบัน หากเมืองต้องรับลูกบาศก์สีเดิมเกิน 3 ลูก จะเกิดการระบาดไปยังเมืองที่เชื่อมต่อ",
-    "win": "ทุกคนชนะทันทีเมื่อค้นพบวิธีรักษาครบ 4 สี แพ้หากตัวนับการระบาดถึง 8 มีลูกบาศก์ไม่พอเมื่อจำเป็นต้องวาง หรือกองการ์ดผู้เล่นเหลือไม่พอให้จั่ว 2 ใบ",
     "infoSource": "https://www.zmangames.com/game/pandemic/",
     "videoUrl": "https://www.youtube.com/watch?v=JeJQWrocQnY",
     "lastVerified": "2026-12-22",
@@ -3208,16 +2724,12 @@
     "age": "12+",
     "type": "ปาร์ตี้",
     "level": "กลาง",
-    "desc": "นักสืบถามคำถามปลายเปิดเพื่อไขเรื่องการตาย วิญญาณให้คำใบ้ผ่านอุปกรณ์ตามที่การ์ดกำหนด",
     "components": [
       "การ์ดเรื่องราวและการ์ดปฏิสัมพันธ์",
       "กระดานกลางและแผ่นจดคำใบ้",
       "ฉากนักสืบ",
       "ไพ่ทาโรต์ เชือก และตัวบอกคำใบ้"
     ],
-    "setup": "เลือกผู้เล่นหนึ่งคนเป็นวิญญาณ ให้อ่านการ์ดเรื่องราวในใจ จัดตัวบอกบาดแผลตามการ์ดแล้วอ่านคำบรรยายร่างผู้ตายให้ทุกคนฟัง นักสืบรับฉาก แผ่นจด และการ์ดปฏิสัมพันธ์ตามจำนวนผู้เล่น",
-    "rules": "นักสืบผลัดกันลงการ์ดปฏิสัมพันธ์และถามหนึ่งคำถามที่ตอบเพียงใช่หรือไม่ใช่ไม่ได้ วิญญาณใบ้ตามที่การ์ดกำหนด จากนั้นเจ้าของเทิร์นอาจทายว่าใคร ที่ไหน เพราะอะไร ตายอย่างไร และด้วยสิ่งใด นักสืบแต่ละคนมีสิทธิ์ทายสองครั้ง",
-    "win": "นักสืบคนแรกที่ทายถูกทั้งห้าประเด็นชนะพร้อมวิญญาณ หากจบเกมโดยยังไม่มีใครตอบครบ นักสืบที่ทายถูกมากที่สุดชนะคนเดียว หากเสมอให้คนที่ทำได้ก่อนชนะ",
     "infoSource": "https://cdn.1j1ju.com/medias/d2/24/8e-paranormal-detectives-rulebook.pdf",
     "videoUrl": "https://www.youtube.com/watch?v=YRU9cvqCA4s",
     "lastVerified": "2026-12-22"
@@ -3230,7 +2742,6 @@
     "hi": 2,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "เลือกซื้อเศษผ้ามาต่อบนกระดานผ้าห่ม จัดช่องให้คุ้มและเก็บกระดุมไว้ทำคะแนน",
     "thaiName": "เย็บปักถักร้อย",
     "edition": "เกมหลักสำหรับ 2 คน",
     "time": "30",
@@ -3242,9 +2753,6 @@
       "ตัวเดินเวลาและตัวชี้กลาง",
       "กระดุมและแผ่นโบนัส 7×7"
     ],
-    "setup": "แต่ละคนรับกระดานผ้าห่มและกระดุม 5 เม็ด วางตัวเดินที่จุดเริ่มบนกระดานเวลา เรียงชิ้นผ้าเป็นวงแล้ววางตัวชี้ในช่องถัดจากชิ้นผ้าขนาดสองช่องตามคู่มือ วางชิ้นหนังบนตำแหน่งที่ระบุและเตรียมแผ่นโบนัส",
-    "rules": "คนที่ตัวเดินอยู่หลังสุดได้เล่น เลือกเดินแซงคู่แข่งเพื่อรับกระดุมตามจำนวนช่องที่เดิน หรือซื้อชิ้นผ้าหนึ่งชิ้นจากสามชิ้นถัดจากตัวชี้ จ่ายกระดุม วางผ้าโดยไม่ทับช่องเดิม และขยับตามเวลาของชิ้นนั้น เมื่อผ่านจุดรายได้ให้รับกระดุมตามไอคอนบนผ้า",
-    "win": "เมื่อทั้งคู่ถึงปลายกระดานเวลา ให้นับกระดุมที่เหลือ บวก 7 คะแนนสำหรับผู้ที่ปูเต็มพื้นที่ 7×7 ได้ก่อน แล้วหัก 2 คะแนนต่อช่องว่าง ผู้มีคะแนนสูงกว่าชนะ",
     "infoSource": "https://www.lookout-spiele.de/en/games/patchwork.html",
     "videoUrl": "https://www.youtube.com/watch?v=bKewLlQvA_4",
     "lastVerified": "2026-12-22"
@@ -3361,8 +2869,7 @@
     "lo": 5,
     "hi": 10,
     "type": "จับโกหก",
-    "level": "กลาง",
-    "desc": "ผู้เล่นมีฝ่ายลับและลงคะแนนเลือกผู้นำเพื่อผ่านนโยบายตามเป้าหมายของฝ่าย"
+    "level": "กลาง"
   },
   {
     "id": "BG152",
@@ -3435,11 +2942,8 @@
     "hi": 4,
     "type": "กลยุทธ์",
     "level": "ง่าย",
-    "desc": "สะสมอัญมณีเพื่อซื้อการ์ดพัฒนาและรับคะแนนชื่อเสียง",
     "minutes": 30,
     "time": "30",
-    "rules": "ในแต่ละเทิร์นเลือกเก็บเหรียญอัญมณี จองการ์ด หรือซื้อการ์ดพัฒนา ใช้โบนัสจากการ์ดที่ซื้อแล้วลดต้นทุนการซื้อครั้งถัดไป",
-    "win": "เมื่อมีผู้เล่นได้อย่างน้อย 15 คะแนน ให้เล่นจนจบรอบ ผู้มีคะแนนสูงสุดชนะ",
     "infoSource": "https://www.asmodeenordics.com/product/splendor/"
   },
   {
@@ -3491,8 +2995,7 @@
     "lo": 2,
     "hi": 8,
     "type": "ปาร์ตี้",
-    "level": "ง่าย",
-    "desc": "เลือกการ์ดอาหารและส่งต่อมือการ์ดเพื่อสร้างชุดที่ให้คะแนนสูง"
+    "level": "ง่าย"
   },
   {
     "id": "BG169",
@@ -3529,8 +3032,7 @@
     "lo": 2,
     "hi": 4,
     "type": "ร่วมมือ",
-    "level": "ง่าย",
-    "desc": "ร่วมกันลงการ์ดตัวเลขจากน้อยไปมากโดยไม่บอกตัวเลขในมือ"
+    "level": "ง่าย"
   },
   {
     "id": "BG174",
@@ -3567,8 +3069,7 @@
     "lo": 2,
     "hi": 5,
     "type": "กลยุทธ์",
-    "level": "กลาง",
-    "desc": "สะสมการ์ดรถไฟและสร้างเส้นทางเชื่อมเมืองตามตั๋วภารกิจ"
+    "level": "กลาง"
   },
   {
     "id": "BG179",
@@ -3634,12 +3135,8 @@
     "hi": 10,
     "type": "ปาร์ตี้",
     "level": "ง่าย",
-    "desc": "ลงการ์ดให้ตรงสีหรือตัวเลข ใช้การ์ดพิเศษขัดขวางคู่แข่ง และพยายามลงการ์ดให้หมดมือ",
     "minutes": 30,
-    "time": "15–30",
-    "setup": "แจกการ์ดคนละ 7 ใบ",
-    "rules": "ลงการ์ดให้ตรงสี ตัวเลข หรือสัญลักษณ์ เมื่อเหลือใบเดียวให้พูด UNO",
-    "win": "ลงการ์ดหมดมือก่อนเพื่อชนะรอบ"
+    "time": "15–30"
   },
   {
     "id": "BG188",
@@ -3719,11 +3216,8 @@
     "hi": 5,
     "type": "กลยุทธ์",
     "level": "กลาง",
-    "desc": "สะสมนกและสร้างระบบนิเวศในพื้นที่อนุรักษ์ของตัวเอง",
     "minutes": 70,
     "time": "40–70",
-    "rules": "เลือกทำหนึ่งกิจกรรมต่อเทิร์น ได้แก่ ลงการ์ดนก หาอาหาร วางไข่ หรือจั่วการ์ดนก โดยใช้ความสามารถของนกในถิ่นอาศัยที่เกี่ยวข้อง",
-    "win": "เมื่อจบ 4 รอบ รวมคะแนนนก ไข่ เป้าหมาย และโบนัส ผู้มีคะแนนสูงสุดชนะ",
     "infoSource": "https://store.stonemaiergames.com/products/wingspan"
   },
   {

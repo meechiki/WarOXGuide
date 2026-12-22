@@ -2,12 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
   CheckCircle2,
   Download,
   Edit3,
-  Eye,
-  EyeOff,
   FileSpreadsheet,
   FileUp,
   Plus,
@@ -15,6 +12,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  Trash2,
   ShieldAlert,
   X,
 } from 'lucide-react';
@@ -28,14 +26,16 @@ import {
   saveStaffGames,
 } from '../lib/waroxStore';
 
-import {auth,staffUid,isProduction,useCatalog,writeChanges} from '../lib/firebaseCatalog';
+import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame} from '../lib/firebaseCatalog';
+import {sortGames,duplicateCandidates} from '../lib/gameCatalog';
+import StaffMediaField from './StaffMediaField';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function StaffDashboard({ baselineGames }: { baselineGames: Game[] }) {
   const [games, setGames] = useState<Game[]>(baselineGames);
   const [query, setQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden'>('all');
+  const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'deleted'>('all');
   const [editing, setEditing] = useState<Game | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [notice, setNotice] = useState('');
@@ -63,7 +63,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     if(production){
       if(busy||catalog.status!=='ready'){setNotice('ฐานข้อมูลยังไม่พร้อม');return}
       setBusy(true);
-      writeChanges(games,next).then(()=>setNotice(msg||'บันทึกแล้ว')).catch(()=>setNotice('บันทึกไม่สำเร็จ ตรวจสอบข้อมูลหรือโหลดใหม่')).finally(()=>setBusy(false));
+      writeChanges(games,next).then(()=>setNotice(msg||'บันทึกแล้ว')).catch((error: Error)=>setNotice(error.message || 'บันทึกไม่สำเร็จ')).finally(()=>setBusy(false));
       return;
     }
     setGames(next);
@@ -75,16 +75,18 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   }
 
   const stats = useMemo(() => {
-    const hiddenCount = games.filter((g) => g.hidden).length;
-    const coverCount = games.filter((g) => Boolean(g.cover?.trim())).length;
-    const rulesCount = games.filter((g) => Boolean(g.rules?.trim() && g.setup?.trim() && g.win?.trim())).length;
-    const videoCount = games.filter((g) => Boolean(g.videoUrl?.trim())).length;
-    return { total: games.length, hiddenCount, coverCount, rulesCount, videoCount };
+    const hiddenCount = games.filter((g) => g.hidden && !g.deletedAt).length;
+    const coverCount = games.filter((g) => !g.deletedAt && Boolean(g.cover?.trim())).length;
+    const rulesCount = games.filter((g) => !g.deletedAt && Boolean(g.rules?.trim() && g.setup?.trim())).length;
+    const videoCount = games.filter((g) => !g.deletedAt && Boolean(g.videoUrl?.trim())).length;
+    return { total: games.filter(g=>!g.deletedAt).length, hiddenCount, coverCount, rulesCount, videoCount };
   }, [games]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return games.filter((g) => {
+    return sortGames(games.filter((g) => {
+      if (filterMode === 'deleted') return Boolean(g.deletedAt);
+      if (g.deletedAt) return false;
       const matchQuery =
         !q ||
         g.id.toLowerCase().includes(q) ||
@@ -93,9 +95,9 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
       if (!matchQuery) return false;
       if (filterMode === 'hidden') return Boolean(g.hidden);
       if (filterMode === 'no-cover') return !g.cover?.trim();
-      if (filterMode === 'incomplete') return getCompleteness(g).score < 6;
+      if (filterMode === 'incomplete') return getCompleteness(g).missing.length > 0;
       return true;
-    });
+    }));
   }, [games, query, filterMode]);
 
   function openNewGame() {
@@ -117,26 +119,42 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     });
   }
 
-  function saveEdit(e: React.FormEvent) {
+  async function saveEdit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editing || !editing.name.trim()) return;
-    if (isNew) {
-      persist([...games, editing], `เพิ่มเกม ${editing.id} (${editing.name}) แล้ว`);
+    if (!editing || !(editing.name.trim() || editing.thaiName?.trim()) || busy) return;
+    const game = {...editing,name:editing.name.trim() || editing.thaiName!.trim()};
+    const duplicates = duplicateCandidates(games,game);
+    if (duplicates.length) { setNotice(`อาจซ้ำกับ ${duplicates.map(g => g.name).join(', ')} (รุ่น/ภาคเดียวกัน) กรุณาตรวจสอบก่อนบันทึก`); return; }
+    if (production) {
+      if (catalog.status !== 'ready') { setNotice('ฐานข้อมูลยังไม่พร้อม'); return; }
+      setBusy(true);
+      try {
+        if (isNew) {
+          const id = await createGame(game,games);
+          setNotice(`เพิ่มเกม ${id} แล้ว · QR Code สร้างอัตโนมัติ`);
+        } else {
+          await writeChanges(games,games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g));
+          setNotice(`บันทึกข้อมูล ${editing.id} แล้ว`);
+        }
+        setEditing(null); setIsNew(false);
+      } catch(error) { setNotice(error instanceof Error ? error.message : 'บันทึกไม่สำเร็จ'); }
+      finally { setBusy(false); }
     } else {
-      persist(
-        games.map((g) => (g.id === editing.id ? editing : g)),
-        `บันทึกข้อมูล ${editing.id} แล้ว`
-      );
+      persist(isNew ? [...games,{...game,reviewed:false,guideRevision:1}] : games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g), 'บันทึกข้อมูลตัวอย่างแล้ว');
+      setEditing(null); setIsNew(false);
     }
-    setEditing(null);
-    setIsNew(false);
   }
 
-  function toggleHidden(id: string) {
-    persist(
-      games.map((g) => (g.id === id ? { ...g, hidden: !g.hidden } : g)),
-      `อัปเดตสถานะการแสดงผล ${id} แล้ว`
-    );
+  function deleteGame(g: Game) {
+    if (!window.confirm(`ลบ ${g.name} (${g.id}) ออกจากรายการ? กู้คืนได้โดยผู้ดูแลระบบ`)) return;
+    persist(games.map(x=>x.id===g.id ? {...x,deletedAt:new Date().toISOString(),hidden:true} : x),`ลบ ${g.id} แล้ว`);
+  }
+  function restoreGame(g: Game) {
+    if (!window.confirm(`กู้คืน ${g.name} (${g.id})?`)) return;
+    persist(games.map(x=>x.id===g.id ? {...x,deletedAt:'',hidden:false} : x),`กู้คืน ${g.id} แล้ว`);
+  }
+  function markReviewed(g: Game) {
+    persist(games.map(x=>x.id===g.id ? {...x,reviewed:true} : x),`ตรวจสอบ ${g.id} แล้ว`);
   }
 
   function exportJson() {
@@ -330,10 +348,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               onChange={(e) => setFilterMode(e.target.value as typeof filterMode)}
               className="h-10 px-3 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold"
             >
-              <option value="all">ทั้งหมด ({games.length})</option>
+              <option value="all">ทั้งหมด ({stats.total})</option>
               <option value="incomplete">ข้อมูลยังไม่ครบ</option>
               <option value="no-cover">ยังไม่มีรูปหน้ากล่อง</option>
               <option value="hidden">เกมที่ซ่อนอยู่</option>
+              <option value="deleted">เกมที่ลบ (กู้คืน)</option>
             </select>
           </div>
 
@@ -385,69 +404,23 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           </div>
         </div>
 
-        {/* Game List */}
-        <div className="bg-white rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-xs">
-          <div className="divide-y divide-[#F3EBDC]">
-            {filtered.map((g) => {
-              const comp = getCompleteness(g);
-              return (
-                <div
-                  key={g.id}
-                  className={`p-3 flex flex-wrap items-center gap-3 ${
-                    g.hidden ? 'opacity-60 bg-[#FAF6EE]/60' : ''
-                  }`}
-                >
-                  <span className="font-mono text-xs font-bold px-2 py-1 rounded bg-[#FAF6EE] text-[#79532E] shrink-0">
-                    {g.id}
-                  </span>
-
-                  <div className="flex-1 min-w-[180px]">
-                    <div className="font-bold text-sm text-[#503520]">{g.name}</div>
-                    <div className="text-[11px] text-[#79532E] flex flex-wrap gap-2">
-                      <span>{g.players} คน</span>
-                      <span>• {g.type || 'ยังไม่ระบุประเภท'}</span>
-                      <span>• ความครบ {comp.score}/{comp.total}</span>
-                      {comp.missing.length > 0 && (
-                        <span className="inline-flex items-center gap-0.5 text-[#A66B20]">
-                          <AlertCircle className="w-3 h-3" />
-                          ขาด: {comp.missing.join(', ')}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsNew(false);
-                        setEditing({ ...g });
-                      }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold cursor-pointer"
-                    >
-                      <Edit3 className="w-3.5 h-3.5" />
-                      แก้ไข
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleHidden(g.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold cursor-pointer"
-                    >
-                      {g.hidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                      {g.hidden ? 'เปิดใช้งาน' : 'ซ่อน'}
-                    </button>
-                    <a
-                      href={`${BASE_PATH}/qr/?id=${g.id}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFE4A3]/70 text-[#503520] text-xs font-semibold"
-                    >
-                      <QrCode className="w-3.5 h-3.5" />
-                      QR
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        {/* Scroll horizontally on narrow screens to keep each status and action on one line. */}
+        <div className="bg-white rounded-2xl border border-[#EFE6D8] overflow-x-auto shadow-xs">
+          <table className="w-full min-w-[760px] text-left text-sm table-fixed">
+            <colgroup><col className="w-[34%]"/><col className="w-[36%]"/><col className="w-[10%]"/><col className="w-[10%]"/><col className="w-[10%]"/></colgroup>
+            <thead><tr className="border-b border-[#F3EBDC]"><th className="p-3">ชื่อเกม</th><th className="p-3">สถานะ</th><th className="p-3">แก้ไข</th><th className="p-3">QR Code</th><th className="p-3">ลบเกม</th></tr></thead>
+            <tbody>{filtered.map(g => { const missing=getCompleteness(g).missing; return <tr key={g.id} className="border-b border-[#F3EBDC] last:border-0">
+              <td className="p-3 truncate font-semibold" title={g.name}><span className="font-mono text-xs mr-2">{g.id}</span>{g.name}</td>
+              <td className="p-3 whitespace-nowrap overflow-hidden text-ellipsis" title={missing.join(', ')}>
+                {g.reviewed===false && <button type="button" onClick={()=>markReviewed(g)} className="text-red-700 font-bold mr-2" title="คลิกเพื่อตรวจสอบแล้ว">เพิ่มใหม่ · ตรวจสอบแล้ว</button>}
+                <span className={missing.length?'text-red-700':'text-green-700'}>{missing.length?`ขาด: ${missing.join(', ')}`:'ข้อมูลครบ'}</span>
+                {g.hidden && !g.deletedAt && <span className="text-red-700 ml-2">ซ่อน</span>}{g.deletedAt && <span className="text-red-700 ml-2">ลบแล้ว</span>}
+              </td>
+              <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setEditing({...g});}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
+              <td className="p-3"><a href={`${BASE_PATH}/qr/?id=${g.id}`} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><QrCode size={14}/>QR</a></td>
+              <td className="p-3">{g.deletedAt?<button type="button" onClick={()=>restoreGame(g)} className="px-2 py-1 border rounded-lg text-green-700">กู้คืน</button>:<button type="button" onClick={()=>deleteGame(g)} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border text-red-700"><Trash2 size={14}/>ลบ</button>}</td>
+            </tr>;})}</tbody>
+          </table>
         </div>
       </div>
 
@@ -473,9 +446,8 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="font-bold">ชื่อภาษาอังกฤษ *</span>
+                <span className="font-bold">ชื่อภาษาอังกฤษ (ถ้ามี)</span>
                 <input
-                  required
                   value={editing.name}
                   onChange={(e) => setEditing({ ...editing, name: e.target.value })}
                   className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
@@ -562,31 +534,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                   className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
                 />
               </label>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">URL รูปหน้ากล่อง (Cover Image)</span>
-                <input
-                  value={editing.cover || ''}
-                  onChange={(e) => setEditing({ ...editing, cover: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">URL คลิปสอนเล่น (YouTube/Video)</span>
-                <input
-                  value={editing.videoUrl || ''}
-                  onChange={(e) => setEditing({ ...editing, videoUrl: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">คำอธิบายเกม</span>
-                <textarea
-                  rows={2}
-                  value={editing.desc || ''}
-                  onChange={(e) => setEditing({ ...editing, desc: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
+              <label className="sm:col-span-2 flex items-center gap-2 font-bold"><input type="checkbox" checked={Boolean(editing.hidden)} onChange={e=>setEditing({...editing,hidden:e.target.checked})}/>ซ่อนเกมจากหน้าลูกค้า</label>
+              <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
+              <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
+              <label className="space-y-1 sm:col-span-2"><span className="font-bold">อุปกรณ์ภายในกล่อง (หนึ่งรายการต่อบรรทัด ระบุจำนวน)</span><textarea rows={3} value={(editing.components||[]).join('\n')} onChange={e=>setEditing({...editing,components:e.target.value.split('\n').map(x=>x.trim()).filter(Boolean)})} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/></label>
+              <label className="space-y-1 sm:col-span-2"><span className="font-bold">รุ่นและภาคของเกม</span><input value={editing.edition||''} onChange={e=>setEditing({...editing,edition:e.target.value})} className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"/></label>
               <label className="space-y-1 sm:col-span-2">
                 <span className="font-bold">วิธีเตรียมเกม (Setup)</span>
                 <textarea
@@ -596,6 +548,8 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                   className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
                 />
               </label>
+              {(editing.setupImages||[]).map((url,i)=><StaffMediaField key={i} id={editing.id} kind="setup" value={url} onChange={value=>setEditing({...editing,setupImages:(editing.setupImages||[]).map((item,index)=>index===i?value:item).filter(Boolean)})} onError={setNotice} disabled={isNew}/>)}
+              <StaffMediaField id={editing.id} kind="setup" value="" onChange={value=>setEditing({...editing,setupImages:[...(editing.setupImages||[]),value]})} onError={setNotice} disabled={isNew}/>
               <label className="space-y-1 sm:col-span-2">
                 <span className="font-bold">วิธีเล่นโดยย่อ (How to Play)</span>
                 <textarea
@@ -626,7 +580,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer"
+                disabled={busy} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 บันทึกข้อมูล

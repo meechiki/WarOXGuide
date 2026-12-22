@@ -8,8 +8,8 @@ const libraryHref = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/?view=library`;
 
 export default function DirectGameDetail({ id, baseline }: { id: string; baseline: Game[] }) {
   const { games } = useCatalog(baseline);
-  const game = games.find((entry) => entry.id === id && !entry.hidden);
-  const requiredGame = games.find((entry) => entry.id === game?.requiresGameId && !entry.hidden);
+  const game = games.find((entry) => entry.id === id && !entry.hidden && !entry.deletedAt);
+  const requiredGame = games.find((entry) => entry.id === game?.requiresGameId && !entry.hidden && !entry.deletedAt);
 
   return (
     <main className="mx-auto max-w-lg px-4 py-5 sm:px-6">

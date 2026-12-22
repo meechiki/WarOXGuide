@@ -35,9 +35,8 @@ export function getCompleteness(game: Game): CompletenessReport {
   const checks: Array<[string, boolean]> = [
     ['รูปหน้ากล่อง', Boolean(game.cover?.trim())],
     ['ประเภท/ความยาก', Boolean(game.type?.trim() && game.level?.trim())],
-    ['คำอธิบาย', Boolean(game.desc?.trim())],
     ['เวลาเล่น', Boolean(game.time || game.minutes)],
-    ['วิธีเตรียม/วิธีเล่น/ชนะ', Boolean(game.setup?.trim() && game.rules?.trim() && game.win?.trim())],
+    ['วิธีเตรียม/วิธีเล่น', Boolean(game.setup?.trim() && game.rules?.trim())],
     ['คลิปสอนเล่น', Boolean(game.videoUrl?.trim())],
   ];
   const missing = checks.filter(([, ok]) => !ok).map(([label]) => label);

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { Game } from './GameCard';
 import { useCatalog } from '../lib/firebaseCatalog';
+import { sortGames } from '../lib/gameCatalog';
 import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
 
 function normalizeBaseUrl(value: string): string | null {
@@ -181,7 +182,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   const games = useMemo(() => {
     if (!catalogReady) return [];
     const activeCatalog = catalog.status === 'preview' ? previewGames : catalog.games;
-    return activeCatalog.filter((game) => !game.hidden);
+    return sortGames(activeCatalog.filter((game) => !game.hidden && !game.deletedAt));
   }, [catalogReady, catalog.status, catalog.games, previewGames]);
   const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
 
