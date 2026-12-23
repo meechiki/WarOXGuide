@@ -5,6 +5,7 @@ import { getFirestore, collection, onSnapshot, doc, runTransaction } from 'fireb
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useEffect, useState } from 'react';
 import { cleanLegacyGuide, duplicateCandidates, sortGames } from './gameCatalog';
+import { loadStaffGames, STAFF_STORAGE_KEY } from './waroxStore';
 import type { Game } from '../components/GameCard';
 export const staffUid = '87iEjFYtHnZlNAczcJvwqBYqWaF3';
 export function isProduction() { return typeof window !== 'undefined' && ['warox-guide.web.app', 'warox-guide.firebaseapp.com'].includes(location.hostname); }
@@ -16,7 +17,16 @@ export function useCatalog(baseline: Game[]) {
  const [games, setGames] = useState(() => sortGames(baseline));
  const [status, setStatus] = useState<'loading'|'ready'|'error'|'preview'>('loading');
  useEffect(() => {
-  if (!isProduction()) { setStatus('preview'); return; }
+  if (!isProduction()) {
+   const refreshPreview = () => setGames(sortGames(loadStaffGames(baseline)));
+   refreshPreview();
+   setStatus('preview');
+   const onStorage = (event: StorageEvent) => {
+    if (event.key === STAFF_STORAGE_KEY || event.key === null) refreshPreview();
+   };
+   window.addEventListener('storage', onStorage);
+   return () => window.removeEventListener('storage', onStorage);
+  }
   const ids = new Set(baseline.map(g => g.id));
   return onSnapshot(collection(db,'games'), { includeMetadataChanges:true }, snap => {
    const merged = new Map(baseline.map(g => [g.id,g]));
