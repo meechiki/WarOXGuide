@@ -52,19 +52,22 @@ export async function writeChanges(previous: Game[], next: Game[]) {
 }
 export async function createGame(candidate: Game, catalog: Game[]) {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
+ if (!candidate.name.trim() || !Number.isInteger(candidate.lo) || !Number.isInteger(candidate.hi) || candidate.lo < 1 || candidate.hi < candidate.lo) throw Error('Invalid game data');
+ const matches = duplicateCandidates(catalog,candidate);
+ if (matches.length) throw Error(`อาจซ้ำกับ ${matches.map(g=>g.name).join(', ')}`);
+ const maxId = Math.max(204,...catalog.map(g => Number(/^BG(\d+)$/.exec(g.id)?.[1] || 0)));
  return runTransaction(db, async tx => {
-  const counter = doc(db,'metadata','gameIds');
-  const counterSnap = await tx.get(counter);
-  const all = await Promise.all(catalog.map(g => tx.get(doc(db,'games',g.id))));
-  const live = catalog.map((g,i) => all[i].exists() ? all[i].data() as Game : g);
-  const matches = duplicateCandidates(live,candidate);
-  if (matches.length) throw Error(`อาจซ้ำกับ ${matches.map(g=>g.name).join(', ')}`);
-  const maxId = Math.max(204,...live.map(g => Number(/^BG(\d+)$/.exec(g.id)?.[1] || 0)),Number(counterSnap.data()?.lastId || 0));
-  const id = `BG${String(maxId+1).padStart(3,'0')}`;
-  const gameRef = doc(db,'games',id);
-  const existing = await tx.get(gameRef);
-  if (existing.exists()) throw Error('รหัสถูกใช้แล้ว กรุณาลองใหม่');
-  tx.set(counter,{lastId:maxId+1});
+  // Read each candidate ID before writing. A concurrent create retries this
+  // transaction and advances to the next ID; soft-deleted IDs stay reserved.
+  let number = maxId + 1;
+  let id = '';
+  let gameRef;
+  for (;;) {
+   id = `BG${String(number).padStart(3,'0')}`;
+   gameRef = doc(db,'games',id);
+   if (!(await tx.get(gameRef)).exists()) break;
+   number++;
+  }
   tx.set(gameRef,JSON.parse(JSON.stringify({...candidate,id,reviewed:false,guideRevision:1})));
   return id;
  });

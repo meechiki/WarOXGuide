@@ -143,7 +143,6 @@ function QrCard({
 export default function QrManager({ baselineGames }: { baselineGames: Game[] }) {
   const catalog = useCatalog(baselineGames);
   const [previewGames, setPreviewGames] = useState(baselineGames);
-  const [websiteOnly, setWebsiteOnly] = useState(false);
   const [query, setQuery] = useState('');
   const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -152,7 +151,6 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   useEffect(() => {
     setPreviewGames(loadStaffGames(baselineGames));
     const u = new URL(location.href);
-    setWebsiteOnly(u.searchParams.has('website'));
     const idParam = u.searchParams.get('id');
     if (idParam) {
       setQuery(idParam.toUpperCase());
@@ -166,6 +164,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
     return sortCatalog(activeCatalog.filter(isListedGame), sortMode);
   }, [catalogReady, catalog.status, catalog.games, previewGames, sortMode]);
   const normalizedBaseUrl = DEFAULT_PRODUCTION_URL;
+  const printingWebsite = printOnlyIds?.includes('WAROX') ?? false;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -211,16 +210,6 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
     }, 120);
   }
 
-  if (websiteOnly) return (
-    <main className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4">
-      <div className="max-w-md mx-auto space-y-4">
-        <div className="no-print flex justify-between items-center gap-3"><a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`}>← หน้าแรก</a><a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/qr/`}>QR ทุกเกม</a></div>
-        <h1 className="no-print text-xl font-bold">QR Code เว็บไซต์ WAROX</h1>
-        <QrCard game={{id:'WAROX',name:'WAROX Board Game Guide',players:'',lo:0,hi:0}} url="https://warox-guide.web.app/" selected={false} onToggleSelect={()=>{}} onPrintSingle={()=>window.print()} />
-      </div>
-    </main>
-  );
-
   return (
     <div className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -250,13 +239,24 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
           </p>
         )}
 
+        <section aria-label="QR Code เว็บไซต์ WAROX" className={printingWebsite ? 'max-w-sm' : 'max-w-sm print:hidden'}>
+          <h2 className="no-print font-bold text-[#503520] mb-2">QR หน้าแรกของร้าน</h2>
+          <QrCard
+            game={{id:'WAROX',name:'WAROX Board Game Guide',players:'',lo:0,hi:0}}
+            url={DEFAULT_PRODUCTION_URL + '/'}
+            selected={false}
+            onToggleSelect={()=>{}}
+            onPrintSingle={()=>triggerPrint(['WAROX'])}
+          />
+        </section>
+
         {/* Search & Batch Actions */}
         <div className="no-print bg-white rounded-2xl border border-[#EFE6D8] p-3.5 flex flex-wrap items-center gap-2.5 shadow-xs">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 text-[#8C6D4F] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
-              placeholder="ค้นหาชื่อเกม หรือรหัส BG001–BG204..."
+              placeholder="ค้นหาชื่อเกม หรือรหัส BG..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-sm"
@@ -299,7 +299,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
         </div>
 
         {/* QR Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 print:grid-cols-4 print:gap-2">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 print:grid-cols-4 print:gap-2 ${printingWebsite ? 'print:hidden' : ''}`}>
           {normalizedBaseUrl && displayedForPrint.map((game) => (
             <QrCard
               key={game.id}
