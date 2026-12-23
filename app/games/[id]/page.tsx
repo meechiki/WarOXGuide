@@ -3,11 +3,12 @@ import { notFound } from 'next/navigation';
 import type { Game } from '../../../components/GameCard';
 import DirectGameDetail from '../../../components/DirectGameDetail';
 import games from '../../../data/games.json';
+import { isListedGame } from '../../../lib/gameCatalog';
 
 export const dynamicParams = false;
 
 const catalog: Game[] = games;
-const visibleGames = catalog.filter((game) => !game.hidden);
+const visibleGames = catalog.filter(isListedGame);
 
 export function generateStaticParams() {
   return visibleGames.map((game) => ({ id: game.id }));

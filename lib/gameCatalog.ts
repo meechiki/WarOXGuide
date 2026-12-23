@@ -11,6 +11,11 @@ export function sortGames(games: Game[]): Game[] {
     return group || (isThai(left) ? th : en).compare(left, right) || a.id.localeCompare(b.id);
   });
 }
+export type GameSortMode = 'name' | 'code';
+export function sortCatalog(games: Game[], mode: GameSortMode): Game[] {
+  if (mode === 'name') return sortGames(games);
+  return [...games].sort((a, b) => a.id.localeCompare(b.id, 'en', {numeric:true}));
+}
 export function duplicateCandidates(games: Game[], candidate: Game): Game[] {
   const norm = (s?: string) => (s || '').normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}]+/gu, '').trim();
   const names = [candidate.name, candidate.thaiName].map(norm).filter(Boolean);
@@ -24,4 +29,8 @@ export function cleanLegacyGuide(game: Game, baselineIds: Set<string>): Game {
   if (!baselineIds.has(game.id) || game.guideRevision) return game;
   const { desc: _desc, setup: _setup, rules: _rules, win: _win, ...rest } = game;
   return rest;
+}
+
+export function isListedGame(game: Game): boolean {
+  return !game.hidden && !game.deletedAt && game.inStore !== false;
 }

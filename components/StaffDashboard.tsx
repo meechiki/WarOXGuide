@@ -27,7 +27,7 @@ import {
 } from '../lib/waroxStore';
 
 import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame} from '../lib/firebaseCatalog';
-import {sortGames,duplicateCandidates} from '../lib/gameCatalog';
+import {sortCatalog,duplicateCandidates,type GameSortMode} from '../lib/gameCatalog';
 import StaffMediaField from './StaffMediaField';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -35,7 +35,8 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export default function StaffDashboard({ baselineGames }: { baselineGames: Game[] }) {
   const [games, setGames] = useState<Game[]>(baselineGames);
   const [query, setQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'deleted'>('all');
+  const [sortMode, setSortMode] = useState<GameSortMode>('name');
+  const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'not-in-store' | 'deleted'>('all');
   const [editing, setEditing] = useState<Game | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [notice, setNotice] = useState('');
@@ -76,15 +77,15 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
   const stats = useMemo(() => {
     const hiddenCount = games.filter((g) => g.hidden && !g.deletedAt).length;
-    const coverCount = games.filter((g) => !g.deletedAt && Boolean(g.cover?.trim())).length;
-    const rulesCount = games.filter((g) => !g.deletedAt && Boolean(g.rules?.trim() && g.setup?.trim())).length;
-    const videoCount = games.filter((g) => !g.deletedAt && Boolean(g.videoUrl?.trim())).length;
-    return { total: games.filter(g=>!g.deletedAt).length, hiddenCount, coverCount, rulesCount, videoCount };
+    const coverCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.cover?.trim())).length;
+    const rulesCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.rules?.trim() && g.setup?.trim())).length;
+    const videoCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.videoUrl?.trim())).length;
+    return { total: games.filter(g=>!g.deletedAt).length, inStoreCount: games.filter(g=>!g.deletedAt && !g.hidden && g.inStore !== false).length, hiddenCount, coverCount, rulesCount, videoCount };
   }, [games]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return sortGames(games.filter((g) => {
+    return sortCatalog(games.filter((g) => {
       if (filterMode === 'deleted') return Boolean(g.deletedAt);
       if (g.deletedAt) return false;
       const matchQuery =
@@ -94,11 +95,12 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         (g.thaiName && g.thaiName.toLowerCase().includes(q));
       if (!matchQuery) return false;
       if (filterMode === 'hidden') return Boolean(g.hidden);
+      if (filterMode === 'not-in-store') return g.inStore === false;
       if (filterMode === 'no-cover') return !g.cover?.trim();
       if (filterMode === 'incomplete') return getCompleteness(g).missing.length > 0;
       return true;
-    }));
-  }, [games, query, filterMode]);
+    }), sortMode);
+  }, [games, query, filterMode, sortMode]);
 
   function openNewGame() {
     const maxNum = games.reduce((max, g) => {
@@ -115,6 +117,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
       hi: 4,
       type: 'ปาร์ตี้',
       level: 'ง่าย',
+      inStore: true,
       lastVerified: new Date().toISOString().slice(0, 10),
     });
   }
@@ -189,6 +192,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
       'rules',
       'win',
       'hidden',
+      'inStore',
       'lastVerified',
     ];
     const lines = [
@@ -239,7 +243,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         headers.forEach((h, i) => {
           const val = cols[i] ?? '';
           if (h === 'lo' || h === 'hi' || h === 'minutes') obj[h] = val ? Number(val) : undefined;
-          else if (h === 'hidden') obj[h] = val === 'true';
+          else if (h === 'hidden' || h === 'inStore') obj[h] = val === 'true';
           else if (val !== '') obj[h] = val;
         });
         return obj as Game;
@@ -315,11 +319,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {[
-            ['เกมทั้งหมด', `${stats.total}`],
+            ['เกมในร้าน', `${stats.inStoreCount}`],
             ['ซ่อนอยู่', `${stats.hiddenCount}`],
-            ['มีรูปหน้ากล่อง', `${stats.coverCount}/${stats.total}`],
-            ['วิธีเล่นครบ', `${stats.rulesCount}/${stats.total}`],
-            ['มีคลิปสอนเล่น', `${stats.videoCount}/${stats.total}`],
+            ['มีรูปหน้ากล่อง', `${stats.coverCount}/${stats.inStoreCount}`],
+            ['วิธีเล่นครบ', `${stats.rulesCount}/${stats.inStoreCount}`],
+            ['มีคลิปสอนเล่น', `${stats.videoCount}/${stats.inStoreCount}`],
           ].map(([label, val]) => (
             <div key={label} className="bg-white rounded-xl border border-[#EFE6D8] p-3">
               <div className="text-[11px] text-[#79532E]">{label}</div>
@@ -342,6 +346,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               />
             </div>
 
+            <select aria-label="เรียงเกมตาม" value={sortMode} onChange={(e) => setSortMode(e.target.value as GameSortMode)} className="h-10 px-3 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold">
+              <option value="name">เรียงชื่อเกม</option>
+              <option value="code">เรียงรหัสเกม</option>
+            </select>
+
             <select
               aria-label="กรองสถานะข้อมูล"
               value={filterMode}
@@ -352,6 +361,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <option value="incomplete">ข้อมูลยังไม่ครบ</option>
               <option value="no-cover">ยังไม่มีรูปหน้ากล่อง</option>
               <option value="hidden">เกมที่ซ่อนอยู่</option>
+              <option value="not-in-store">ยังไม่เข้าร้าน</option>
               <option value="deleted">เกมที่ลบ (กู้คืน)</option>
             </select>
           </div>
@@ -414,7 +424,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <td className="p-3 whitespace-nowrap overflow-hidden text-ellipsis" title={missing.join(', ')}>
                 {g.reviewed===false && <button type="button" onClick={()=>markReviewed(g)} className="text-red-700 font-bold mr-2" title="คลิกเพื่อตรวจสอบแล้ว">เพิ่มใหม่ · ตรวจสอบแล้ว</button>}
                 <span className={missing.length?'text-red-700':'text-green-700'}>{missing.length?`ขาด: ${missing.join(', ')}`:'ข้อมูลครบ'}</span>
-                {g.hidden && !g.deletedAt && <span className="text-red-700 ml-2">ซ่อน</span>}{g.deletedAt && <span className="text-red-700 ml-2">ลบแล้ว</span>}
+                {g.inStore === false && !g.deletedAt && <span className="text-red-700 ml-2">ยังไม่เข้าร้าน</span>}{g.hidden && !g.deletedAt && <span className="text-red-700 ml-2">ซ่อน</span>}{g.deletedAt && <span className="text-red-700 ml-2">ลบแล้ว</span>}
               </td>
               <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setEditing({...g});}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
               <td className="p-3"><a href={`${BASE_PATH}/qr/?id=${g.id}`} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><QrCode size={14}/>QR</a></td>
@@ -534,6 +544,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                   className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
                 />
               </label>
+              <label className="sm:col-span-2 flex items-center gap-2 font-bold"><input type="checkbox" checked={editing.inStore !== false} onChange={e=>setEditing({...editing,inStore:e.target.checked})}/>เกมอยู่ในร้านแล้ว</label>
               <label className="sm:col-span-2 flex items-center gap-2 font-bold"><input type="checkbox" checked={Boolean(editing.hidden)} onChange={e=>setEditing({...editing,hidden:e.target.checked})}/>ซ่อนเกมจากหน้าลูกค้า</label>
               <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
               <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>

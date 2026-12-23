@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import type { Game } from './GameCard';
 import { useCatalog } from '../lib/firebaseCatalog';
-import { sortGames } from '../lib/gameCatalog';
+import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
 
 function normalizeBaseUrl(value: string): string | null {
@@ -165,6 +165,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   const [baseUrl, setBaseUrl] = useState(DEFAULT_PRODUCTION_URL);
   const [websiteOnly, setWebsiteOnly] = useState(false);
   const [query, setQuery] = useState('');
+  const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [printOnlyIds, setPrintOnlyIds] = useState<string[] | null>(null);
 
@@ -182,8 +183,8 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   const games = useMemo(() => {
     if (!catalogReady) return [];
     const activeCatalog = catalog.status === 'preview' ? previewGames : catalog.games;
-    return sortGames(activeCatalog.filter((game) => !game.hidden && !game.deletedAt));
-  }, [catalogReady, catalog.status, catalog.games, previewGames]);
+    return sortCatalog(activeCatalog.filter(isListedGame), sortMode);
+  }, [catalogReady, catalog.status, catalog.games, previewGames, sortMode]);
   const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
 
   const filtered = useMemo(() => {
@@ -324,6 +325,11 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
               className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-sm"
             />
           </div>
+
+          <select aria-label="เรียงเกมตาม" value={sortMode} onChange={(e) => setSortMode(e.target.value as GameSortMode)} className="h-10 px-3 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-semibold">
+            <option value="name">เรียงชื่อเกม</option>
+            <option value="code">เรียงรหัสเกม</option>
+          </select>
 
           <button
             type="button"

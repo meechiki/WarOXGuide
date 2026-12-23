@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
-import { sortGames } from '../lib/gameCatalog';
+import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -59,17 +59,20 @@ function CategoryIcon({ category }: { category: string }) {
   }
 }
 
-export default function Guide({ games }: { games: Game[] }) {
+export default function Guide({ games, catalogStatus }: { games: Game[]; catalogStatus: 'loading' | 'ready' | 'error' | 'preview' }) {
   const [page, setPage] = useState<'home' | 'library' | 'quiz' | 'detail'>('home');
   const [id, setId] = useState('');
   const [query, setQuery] = useState('');
+  const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [num, setNum] = useState('');
   const [type, setType] = useState('');
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
   const [showFilters, setShowFilters] = useState(false);
 
-  const visibleGames = useMemo(() => sortGames(games.filter((g) => !g.hidden && !g.deletedAt)), [games]);
+  const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
+  const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
+  const videoCount = useMemo(() => visibleGames.filter((g) => Boolean(g.videoUrl?.trim())).length, [visibleGames]);
 
   useEffect(() => {
     const syncRoute = () => {
@@ -189,7 +192,6 @@ export default function Guide({ games }: { games: Game[] }) {
             </span>
           </button>
 
-          <a href={`${BASE_PATH}/staff/`} className="absolute right-0 inline-flex items-center gap-1.5 rounded-xl border border-[#E5D8C8] bg-[#FAF6EE] px-3 py-2 text-xs font-bold text-[#503520]" aria-label="Staff Dashboard"><Users className="w-4 h-4"/>Staff</a>
         </header>
 
         {/* PHASE 1: HOMEPAGE */}
@@ -241,13 +243,12 @@ export default function Guide({ games }: { games: Game[] }) {
               <p className="text-[15px] sm:text-[17px] text-[#503520] leading-relaxed mb-5">
                 <strong className="font-bold">คู่มือบอร์ดเกมของ WAROX</strong>
                 <br />
-                รวมข้อมูล วิธีเล่น และคลิปสอนเล่น
-                <br />
-                กว่า{' '}
-                <span className="inline-block bg-[#FFE4A3] text-[#503520] font-extrabold px-2 py-0.5 rounded-md">
-                  {visibleGames.length}
-                </span>{' '}
-                เกม
+                {countsReady ? <>
+                  ในร้านมีเกมทั้งหมด{' '}
+                  <span className="inline-block bg-[#FFE4A3] text-[#503520] font-extrabold px-2 py-0.5 rounded-md">{visibleGames.length}</span> เกม
+                  <br />
+                  มีคลิปสอนเล่น {videoCount} เกม
+                </> : 'กำลังโหลดจำนวนเกม'}
               </p>
 
               {/* 3 Feature Cards */}
@@ -303,7 +304,7 @@ export default function Guide({ games }: { games: Game[] }) {
                   คลังเกมของร้าน WarOX
                 </h1>
                 <p className="text-[13px] text-[#79532E] mt-0.5">
-                  รวมบอร์ดเกมทั้งหมด {visibleGames.length} เกม
+                  รวมบอร์ดเกมทั้งหมด {countsReady ? visibleGames.length : '…'} เกม
                 </p>
               </div>
             </div>
@@ -337,6 +338,14 @@ export default function Guide({ games }: { games: Game[] }) {
               </button>
             </div>
 
+            <label className="flex items-center justify-end gap-2 mb-3 text-xs font-semibold text-[#79532E]">
+              เรียงตาม
+              <select aria-label="เรียงเกมตาม" value={sortMode} onChange={(e) => setSortMode(e.target.value as GameSortMode)} className="h-9 px-3 rounded-xl bg-white border border-[#E5D8C8] text-[#503520]">
+                <option value="name">ชื่อเกม A–Z / ก–ฮ</option>
+                <option value="code">รหัสเกม BG001–…</option>
+              </select>
+            </label>
+
             {/* Horizontal Category Chips */}
             <div
               className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-3"
@@ -362,7 +371,7 @@ export default function Guide({ games }: { games: Game[] }) {
                   >
                     {category && <CategoryIcon category={category} />}
                     <span>
-                      {category || 'ทั้งหมด'} ({count})
+                      {category || 'ทั้งหมด'} ({countsReady ? count : '…'})
                     </span>
                   </button>
                 );
@@ -436,7 +445,7 @@ export default function Guide({ games }: { games: Game[] }) {
             {/* Status & Clear Filters */}
             <div className="flex items-center justify-between gap-2 mb-3">
               <small role="status" className="text-[13px] font-medium text-[#79532E]">
-                พบ {filteredGames.length} เกม
+                พบ {countsReady ? filteredGames.length : '…'} เกม
               </small>
               {hasActiveFilters && (
                 <button

@@ -18,5 +18,5 @@ export default function Entry({ games }: { games: Game[] }) {
   }, []);
 
   const catalog = useCatalog(games);
-  return <Guide games={catalog.games} />;
+  return <Guide games={catalog.games} catalogStatus={catalog.status} />;
 }

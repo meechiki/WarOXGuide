@@ -33,6 +33,7 @@ export type Game = {
   coverSource?: string;
   lastVerified?: string;
   hidden?: boolean;
+  inStore?: boolean;
 };
 
 export default function GameCard({
