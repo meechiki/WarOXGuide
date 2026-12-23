@@ -248,8 +248,8 @@ body {
 .reference-nav button:focus-visible{opacity:1;background:#4f270f50;color:#fff7d5}
 .warox-home .fantasy-header{min-height:0;height:min(12vw,82px);margin-bottom:calc(-1 * min(12vw,82px));padding:0 2%}
 .warox-home .fantasy-header .fantasy-banner,.warox-home .fantasy-header .fantasy-menu{width:12%;height:100%;min-width:44px}
-.fantasy-hero-cleanup{position:absolute;left:43%;top:88%;width:14%;height:8%;background-size:714.2857% auto;background-position:65.1% 32.7%;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent),linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);mask-composite:intersect;pointer-events:none}
+.fantasy-hero-cleanup{position:absolute;left:43%;top:88%;width:14%;height:8%;background-size:1045.55% auto;background-position:61.1% 32.36%;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent),linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);mask-composite:intersect;pointer-events:none}
 
 /* Store hours are live content, not the time printed in the original art. */
-.reference-hours{position:absolute;left:39.5%;top:14%;width:23%;height:64%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#291a10;background:linear-gradient(100deg,#f9dfb2,#f7dfb5);padding:0 0.2%;font-size:clamp(7px,1.98vw,13.5px);font-weight:800;line-height:1.25;white-space:nowrap;box-shadow:0 0 4px 2px #f8dfb1}
+.reference-hours{position:absolute;left:39%;top:10%;width:24%;height:74%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#291a10;background:linear-gradient(100deg,#f9dfb2,#f7dfb5);padding:0 0.2%;font-size:clamp(7px,1.98vw,13.5px);font-weight:800;line-height:1.25;white-space:nowrap;box-shadow:0 0 4px 2px #f8dfb1}
 .reference-hours strong{font-weight:800}
