@@ -5,7 +5,6 @@ import QRCode from 'qrcode';
 import {
   CheckSquare,
   Download,
-  ExternalLink,
   Printer,
   QrCode,
   Search,
@@ -15,6 +14,7 @@ import type { Game } from './GameCard';
 import { useCatalog } from '../lib/firebaseCatalog';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
+import SectionNav from './SectionNav';
 
 function QrCard({
   game,
@@ -239,21 +239,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/staff/`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-bold text-[#503520]"
-            >
-              กลับหน้า Staff
-            </a>
-            <a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              หน้าลูกค้า
-            </a>
-          </div>
+          <SectionNav current="qr" />
         </div>
 
         {!catalogReady && (

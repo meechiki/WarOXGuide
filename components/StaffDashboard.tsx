@@ -29,6 +29,7 @@ import {
 import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame} from '../lib/firebaseCatalog';
 import {sortCatalog,duplicateCandidates,type GameSortMode} from '../lib/gameCatalog';
 import StaffMediaField from './StaffMediaField';
+import SectionNav from './SectionNav';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -299,13 +300,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <Plus className="w-4 h-4" />
               เพิ่มเกมใหม่
             </button>
-            <a
-              href={`${BASE_PATH}/qr/`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFE4A3] text-[#503520] text-xs font-bold"
-            >
-              <QrCode className="w-4 h-4" />
-              ระบบ QR Code
-            </a>
+            <SectionNav current="staff" />
           </div>
         </div>
 

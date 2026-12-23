@@ -25,6 +25,7 @@ import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
+import SectionNav from './SectionNav';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
 const UNCATEGORIZED = 'ยังไม่ระบุประเภท';
@@ -173,7 +174,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
         {/* Top Brand Header */}
-        <header className="relative flex items-center justify-center py-2.5 mb-3">
+        <header className="relative flex flex-wrap items-center justify-between gap-2 py-2.5 mb-3">
           <button
             type="button"
             onClick={() => go('home')}
@@ -191,7 +192,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               </span>
             </span>
           </button>
-
+          <SectionNav current="customer" />
         </header>
 
         {/* PHASE 1: HOMEPAGE */}
