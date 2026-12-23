@@ -2,7 +2,11 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowRight,
+  Clock,
+  Menu,
+  Flame,
+  Compass,
+  Castle,
   BookOpen,
   ChevronLeft,
   Crown,
@@ -23,6 +27,7 @@ import {
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
+import GameCover from './GameCover';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
@@ -69,11 +74,16 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [type, setType] = useState('');
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
 
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
-  const videoCount = useMemo(() => visibleGames.filter((g) => Boolean(g.videoUrl?.trim())).length, [visibleGames]);
+  const featured = useMemo(() => {
+    const picks = ['catan', 'avalon', 'excalibur'].map(name => visibleGames.find(g => g.name.toLowerCase() === name || g.name.toLowerCase().startsWith(name + ' '))).filter((g): g is Game => Boolean(g));
+    return [...picks, ...visibleGames.filter(g => !picks.some(p => p.id === g.id))].slice(0, 10);
+  }, [visibleGames]);
 
   useEffect(() => {
     const syncRoute = () => {
@@ -162,7 +172,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const selectedGame = visibleGames.find((g) => g.id === id);
 
   return (
-    <div className="relative min-h-dvh bg-[#FAF6EE] text-[#503520]">
+    <div className="warox-fantasy relative min-h-dvh text-[#503520]">
       {/* Subtle warm decorative background corner accents matching mockup */}
       <div
         aria-hidden="true"
@@ -173,123 +183,34 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         id="app"
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
-        {/* Top Brand Header */}
-        <header className="relative flex flex-wrap items-center justify-between gap-2 py-2.5 mb-3">
-          <button
-            type="button"
-            onClick={() => go('home')}
-            className="flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C49A50] rounded-lg px-2 py-1"
-          >
-            <span className="flex items-center justify-center w-9 h-9 rounded-lg border-2 border-[#503520] bg-[#FAF6EE] text-[#503520] shadow-xs">
-              <Dices className="w-5 h-5 stroke-[2.1]" />
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-[22px] font-extrabold tracking-tight text-[#503520]">
-                WAROX
-              </span>
-              <span className="text-[9px] font-bold tracking-[0.16em] text-[#79532E] mt-0.5">
-                BOARD GAME GUIDE
-              </span>
-            </span>
-          </button>
-          <SectionNav current="customer" />
+        <header className="fantasy-header">
+          <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="fantasy-banner"><Castle size={25}/></button>
+          <button type="button" aria-label="เมนู" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
+          {menuOpen && <div className="fantasy-menu-panel"><SectionNav current="customer"/></div>}
         </header>
-
-        {/* PHASE 1: HOMEPAGE */}
         {page === 'home' && (
-          <section className="text-center">
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_10px_28px_rgba(80,53,32,0.16)] border border-[#E8D8BE] bg-[#503520]">
-              <img
-                src={`${BASE_PATH}/images/hero-boardgame.webp`}
-                alt="ลูกเต๋าและตัวหมากบนโต๊ะบอร์ดเกม"
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                className="w-full h-48 sm:h-60 object-cover object-[center_54%] block"
-              />
+          <section className="fantasy-home">
+            <div className="fantasy-hero">
+              <img src={`${BASE_PATH}/images/hero-boardgame.webp`} alt="" fetchPriority="high"/>
+              <div className="fantasy-scroll"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</p></div>
             </div>
-
-            <div className="pt-5 pb-2 px-1">
-              <p className="text-[11px] font-bold tracking-[0.22em] text-[#C49A50] uppercase mb-2">
-                WELCOME TO WAROX
-              </p>
-
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#503520] leading-[1.15] tracking-tight">
-                เลือกเกมที่ใช่
-                <br />
-                เริ่มเล่นได้เลย
-              </h1>
-
-              {/* Subtle gold brushstroke divider matching mockup */}
-              <div className="flex justify-center my-2.5" aria-hidden="true">
-                <svg viewBox="0 0 220 14" className="w-48 h-3.5 text-[#C49A50]">
-                  <path
-                    d="M8 9 C 60 2, 145 2, 212 7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    opacity="0.7"
-                  />
-                  <path
-                    d="M34 12 C 85 7, 150 7, 194 11"
-                    fill="none"
-                    stroke="#FFE4A3"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+            <div className="fantasy-section-title"><h2><Flame size={20}/> เกมยอดนิยม</h2><button onClick={() => go('library')}>ดูทั้งหมด ›</button></div>
+            <div className="fantasy-featured">
+              <button aria-label="เกมก่อนหน้า" disabled={featuredIndex === 0} onClick={() => setFeaturedIndex(i => Math.max(0,i-2))}>‹</button>
+              <div className="fantasy-featured-grid">
+              {featured.slice(featuredIndex,featuredIndex+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
+                <span className="fantasy-rank">{featuredIndex+i+1}</span>
+                <div className="fantasy-cover"><GameCover cover={g.cover} name={g.name}/></div>
+                <div className="fantasy-game-info"><strong>{g.name}</strong><span><Users size={12}/>{g.players} คน</span><span><Clock size={12}/>{g.time ? String(g.time)+' นาที' : 'ไม่ระบุ'}</span><span>{g.level || 'ไม่ระบุความยาก'}</span></div>
+              </button>)}
               </div>
-
-              <p className="text-[15px] sm:text-[17px] text-[#503520] leading-relaxed mb-5">
-                <strong className="font-bold">คู่มือบอร์ดเกมของ WAROX</strong>
-                <br />
-                {countsReady ? <>
-                  ในร้านมีเกมทั้งหมด{' '}
-                  <span className="inline-block bg-[#FFE4A3] text-[#503520] font-extrabold px-2 py-0.5 rounded-md">{visibleGames.length}</span> เกม
-                  <br />
-                  มีคลิปสอนเล่น {videoCount} เกม
-                </> : 'กำลังโหลดจำนวนเกม'}
-              </p>
-
-              {/* 3 Feature Cards */}
-              <div className="grid grid-cols-3 bg-white rounded-2xl border border-[#EFE6D8] shadow-[0_4px_14px_rgba(80,53,32,0.06)] py-3.5 px-1 divide-x divide-[#EFE6D8] mb-5">
-                <div className="flex flex-col items-center justify-center px-1.5 gap-1.5">
-                  <BookOpen className="w-6 h-6 text-[#503520] stroke-[1.75]" />
-                  <span className="text-[12px] sm:text-[13px] font-semibold text-[#503520] leading-tight">
-                    ข้อมูลเกม
-                    <br />
-                    ครบถ้วน
-                  </span>
-                </div>
-                <div className="flex flex-col items-center justify-center px-1.5 gap-1.5">
-                  <PlayCircle className="w-6 h-6 text-[#503520] stroke-[1.75]" />
-                  <span className="text-[12px] sm:text-[13px] font-semibold text-[#503520] leading-tight">
-                    วิธีเล่น
-                    <br />
-                    แบบเข้าใจง่าย
-                  </span>
-                </div>
-                <div className="flex flex-col items-center justify-center px-1.5 gap-1.5">
-                  <Users className="w-6 h-6 text-[#503520] stroke-[1.75]" />
-                  <span className="text-[12px] sm:text-[13px] font-semibold text-[#503520] leading-tight">
-                    แนะนำเกม
-                    <br />
-                    ตามสไตล์คุณ
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => go('library')}
-                className="w-full max-w-[340px] mx-auto flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-gradient-to-b from-[#7D522D] to-[#503520] text-white font-bold text-[17px] shadow-[0_6px_18px_rgba(80,53,32,0.28)] hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
-              >
-                <Dices className="w-5 h-5 text-[#FFE4A3]" />
-                <span>เข้าสู่คลังเกม</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
+              <button aria-label="เกมถัดไป" disabled={featuredIndex+2 >= featured.length} onClick={() => setFeaturedIndex(i => i+2)}>›</button>
             </div>
+            <section className="fantasy-about">
+              <div className="fantasy-shop-art"><Castle size={68}/><strong>WAROX</strong><span>Board Game Café</span></div>
+              <div><h2>✦ เกี่ยวกับร้าน WAROX ✦</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นเกมกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><div className="fantasy-perks"><span>♟<br/>{countsReady ? visibleGames.length : '…'} เกม</span><span>♜<br/>พื้นที่เล่นหลากหลาย</span><span>☕<br/>บรรยากาศสบาย</span></div></div>
+            </section>
+            <div className="fantasy-contact"><span>📍 ร้าน WAROX</span><span>ติดตาม / สอบถาม</span><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><b>f</b> WarOx Board Games</a></div>
           </section>
         )}
 
@@ -525,14 +446,14 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       <nav
         id="nav"
         aria-label="เมนูหลัก"
-        className="fixed bottom-0 inset-x-0 z-20 bg-[#FFFDF8]/95 backdrop-blur-md border-t border-[#E6D8C6] rounded-t-2xl shadow-[0_-4px_16px_rgba(80,53,32,0.06)] px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))]"
+        className="fantasy-nav fixed bottom-0 inset-x-0 z-20 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))]"
       >
         <div className="mx-auto max-w-[680px] grid grid-cols-3 gap-2">
           {(
             [
               ['home', 'หน้าแรก', Home],
-              ['library', 'คลังเกม', LayoutGrid],
-              ['quiz', 'แนะนำเกม', Sparkles],
+              ['library', 'คลังเกม', BookOpen],
+              ['quiz', 'แนะนำเกม', Compass],
             ] as const
           ).map(([p, label, Icon]) => {
             const active = page === p || (page === 'detail' && p === 'library');
@@ -543,8 +464,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
                 onClick={() => go(p)}
                 className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-[12px] transition cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-b from-[#FFE4A3] to-[#E6B35A] text-[#503520] font-bold shadow-xs'
-                    : 'text-[#503520]/80 hover:bg-[#FAF6EE] font-medium'
+                    ? 'fantasy-nav-active font-bold'
+                    : 'text-[#FFF2D1] font-medium'
                 }`}
               >
                 <Icon className="w-5 h-5 stroke-[1.9]" />
