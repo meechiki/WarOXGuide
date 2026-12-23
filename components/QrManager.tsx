@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import {
-  AlertTriangle,
   CheckSquare,
   Download,
   ExternalLink,
@@ -16,24 +15,6 @@ import type { Game } from './GameCard';
 import { useCatalog } from '../lib/firebaseCatalog';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import { DEFAULT_PRODUCTION_URL, loadStaffGames } from '../lib/waroxStore';
-
-function normalizeBaseUrl(value: string): string | null {
-  try {
-    const url = new URL(value.trim());
-    if (
-      !['https:', 'http:'].includes(url.protocol) ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash
-    ) {
-      return null;
-    }
-    return url.origin + url.pathname.replace(/\/+$/, '');
-  } catch {
-    return null;
-  }
-}
 
 function QrCard({
   game,
@@ -162,7 +143,6 @@ function QrCard({
 export default function QrManager({ baselineGames }: { baselineGames: Game[] }) {
   const catalog = useCatalog(baselineGames);
   const [previewGames, setPreviewGames] = useState(baselineGames);
-  const [baseUrl, setBaseUrl] = useState(DEFAULT_PRODUCTION_URL);
   const [websiteOnly, setWebsiteOnly] = useState(false);
   const [query, setQuery] = useState('');
   const [sortMode, setSortMode] = useState<GameSortMode>('name');
@@ -185,7 +165,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
     const activeCatalog = catalog.status === 'preview' ? previewGames : catalog.games;
     return sortCatalog(activeCatalog.filter(isListedGame), sortMode);
   }, [catalogReady, catalog.status, catalog.games, previewGames, sortMode]);
-  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
+  const normalizedBaseUrl = DEFAULT_PRODUCTION_URL;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -274,35 +254,6 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
               หน้าลูกค้า
             </a>
           </div>
-        </div>
-
-        {/* Production Base URL Warning */}
-        <div className="no-print bg-[#FFF8E6] border border-[#E9C46A] rounded-2xl p-4 space-y-2.5">
-          <div className="flex items-start gap-2 text-xs text-[#6B4416]">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#C49A50]" />
-            <span>
-              <strong>คำเตือนก่อนพิมพ์ถาวร:</strong> อย่าพิมพ์ป้าย QR Code สำหรับติดกล่องถาวรจนกว่าจะยืนยัน Production Base URL ที่ใช้งานจริงแล้ว
-            </span>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
-            <label htmlFor="base-url" className="text-xs font-bold text-[#503520] shrink-0">
-              Production Base URL:
-            </label>
-            <input
-              id="base-url"
-              type="url"
-              value={baseUrl}
-              aria-invalid={!normalizedBaseUrl}
-              aria-describedby={normalizedBaseUrl ? undefined : 'base-url-error'}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              className="flex-1 h-9 px-3 rounded-xl bg-white border border-[#E5D8C8] text-xs font-mono text-[#503520]"
-            />
-          </div>
-          {!normalizedBaseUrl && (
-            <p id="base-url-error" role="status" className="text-xs text-[#8C3C29]">
-              ใส่ URL เว็บไซต์ที่ขึ้นต้นด้วย https:// หรือ http:// โดยใช้เฉพาะโดเมนและเส้นทางเว็บไซต์
-            </p>
-          )}
         </div>
 
         {!catalogReady && (
