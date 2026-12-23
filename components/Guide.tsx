@@ -6,6 +6,8 @@ import {
   Compass,
   Castle,
   BookOpen,
+  Clock,
+  MapPin,
   ChevronLeft,
   ChevronRight,
   Flame,
@@ -213,9 +215,10 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             <section className="reference-about" style={{backgroundImage: masterArt}} aria-label="เกี่ยวกับร้าน WAROX">
               <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><p>{countsReady ? visibleGames.length : '…'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย เหมาะกับทุกกลุ่ม</p></div>
             </section>
-            <div className="reference-contact" style={{backgroundImage: masterArt}}>
-              <span className="sr-only">ร้าน WAROX</span><div className="reference-hours"><strong>เปิดให้บริการ</strong><span>ทุกวัน 10:00 – 23:00 น.</span></div>
-              <a aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="sr-only">WarOx Board Games</span></a>
+            <div className="warox-store-contact">
+              <div className="warox-contact-entry"><MapPin aria-hidden="true"/><span><strong>ร้าน WAROX</strong></span></div>
+              <div className="warox-contact-entry"><Clock aria-hidden="true"/><span><strong>เปิดให้บริการ</strong><span>ทุกวัน 10.00–23.00 น.</span></span></div>
+              <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><span><strong>ติดตาม / สอบถาม</strong><span>WarOx Board Games</span></span></a>
             </div>
           </section>
         )}
