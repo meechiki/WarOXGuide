@@ -221,3 +221,31 @@ body {
 .warox-home .fantasy-header .fantasy-menu{margin-left:auto;align-self:flex-start}
 .fantasy-shop-art{min-height:0;height:auto;align-self:center;aspect-ratio:450/355}
 @media(min-width:540px){.warox-home .fantasy-header{min-height:86px;margin-bottom:-86px}.warox-home .fantasy-header .fantasy-menu,.warox-home .fantasy-header .fantasy-banner{width:64px;height:64px}}
+
+
+/* Home artwork skins cut into independent, responsive sections from the approved mockup.
+   All actions remain actual accessible buttons/links, with the catalogue fallback for other games. */
+.warox-home #app{padding-bottom:calc(min(21.36vw,145px) + env(safe-area-inset-bottom))}
+.warox-reference{padding-bottom:0;background:#edcda0}
+.warox-reference :is(.reference-title,.reference-featured,.reference-about,.reference-contact){position:relative;background-size:100% auto;background-repeat:no-repeat;overflow:hidden}
+.reference-title{aspect-ratio:941/83;background-position:center 37.78%}
+.reference-featured{aspect-ratio:941/294;background-position:center 49.60%}
+.reference-about{aspect-ratio:941/363;background-position:center 74.69%}
+.reference-contact{aspect-ratio:941/130;background-position:center 86.96%}
+.reference-title button,.reference-featured button,.reference-contact a{position:absolute;display:block;border:0;background:transparent;cursor:pointer}
+.reference-title button{right:0;top:0;width:25%;height:100%}
+.reference-featured .reference-card{top:0;height:98%;width:44%}
+.reference-card-0{left:6%}
+.reference-card-1{left:50%}
+.reference-featured .reference-prev,.reference-featured .reference-next{top:32%;height:34%;width:9%;z-index:1}
+.reference-prev{left:0}.reference-next{right:0}
+.reference-featured button:disabled{cursor:default}
+.reference-contact a{right:3%;top:8%;width:36%;height:82%}
+.reference-featured button:focus-visible,.reference-title button:focus-visible,.reference-contact a:focus-visible{outline-offset:-4px!important}
+.reference-nav{height: min(21.36vw,145px);padding:0!important;border:0;box-shadow:none;border-radius:0;background-size:100% auto;background-position:bottom center;background-repeat:no-repeat;background-color:#3d2214}
+.reference-nav>div{height:100%;gap:0}
+.reference-nav button{height:100%;min-height:0!important;opacity:0;background:transparent;border:0;box-shadow:none}
+.reference-nav button:focus-visible{opacity:1;background:#4f270f50;color:#fff7d5}
+.warox-home .fantasy-header{min-height:0;height:min(12vw,82px);margin-bottom:calc(-1 * min(12vw,82px));padding:0 2%}
+.warox-home .fantasy-header .fantasy-banner,.warox-home .fantasy-header .fantasy-menu{width:12%;height:100%;min-width:44px}
+.fantasy-hero-cleanup{position:absolute;left:43%;top:88%;width:14%;height:8%;background-size:714.2857% auto;background-position:65.1% 32.7%;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent),linear-gradient(to bottom,transparent,black 18%,black 82%,transparent);mask-composite:intersect;pointer-events:none}

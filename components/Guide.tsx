@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Clock,
   Menu,
-  Flame,
   Compass,
   Castle,
   BookOpen,
@@ -77,7 +76,6 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [showFilters, setShowFilters] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [featuredIndex, setFeaturedIndex] = useState(0);
-  const [heroSlide, setHeroSlide] = useState(0);
 
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
@@ -174,6 +172,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   );
 
   const selectedGame = visibleGames.find((g) => g.id === id);
+  const masterArt = `url("${BASE_PATH}/images/warox-master.webp")`;
+  const referencePair = featuredIndex === 0 && /^catan(?:\s+คาทาน)?$/i.test(featured[0]?.name.trim() ?? '') && /^avalon$/i.test(featured[1]?.name.trim() ?? '') && featured[0]?.lo === 3 && featured[0]?.hi === 4 && featured[1]?.lo === 5 && featured[1]?.hi === 10;
 
   return (
     <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : ""}`}>
@@ -193,14 +193,18 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           {menuOpen && <div className="fantasy-menu-panel"><SectionNav current="customer"/></div>}
         </header>
         {page === 'home' && (
-          <section className="fantasy-home">
+          <section className="fantasy-home warox-reference">
             <div className="fantasy-hero">
               <div className="fantasy-hero-art" style={{backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`}} role="img" aria-label="แมวพ่อมด WAROX กับลูกเต๋าและบอร์ดเกมในร้านแฟนตาซี"/>
-              <div className={`fantasy-scroll ${heroSlide === 0 ? "sr-only" : "fantasy-slide-copy"}`}><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>{[<>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</>,<>ค้นหาเกมที่ใช่<br/>สำหรับกลุ่มของคุณ</>,<>เปิดโลกบอร์ดเกม<br/>ไปกับ WAROX</>][heroSlide]}</p></div>
-              <div className="fantasy-dots" role="group" aria-label="สไลด์แนะนำ">{[0,1,2].map(i => <button key={i} type="button" aria-label={`สไลด์ ${i+1}`} aria-pressed={heroSlide === i} onClick={() => setHeroSlide(i)}/>)}</div>
+              <div className="fantasy-hero-cleanup" style={{backgroundImage: masterArt}} aria-hidden="true"/>
+              <div className="sr-only"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><p>BOARD GAME GUIDE รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
-            <div className="fantasy-section-title"><h2><Flame size={20}/> เกมยอดนิยม</h2><button onClick={() => go('library')}>ดูทั้งหมด ›</button></div>
-            <div className="fantasy-featured">
+            <div className="reference-title" style={{backgroundImage: masterArt}}><h2 className="sr-only">เกมยอดนิยม</h2><button aria-label="ดูเกมทั้งหมด" onClick={() => go('library')}><span className="sr-only">ดูทั้งหมด</span></button></div>
+            {referencePair ? <div className="reference-featured" style={{backgroundImage: masterArt}}>
+              <button type="button" className="reference-prev" aria-label="เกมก่อนหน้า" disabled />
+              {featured.slice(0, 2).map((g,i) => <button key={g.id} type="button" className={`reference-card reference-card-${i}`} onClick={() => openGame(g)} aria-label={`${g.name} ${g.players} คน ${g.time} นาที ${g.level || ''}`} />)}
+              <button type="button" className="reference-next" aria-label="เกมถัดไป" disabled={featured.length <= 2} onClick={() => setFeaturedIndex(2)}/>
+            </div> : <div className="fantasy-featured">
               <button aria-label="เกมก่อนหน้า" disabled={featuredIndex === 0} onClick={() => setFeaturedIndex(i => Math.max(0,i-2))}>‹</button>
               <div className="fantasy-featured-grid">
               {featured.slice(Math.min(featuredIndex, Math.max(0, featured.length - 2)),Math.min(featuredIndex, Math.max(0, featured.length - 2))+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
@@ -210,12 +214,14 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               </button>)}
               </div>
               <button aria-label="เกมถัดไป" disabled={featuredIndex+2 >= featured.length} onClick={() => setFeaturedIndex(i => i+2)}>›</button>
-            </div>
-            <section className="fantasy-about">
-              <div className="fantasy-shop-art" role="img" aria-label="ภาพประกอบร้าน WAROX แบบแฟนตาซี" style={{backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`}}/>
-              <div><h2>✦ เกี่ยวกับร้าน WAROX ✦</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นเกมกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><div className="fantasy-perks"><span>♟<br/>{countsReady ? visibleGames.length : '…'} เกม</span><span>♜<br/>พื้นที่เล่นหลากหลาย</span><span>☕<br/>บรรยากาศสบาย</span></div></div>
+            </div>}
+            <section className="reference-about" style={{backgroundImage: masterArt}} aria-label="เกี่ยวกับร้าน WAROX">
+              <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><p>{countsReady ? visibleGames.length : '…'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย เหมาะกับทุกกลุ่ม</p></div>
             </section>
-            <div className="fantasy-contact"><span>📍 ร้าน WAROX<br/>ปากเกร็ด · ติวานนท์</span><span>สอบถามเวลาเปิดร้าน<br/>ผ่าน Facebook</span><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><b>f</b> WarOx Board Games</a></div>
+            <div className="reference-contact" style={{backgroundImage: masterArt}}>
+              <span className="sr-only">ร้าน WAROX เปิดให้บริการทุกวัน 11:00–22:00 น.</span>
+              <a aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="sr-only">WarOx Board Games</span></a>
+            </div>
           </section>
         )}
 
@@ -451,7 +457,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       <nav
         id="nav"
         aria-label="เมนูหลัก"
-        className="fantasy-nav fixed bottom-0 inset-x-0 z-20 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))]"
+        className={`fantasy-nav fixed bottom-0 inset-x-0 z-20 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] ${page === "home" ? "reference-nav" : ""}`} style={page === "home" ? {backgroundImage: masterArt} : undefined}
       >
         <div className="mx-auto max-w-[680px] grid grid-cols-3 gap-2">
           {(
