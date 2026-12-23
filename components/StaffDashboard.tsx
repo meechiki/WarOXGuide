@@ -290,7 +290,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   }
   if(production&&!authorized)return <main className="max-w-sm mx-auto p-6 space-y-4"><h1 className="text-xl font-bold">WAROX Staff Login</h1><form className="space-y-3" onSubmit={async e=>{e.preventDefault();try{const result=await signInWithEmailAndPassword(auth,email,password);if(result.user.uid!==staffUid){await signOut(auth);setNotice('ไม่มีสิทธิ์ Staff')}setPassword('')}catch{setNotice('เข้าสู่ระบบไม่สำเร็จ')}}}><input required type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full border rounded-xl p-3"/><input required type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full border rounded-xl p-3"/><button className="bg-[#503520] text-white rounded-xl p-3 w-full">เข้าสู่ระบบ</button></form><p role="status">{notice}</p></main>;
   return (
-    <div className="min-h-dvh bg-[#FAF6EE] text-[#503520] p-4 sm:p-6">
+    <div className="warox-staff min-h-dvh bg-white text-[#503520] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-4">
         {/* Prototype Warning Banner */}
         <div className="bg-[#FFF4DF] border border-[#E6B35A] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#503520]">
@@ -336,6 +336,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           </p>
         )}
 
+        <div className="staff-shortcuts grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button type="button" onClick={openNewGame}><Plus size={24}/>เพิ่มเกมใหม่</button>
+          <a href="#staff-games"><Edit3 size={24}/>จัดการเกม</a>
+          <a href={`${BASE_PATH}/qr/`}><QrCode size={24}/>จัดการ / พิมพ์ QR Code</a>
+        </div>
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {[
@@ -435,7 +440,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         </div>
 
         {/* Scroll horizontally on narrow screens to keep each status and action on one line. */}
-        <div className="bg-white rounded-2xl border border-[#EFE6D8] overflow-x-auto shadow-xs">
+        <div id="staff-games" className="staff-games bg-white rounded-2xl border border-[#EFE6D8] overflow-x-auto shadow-xs">
           <table className="w-full min-w-[760px] text-left text-sm table-fixed">
             <colgroup><col className="w-[34%]"/><col className="w-[36%]"/><col className="w-[10%]"/><col className="w-[10%]"/><col className="w-[10%]"/></colgroup>
             <thead><tr className="border-b border-[#F3EBDC]"><th className="p-3">ชื่อเกม</th><th className="p-3">สถานะ</th><th className="p-3">แก้ไข</th><th className="p-3">QR Code</th><th className="p-3">ลบเกม</th></tr></thead>

@@ -144,3 +144,80 @@ body {
 .fantasy-nav button svg{width:24px;height:24px}
 .fantasy-nav-active{border-radius:13px 5px;box-shadow:inset 0 0 0 2px #ac6f22,0 2px 4px #1e110a}
 @media(min-width:540px){.fantasy-game-info{font-size:13px}.fantasy-game-info strong{font-size:17px}.fantasy-about h2{font-size:21px}.fantasy-about p{font-size:15px}.fantasy-perks{font-size:13px}}
+
+/* Approved WAROX illustrated art: the hero and storefront are separate visual regions.
+   Data, navigation, game cards, and contact details remain live HTML. */
+.warox-fantasy{background:radial-gradient(ellipse at 50% 15%,#fff5df 0,#f8e7c7 55%,#e9c99b 100%);}
+.warox-fantasy #app{max-width:680px}
+.warox-fantasy .fantasy-header{margin: -12px -16px 12px;min-height:56px;box-shadow:0 2px 6px #321b0e44;border-bottom:1px solid #c28a38}
+.warox-home .fantasy-header{margin-bottom:-56px;background:linear-gradient(#24160c99,transparent);box-shadow:none;border:0}
+.warox-home .fantasy-header .fantasy-banner,.warox-home .fantasy-header .fantasy-menu{background:linear-gradient(#684221,#2b170b);border-color:#f1bd58}
+.warox-home .fantasy-hero{aspect-ratio:941/600;min-height:0;display:block;padding:0;background:#503521}
+.fantasy-hero-art{position:absolute;inset:0;background-size:100% auto;background-repeat:no-repeat;background-position:top center}
+.fantasy-scroll.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;outline:none}
+.fantasy-slide-copy{position:absolute;top:24%;left:5%;width:50%;padding:9px 8px}
+.fantasy-slide-copy h1{font-size:clamp(28px,8vw,56px)}
+.fantasy-dots{bottom:6.3%;gap:2.1%;align-items:center}
+.fantasy-dots button{width:clamp(9px,2.6vw,18px);height:clamp(9px,2.6vw,18px);border:1.5px solid #382316;background:#c7c3bb;box-shadow:0 1px 3px #24120a}
+.fantasy-dots button[aria-pressed=true]{background:#ffd438}
+.fantasy-section-title{padding:8px 10px 13px}
+.fantasy-section-title h2{font-size:clamp(16px,4.9vw,24px);border:4px double #f0c16a;box-shadow:0 2px 0 #85501e,0 4px 5px #42200e66;text-shadow:0 1px 2px #1e0d04}
+.fantasy-section-title button{font-size:clamp(12px,3.5vw,17px)}
+.fantasy-featured{padding:0 5px 17px;gap:3px}
+.fantasy-featured>button{width:28px;height:28px;box-shadow:inset 0 0 0 2px #fff3d3,0 2px 3px #80512555}
+.fantasy-game{padding:12px 5px 8px;min-height:112px;border:4px double #c38842;background:linear-gradient(130deg,#fff2d5,#f9e3b9 45%,#efd09a)}
+.fantasy-cover{width:42%;aspect-ratio:3/4;background:#f7e4be;border-radius:5px}
+.fantasy-cover img{padding:0;filter:drop-shadow(1px 3px 2px #512c1755)}
+.fantasy-game-info{font-size:clamp(10px,2.8vw,15px);line-height:1.3;gap:5px}
+.fantasy-game-info strong{font-size:clamp(13px,3.6vw,20px);border-bottom:1px solid #b9915f;padding-bottom:4px}
+.fantasy-rank{top:-11px;width:26px;height:26px;border:3px double #fff3d3;box-shadow:0 2px 3px #54301566}
+.fantasy-about{grid-template-columns:46% 1fr;gap:8px;padding:5px 9px 5px 0;margin:0 7px;border:4px double #c18b45;background:radial-gradient(ellipse,#fff4dc,#f2d4a3);overflow:hidden}
+.fantasy-shop-art{width:100%;height:100%;min-height:140px;aspect-ratio:450/355;background-size:209.1% auto;background-position:0 74.8%;background-repeat:no-repeat;border:0;border-radius:0;box-shadow:none}
+.fantasy-about h2{font-size:clamp(13px,3.5vw,23px);line-height:1.3}
+.fantasy-about p{font-size:clamp(11px,2.9vw,15px);line-height:1.45}
+.fantasy-perks{font-size:clamp(9px,2.45vw,13px);line-height:1.4}
+.fantasy-contact{margin:5px 7px 8px;border:4px double #c18b45;justify-content:space-between;gap:4px;padding:8px 6px;flex-wrap:nowrap;font-size:clamp(9px,2.5vw,13px)}
+.fantasy-contact>span,.fantasy-contact>a{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+.fantasy-contact>span+span,.fantasy-contact>a{border-left:1px solid #b98a50;padding-left:5px}
+.fantasy-contact b{flex:none}
+.fantasy-nav{max-width:680px;margin:auto;border:4px double #d9a441;background:repeating-linear-gradient(0deg,#3e210f 0px,#462714 4px,#54301a 8px,#3b200f 12px);box-shadow:0 -2px 6px #39241855}
+.fantasy-nav button{font-size:clamp(12px,3.4vw,17px);font-weight:750;min-height:64px}
+.fantasy-nav button svg{width:28px;height:28px;filter:drop-shadow(0 1px 1px #120901)}
+.fantasy-nav-active{background:linear-gradient(#ffed96,#e3a82e);border:4px double #fff4b7}
+.fantasy-library,.fantasy-detail,.fantasy-finder{padding-top:4px}
+.fantasy-page-heading{padding:12px;background:linear-gradient(110deg,#4a2817,#785031);border:3px double #e4b45f;border-radius:14px}
+.fantasy-page-heading h1,.fantasy-page-heading p{color:#fff2d4}
+.warox-fantasy .warox-game-card,.fantasy-detail>section,.fantasy-detail>div>div,.fantasy-finder .finder-result{background:#fff7e6;border:3px double #c59a5b;box-shadow:0 3px 6px #6c431c25}
+.warox-fantasy .warox-game-cover{background:#fff5df;border-color:#ddb882}
+.warox-fantasy .warox-game-cover img{object-fit:contain}
+.fantasy-detail-cover{background-color:#f4dcad!important;background-size:cover;background-position:center}
+.fantasy-finder .finder-hero{padding:30px 16px;background:linear-gradient(125deg,#452615,#85532c);border:4px double #e1b05a;color:#fff0c4;border-radius:16px;text-align:center;box-shadow:0 4px 10px #46261144}
+.finder-hero h1{font-size:28px;font-weight:800}
+.finder-hero p{font-size:14px}
+.finder-menu{display:grid;gap:14px}
+.finder-action{display:flex;align-items:center;gap:12px;padding:22px 12px;min-height:124px;border:4px double #e6bc73;border-radius:18px;text-align:left;cursor:pointer;box-shadow:0 4px 0 #997041,0 6px 10px #4e2c182d;transition:transform .18s}
+.finder-action:active{transform:translateY(3px)}
+.finder-action>span:nth-child(2){flex:1}
+.finder-action strong,.finder-action small{display:block}
+.finder-action strong{font-size:21px;font-weight:800}
+.finder-action small{font-size:12px;margin-top:5px}
+.finder-quick{background:linear-gradient(135deg,#7e4b27,#3b2013);color:#ffefbe}
+.finder-quest{background:linear-gradient(135deg,#fff4d4,#e9c48a);color:#50311b}
+.finder-icon{display:grid;place-items:center;width:74px;height:74px;flex:none;border:3px double #f7c55c;border-radius:50%;background:radial-gradient(#ffe89e,#bb7720);color:#633810;box-shadow:inset 0 1px 5px #fff8ba,0 4px 6px #3b1e1855}
+.finder-decoration{height:120px;background:radial-gradient(ellipse at bottom,#d9ae7270,transparent 70%)}
+.finder-choice{border-color:#ca9b5f!important;min-height:44px}
+.finder-primary{background:linear-gradient(#84532c,#4f2d18)!important;border:2px solid #c8943d;box-shadow:0 2px 0 #3f2515}
+.finder-best{border-color:#bd8525!important;background:#fff1ca!important}
+.staff-shortcuts button,.staff-shortcuts a{display:flex;align-items:center;gap:12px;border:1px solid #decfbd;border-radius:12px;background:#fff;padding:16px;font-weight:700;color:#503520;cursor:pointer}
+.staff-shortcuts button{background:#503520;color:white;border-color:#503520}
+.warox-staff #staff-games{scroll-margin-top:12px}
+@media(max-width:560px){.staff-games table{min-width:0;display:block}.staff-games colgroup,.staff-games thead{display:none}.staff-games tbody{display:block}.staff-games tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px}.staff-games td{padding:3px;min-width:0}.staff-games td:first-child,.staff-games td:nth-child(2){grid-column:1/-1;white-space:normal;overflow-wrap:anywhere}.staff-games td:nth-child(n+3) :is(a,button){justify-content:center;width:100%;min-height:38px}}
+@media(min-width:540px){.fantasy-about{min-height:245px}.fantasy-shop-art{min-height:230px}.fantasy-game{min-height:175px}}
+@media(prefers-reduced-motion:no-preference){.fantasy-library,.fantasy-detail,.fantasy-finder{animation:warox-enter .2s ease-out}@keyframes warox-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+.warox-home .fantasy-header{background-size:100% auto;background-position:top center;background-repeat:no-repeat}
+.warox-home .fantasy-header .fantasy-banner,.warox-home .fantasy-header .fantasy-menu{background:transparent;border:0;box-shadow:none;border-radius:8px}
+.warox-home .fantasy-header .fantasy-banner svg,.warox-home .fantasy-header .fantasy-menu svg{opacity:0}
+.warox-home .fantasy-header .fantasy-menu{margin-left:auto;align-self:flex-start}
+.fantasy-shop-art{min-height:0;height:auto;align-self:center;aspect-ratio:450/355}
+@media(min-width:540px){.warox-home .fantasy-header{min-height:86px;margin-bottom:-86px}.warox-home .fantasy-header .fantasy-menu,.warox-home .fantasy-header .fantasy-banner{width:64px;height:64px}}

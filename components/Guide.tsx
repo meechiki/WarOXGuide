@@ -74,7 +74,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [type, setType] = useState('');
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
@@ -94,7 +94,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         setId(gameParam.toUpperCase());
         setPage('detail');
       } else {
-        setPage(u.searchParams.get('view') === 'library' ? 'library' : 'home');
+        const view = u.searchParams.get('view');
+        setPage(view === 'library' || view === 'quiz' ? view : 'home');
       }
     };
     syncRoute();
@@ -102,13 +103,13 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
     return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
-  function updateUrl(gameId?: string) {
+  function updateUrl(gameId?: string, view?: 'home' | 'library' | 'quiz') {
     const u = new URL(location.href);
     u.searchParams.delete('qr');
     u.searchParams.delete('view');
     u.hash = '';
     if (gameId) u.searchParams.set('game', gameId);
-    else u.searchParams.delete('game');
+    else { u.searchParams.delete('game'); if (view && view !== 'home') u.searchParams.set('view', view); }
     history.pushState(null, '', u.href);
   }
 
@@ -123,13 +124,14 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   function go(nextPage: 'home' | 'library' | 'quiz') {
     setPage(nextPage);
     setMenuOpen(false);
-    updateUrl();
+    updateUrl(undefined, nextPage);
     if (nextPage === 'quiz' || nextPage === 'library') clearFilters();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function openGame(game: Game) {
     setId(game.id);
+    setMenuOpen(false);
     setPage('detail');
     updateUrl(game.id);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -174,7 +176,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const selectedGame = visibleGames.find((g) => g.id === id);
 
   return (
-    <div className="warox-fantasy relative min-h-dvh text-[#503520]">
+    <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : ""}`}>
       {/* Subtle warm decorative background corner accents matching mockup */}
       <div
         aria-hidden="true"
@@ -185,7 +187,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         id="app"
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
-        <header className="fantasy-header">
+        <header className="fantasy-header" style={page === "home" ? {backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`} : undefined}>
           <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="fantasy-banner"><Castle size={25}/></button>
           <button type="button" aria-label="เมนู" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
           {menuOpen && <div className="fantasy-menu-panel"><SectionNav current="customer"/></div>}
@@ -193,15 +195,15 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {page === 'home' && (
           <section className="fantasy-home">
             <div className="fantasy-hero">
-              <img src={`${BASE_PATH}/images/hero-boardgame.webp`} alt="" fetchPriority="high"/>
-              <div className="fantasy-scroll"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>{[<>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</>,<>ค้นหาเกมที่ใช่<br/>สำหรับกลุ่มของคุณ</>,<>เปิดโลกบอร์ดเกม<br/>ไปกับ WAROX</>][heroSlide]}</p></div>
+              <div className="fantasy-hero-art" style={{backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`}} role="img" aria-label="แมวพ่อมด WAROX กับลูกเต๋าและบอร์ดเกมในร้านแฟนตาซี"/>
+              <div className={`fantasy-scroll ${heroSlide === 0 ? "sr-only" : "fantasy-slide-copy"}`}><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>{[<>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</>,<>ค้นหาเกมที่ใช่<br/>สำหรับกลุ่มของคุณ</>,<>เปิดโลกบอร์ดเกม<br/>ไปกับ WAROX</>][heroSlide]}</p></div>
               <div className="fantasy-dots" role="group" aria-label="สไลด์แนะนำ">{[0,1,2].map(i => <button key={i} type="button" aria-label={`สไลด์ ${i+1}`} aria-pressed={heroSlide === i} onClick={() => setHeroSlide(i)}/>)}</div>
             </div>
             <div className="fantasy-section-title"><h2><Flame size={20}/> เกมยอดนิยม</h2><button onClick={() => go('library')}>ดูทั้งหมด ›</button></div>
             <div className="fantasy-featured">
               <button aria-label="เกมก่อนหน้า" disabled={featuredIndex === 0} onClick={() => setFeaturedIndex(i => Math.max(0,i-2))}>‹</button>
               <div className="fantasy-featured-grid">
-              {featured.slice(featuredIndex,featuredIndex+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
+              {featured.slice(Math.min(featuredIndex, Math.max(0, featured.length - 2)),Math.min(featuredIndex, Math.max(0, featured.length - 2))+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
                 <span className="fantasy-rank">{featuredIndex+i+1}</span>
                 <div className="fantasy-cover"><GameCover cover={g.cover} name={g.name}/></div>
                 <div className="fantasy-game-info"><strong>{g.name}</strong><span><Users size={12}/>{g.players} คน</span><span><Clock size={12}/>{g.time ? String(g.time)+' นาที' : 'ไม่ระบุ'}</span><span className="fantasy-difficulty" aria-label={g.level || "ไม่ระบุความยาก"}>{g.level ? <><span aria-hidden="true">{g.level === "ง่าย" ? "◆◇◇" : g.level === "กลาง" ? "◆◆◇" : "◆◆◆"}</span>{g.level}</> : "ไม่ระบุ"}</span></div>
@@ -210,17 +212,17 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               <button aria-label="เกมถัดไป" disabled={featuredIndex+2 >= featured.length} onClick={() => setFeaturedIndex(i => i+2)}>›</button>
             </div>
             <section className="fantasy-about">
-              <div className="fantasy-shop-art"><Castle size={68}/><strong>WAROX</strong><span>Board Game Café</span></div>
+              <div className="fantasy-shop-art" role="img" aria-label="ภาพประกอบร้าน WAROX แบบแฟนตาซี" style={{backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`}}/>
               <div><h2>✦ เกี่ยวกับร้าน WAROX ✦</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นเกมกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><div className="fantasy-perks"><span>♟<br/>{countsReady ? visibleGames.length : '…'} เกม</span><span>♜<br/>พื้นที่เล่นหลากหลาย</span><span>☕<br/>บรรยากาศสบาย</span></div></div>
             </section>
-            <div className="fantasy-contact"><span>📍 ร้าน WAROX</span><span>ติดตาม / สอบถาม</span><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><b>f</b> WarOx Board Games</a></div>
+            <div className="fantasy-contact"><span>📍 ร้าน WAROX<br/>ปากเกร็ด · ติวานนท์</span><span>สอบถามเวลาเปิดร้าน<br/>ผ่าน Facebook</span><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><b>f</b> WarOx Board Games</a></div>
           </section>
         )}
 
         {/* PHASE 2: GAME LIBRARY */}
         {page === 'library' && (
-          <section>
-            <div className="flex items-start gap-2.5 mb-3">
+          <section className="fantasy-library">
+            <div className="fantasy-page-heading flex items-start gap-2.5 mb-3">
               <span className="mt-0.5 p-2 rounded-xl bg-[#FFE4A3]/60 text-[#503520] shrink-0">
                 <Layers className="w-5 h-5" />
               </span>
@@ -385,7 +387,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
 
             {/* 2-column Mobile Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="fantasy-library-grid grid grid-cols-2 sm:grid-cols-3 gap-3">
               {filteredGames.map((g) => (
                 <GameCard key={g.id} game={g} onOpen={() => openGame(g)} />
               ))}

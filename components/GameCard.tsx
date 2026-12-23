@@ -48,9 +48,9 @@ export default function GameCard({
     <button
       type="button"
       onClick={onOpen}
-      className="group flex flex-col text-left bg-white rounded-2xl p-2.5 border border-[#EFE6D8] shadow-[0_3px_10px_rgba(80,53,32,0.06)] hover:shadow-[0_6px_16px_rgba(80,53,32,0.12)] active:scale-[0.98] transition-all duration-150 w-full min-w-0 cursor-pointer"
+      className="warox-game-card group flex flex-col text-left bg-white rounded-2xl p-2.5 border border-[#EFE6D8] shadow-[0_3px_10px_rgba(80,53,32,0.06)] hover:shadow-[0_6px_16px_rgba(80,53,32,0.12)] active:scale-[0.98] transition-all duration-150 w-full min-w-0 cursor-pointer"
     >
-      <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#FAF6EE] flex items-center justify-center mb-2.5 border border-[#F3EBDC]">
+      <div className="warox-game-cover relative w-full aspect-square rounded-xl overflow-hidden bg-[#FAF6EE] flex items-center justify-center mb-2.5 border border-[#F3EBDC]">
         <GameCover cover={g.cover} name={g.name} />
       </div>
 
