@@ -74,9 +74,10 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [type, setType] = useState('');
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
 
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
@@ -121,6 +122,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
 
   function go(nextPage: 'home' | 'library' | 'quiz') {
     setPage(nextPage);
+    setMenuOpen(false);
     updateUrl();
     if (nextPage === 'quiz' || nextPage === 'library') clearFilters();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -192,7 +194,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           <section className="fantasy-home">
             <div className="fantasy-hero">
               <img src={`${BASE_PATH}/images/hero-boardgame.webp`} alt="" fetchPriority="high"/>
-              <div className="fantasy-scroll"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</p></div>
+              <div className="fantasy-scroll"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><strong>BOARD GAME GUIDE</strong><p>{[<>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</>,<>ค้นหาเกมที่ใช่<br/>สำหรับกลุ่มของคุณ</>,<>เปิดโลกบอร์ดเกม<br/>ไปกับ WAROX</>][heroSlide]}</p></div>
+              <div className="fantasy-dots" role="group" aria-label="สไลด์แนะนำ">{[0,1,2].map(i => <button key={i} type="button" aria-label={`สไลด์ ${i+1}`} aria-pressed={heroSlide === i} onClick={() => setHeroSlide(i)}/>)}</div>
             </div>
             <div className="fantasy-section-title"><h2><Flame size={20}/> เกมยอดนิยม</h2><button onClick={() => go('library')}>ดูทั้งหมด ›</button></div>
             <div className="fantasy-featured">
@@ -201,7 +204,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               {featured.slice(featuredIndex,featuredIndex+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
                 <span className="fantasy-rank">{featuredIndex+i+1}</span>
                 <div className="fantasy-cover"><GameCover cover={g.cover} name={g.name}/></div>
-                <div className="fantasy-game-info"><strong>{g.name}</strong><span><Users size={12}/>{g.players} คน</span><span><Clock size={12}/>{g.time ? String(g.time)+' นาที' : 'ไม่ระบุ'}</span><span>{g.level || 'ไม่ระบุความยาก'}</span></div>
+                <div className="fantasy-game-info"><strong>{g.name}</strong><span><Users size={12}/>{g.players} คน</span><span><Clock size={12}/>{g.time ? String(g.time)+' นาที' : 'ไม่ระบุ'}</span><span className="fantasy-difficulty" aria-label={g.level || "ไม่ระบุความยาก"}>{g.level ? <><span aria-hidden="true">{g.level === "ง่าย" ? "◆◇◇" : g.level === "กลาง" ? "◆◆◇" : "◆◆◆"}</span>{g.level}</> : "ไม่ระบุ"}</span></div>
               </button>)}
               </div>
               <button aria-label="เกมถัดไป" disabled={featuredIndex+2 >= featured.length} onClick={() => setFeaturedIndex(i => i+2)}>›</button>
@@ -461,6 +464,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               <button
                 key={p}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => go(p)}
                 className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-[12px] transition cursor-pointer ${
                   active
