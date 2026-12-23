@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Clock,
   Menu,
   Compass,
   Castle,
   BookOpen,
   ChevronLeft,
+  ChevronRight,
+  Flame,
   Crown,
   Dices,
   Eye,
@@ -22,11 +23,10 @@ import {
   SlidersHorizontal,
   Sparkles,
   Tag,
-  Users,
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
-import GameCover from './GameCover';
+import FeaturedGameCard from './FeaturedGameCard';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
@@ -173,7 +173,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
 
   const selectedGame = visibleGames.find((g) => g.id === id);
   const masterArt = `url("${BASE_PATH}/images/warox-master.webp")`;
-  const referencePair = featuredIndex === 0 && /^catan(?:\s+คาทาน)?$/i.test(featured[0]?.name.trim() ?? '') && /^avalon$/i.test(featured[1]?.name.trim() ?? '') && featured[0]?.lo === 3 && featured[0]?.hi === 4 && featured[1]?.lo === 5 && featured[1]?.hi === 10;
+  const featuredStart = Math.min(featuredIndex, Math.max(0, Math.floor((featured.length - 1) / 2) * 2));
 
   return (
     <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : ""}`}>
@@ -189,8 +189,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       >
         <header className="fantasy-header" style={page === "home" ? {backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`} : undefined}>
           <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="fantasy-banner"><Castle size={25}/></button>
-          <button type="button" aria-label="เมนู" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
-          {menuOpen && <div className="fantasy-menu-panel"><SectionNav current="customer"/></div>}
+          <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
+          {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
         </header>
         {page === 'home' && (
           <section className="fantasy-home warox-reference">
@@ -199,22 +199,17 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               <div className="fantasy-hero-cleanup" style={{backgroundImage: masterArt}} aria-hidden="true"/>
               <div className="sr-only"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><p>BOARD GAME GUIDE รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
-            <div className="reference-title" style={{backgroundImage: masterArt}}><h2 className="sr-only">เกมยอดนิยม</h2><button aria-label="ดูเกมทั้งหมด" onClick={() => go('library')}><span className="sr-only">ดูทั้งหมด</span></button></div>
-            {referencePair ? <div className="reference-featured" style={{backgroundImage: masterArt}}>
-              <button type="button" className="reference-prev" aria-label="เกมก่อนหน้า" disabled />
-              {featured.slice(0, 2).map((g,i) => <button key={g.id} type="button" className={`reference-card reference-card-${i}`} onClick={() => openGame(g)} aria-label={`${g.name} ${g.players} คน ${g.time} นาที ${g.level || ''}`} />)}
-              <button type="button" className="reference-next" aria-label="เกมถัดไป" disabled={featured.length <= 2} onClick={() => setFeaturedIndex(2)}/>
-            </div> : <div className="fantasy-featured">
-              <button aria-label="เกมก่อนหน้า" disabled={featuredIndex === 0} onClick={() => setFeaturedIndex(i => Math.max(0,i-2))}>‹</button>
-              <div className="fantasy-featured-grid">
-              {featured.slice(Math.min(featuredIndex, Math.max(0, featured.length - 2)),Math.min(featuredIndex, Math.max(0, featured.length - 2))+2).map((g,i) => <button key={g.id} className="fantasy-game" onClick={() => openGame(g)}>
-                <span className="fantasy-rank">{featuredIndex+i+1}</span>
-                <div className="fantasy-cover"><GameCover cover={g.cover} name={g.name}/></div>
-                <div className="fantasy-game-info"><strong>{g.name}</strong><span><Users size={12}/>{g.players} คน</span><span><Clock size={12}/>{g.time ? String(g.time)+' นาที' : 'ไม่ระบุ'}</span><span className="fantasy-difficulty" aria-label={g.level || "ไม่ระบุความยาก"}>{g.level ? <><span aria-hidden="true">{g.level === "ง่าย" ? "◆◇◇" : g.level === "กลาง" ? "◆◆◇" : "◆◆◆"}</span>{g.level}</> : "ไม่ระบุ"}</span></div>
-              </button>)}
+            <div className="fantasy-popular-heading">
+              <h2><span className="fantasy-fire"><Flame aria-hidden="true"/></span>เกมยอดนิยม</h2>
+              <button type="button" className="fantasy-see-all" onClick={() => go('library')}>ดูทั้งหมด <ChevronRight aria-hidden="true"/></button>
+            </div>
+            <div className="fantasy-carousel" aria-label="เกมยอดนิยม">
+              <button type="button" className="fantasy-carousel-arrow" aria-label="เกมก่อนหน้า" disabled={featuredStart === 0} onClick={() => setFeaturedIndex(Math.max(0,featuredStart-2))}><ChevronLeft aria-hidden="true"/></button>
+              <div className="fantasy-carousel-grid" aria-live="polite">
+                {featured.slice(featuredStart,featuredStart+2).map((game,i) => <FeaturedGameCard key={game.id} game={game} rank={featuredStart+i+1} onOpen={() => openGame(game)} />)}
               </div>
-              <button aria-label="เกมถัดไป" disabled={featuredIndex+2 >= featured.length} onClick={() => setFeaturedIndex(i => i+2)}>›</button>
-            </div>}
+              <button type="button" className="fantasy-carousel-arrow" aria-label="เกมถัดไป" disabled={featuredStart+2 >= featured.length} onClick={() => setFeaturedIndex(featuredStart+2)}><ChevronRight aria-hidden="true"/></button>
+            </div>
             <section className="reference-about" style={{backgroundImage: masterArt}} aria-label="เกี่ยวกับร้าน WAROX">
               <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><p>{countsReady ? visibleGames.length : '…'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย เหมาะกับทุกกลุ่ม</p></div>
             </section>
@@ -457,9 +452,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       <nav
         id="nav"
         aria-label="เมนูหลัก"
-        className={`fantasy-nav fixed bottom-0 inset-x-0 z-20 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] ${page === "home" ? "reference-nav" : ""}`} style={page === "home" ? {backgroundImage: masterArt} : undefined}
+        className="fantasy-nav warox-dock"
       >
-        <div className="mx-auto max-w-[680px] grid grid-cols-3 gap-2">
+        <div className="warox-dock-grid">
           {(
             [
               ['home', 'หน้าแรก', Home],
@@ -474,7 +469,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => go(p)}
-                className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-[12px] transition cursor-pointer ${
+                className={`warox-dock-button ${
                   active
                     ? 'fantasy-nav-active font-bold'
                     : 'text-[#FFF2D1] font-medium'
