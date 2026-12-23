@@ -135,6 +135,10 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     if (!editing || !displayName.trim() || busy) return;
     const nameChanged = displayName.trim() !== combinedName(editing).trim();
     const game = nameChanged ? {...editing,name:displayName.trim(),thaiName:''} : editing;
+    if (new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
+      setNotice('รูปประกอบในเกมนี้มากเกินขนาดฐานข้อมูล กรุณาลดจำนวนรูปหรือใช้ลิงก์รูป');
+      return;
+    }
     const duplicates = duplicateCandidates(games,game);
     if (duplicates.length) { setNotice(`อาจซ้ำกับ ${duplicates.map(g => g.name).join(', ')} (รุ่น/ภาคเดียวกัน) กรุณาตรวจสอบก่อนบันทึก`); return; }
     if (production) {

@@ -147,6 +147,7 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
   const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [printOnlyIds, setPrintOnlyIds] = useState<string[] | null>(null);
+  const [websiteQuantity, setWebsiteQuantity] = useState(1);
 
   useEffect(() => {
     setPreviewGames(loadStaffGames(baselineGames));
@@ -239,15 +240,33 @@ export default function QrManager({ baselineGames }: { baselineGames: Game[] }) 
           </p>
         )}
 
-        <section aria-label="QR Code เว็บไซต์ WAROX" className={printingWebsite ? 'max-w-sm' : 'max-w-sm print:hidden'}>
-          <h2 className="no-print font-bold text-[#503520] mb-2">QR หน้าแรกของร้าน</h2>
-          <QrCard
-            game={{id:'WAROX',name:'WAROX Board Game Guide',players:'',lo:0,hi:0}}
-            url={DEFAULT_PRODUCTION_URL + '/'}
-            selected={false}
-            onToggleSelect={()=>{}}
-            onPrintSingle={()=>triggerPrint(['WAROX'])}
-          />
+        <section aria-label="QR Code เว็บไซต์ WAROX" className={printingWebsite ? '' : 'print:hidden'}>
+          <div className="no-print flex flex-wrap items-center gap-3 mb-2">
+            <h2 className="font-bold text-[#503520]">QR หน้าแรกของร้าน</h2>
+            <label className="flex items-center gap-2 text-xs font-semibold">
+              จำนวนที่พิมพ์
+              <input
+                type="number"
+                min={1}
+                max={200}
+                value={websiteQuantity}
+                onChange={(e) => setWebsiteQuantity(Math.min(200, Math.max(1, Number(e.target.value) || 1)))}
+                className="w-20 h-9 px-2 rounded-lg border border-[#E5D8C8] bg-white"
+              />
+            </label>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 print:grid-cols-4 print:gap-2">
+            {Array.from({length: printingWebsite ? websiteQuantity : 1}, (_, index) => (
+              <QrCard
+                key={index}
+                game={{id:'WAROX',name:'WAROX Board Game Guide',players:'',lo:0,hi:0}}
+                url={DEFAULT_PRODUCTION_URL + '/'}
+                selected={false}
+                onToggleSelect={()=>{}}
+                onPrintSingle={()=>triggerPrint(['WAROX'])}
+              />
+            ))}
+          </div>
         </section>
 
         {/* Search & Batch Actions */}
