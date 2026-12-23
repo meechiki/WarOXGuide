@@ -82,7 +82,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
   const featured = useMemo(() => {
-    const picks = ['catan', 'avalon', 'excalibur'].map(name => visibleGames.find(g => g.name.toLowerCase() === name || g.name.toLowerCase().startsWith(name + ' '))).filter((g): g is Game => Boolean(g));
+    const picks = [['catan', 'catan คาทาน'], ['avalon'], ['excalibur']].map(names => visibleGames.find(g => names.includes(g.name.trim().toLowerCase())) ?? visibleGames.find(g => g.name.toLowerCase().startsWith(names[0] + ' '))).filter((g): g is Game => Boolean(g));
     return [...picks, ...visibleGames.filter(g => !picks.some(p => p.id === g.id))].slice(0, 10);
   }, [visibleGames]);
 
