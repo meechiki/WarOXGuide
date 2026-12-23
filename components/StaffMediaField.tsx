@@ -4,8 +4,8 @@ import { uploadGameFile, isProduction } from '../lib/firebaseCatalog';
 import { prepareGameImage } from '../lib/prepareGameImage';
 import { videoSource } from '../lib/videoUrl';
 
-type Props = { id: string; kind: 'cover'|'setup'|'video'; value: string; onChange: (url: string) => void; onError: (message: string) => void; disabled?: boolean };
-export default function StaffMediaField({id,kind,value,onChange,onError,disabled}:Props) {
+type Props = { id: string; kind: 'cover'|'setup'|'video'; value: string; onChange: (url: string) => void; onError: (message: string) => void; disabled?: boolean; showLabel?: boolean };
+export default function StaffMediaField({id,kind,value,onChange,onError,disabled,showLabel=true}:Props) {
  const input = useRef<HTMLInputElement>(null);
  const [busy,setBusy] = useState(false);
  const video = kind==='video';
@@ -18,7 +18,7 @@ export default function StaffMediaField({id,kind,value,onChange,onError,disabled
   finally { setBusy(false); }
  }
  return <div className="sm:col-span-2 space-y-2" onPaste={e=>{const file=Array.from(e.clipboardData.files).find(f=>video?f.type.startsWith('video/'):f.type.startsWith('image/'));if(file){e.preventDefault();void receive(file);}}}>
-  <label className="block font-bold">{kind==='cover'?'รูปหน้ากล่อง':kind==='setup'?'รูปวิธีเตรียมเกม':'คลิปสอนเล่น'} (URL หรือไฟล์)</label>
+  {showLabel && <label className="block font-bold">{kind==='cover'?'รูปหน้ากล่อง':kind==='setup'?'รูปวิธีเตรียมเกม':'คลิปสอนเล่น'} (URL หรือไฟล์)</label>}
   <div className="flex flex-wrap gap-2"><input aria-label={`${kind} URL`} value={value.startsWith('data:image/')?'รูปจากเครื่อง (รอบันทึกข้อมูล)':value} readOnly={value.startsWith('data:image/')} onChange={e=>onChange(e.target.value)} placeholder={video?'ลิงก์ YouTube หรือวิดีโอ':'https://...'} className="min-w-0 flex-1 h-9 px-3 rounded-lg border border-[#E5D8C8]"/><button type="button" disabled={busy || (video && (disabled || !isProduction()))} onClick={()=>input.current?.click()} className="px-3 py-1.5 rounded-lg border border-[#E5D8C8] disabled:opacity-50">{busy?'กำลังเตรียมรูป':'เลือกรูป/ไฟล์'}</button><button type="button" onClick={()=>onChange('')} className="px-3 py-1.5 rounded-lg border border-[#E5D8C8]">ลบ</button></div>
   <input ref={input} type="file" accept={video?'video/mp4,video/webm':'image/jpeg,image/png,image/webp'} hidden onChange={e=>{void receive(e.target.files?.[0]);e.target.value='';}}/>
   <p className="text-[11px] text-[#79532E]">{video?'MP4/WebM ไม่เกิน 50 MB · วิดีโอต้องใช้ Firebase Storage':'JPG/PNG/WebP ไม่เกิน 8 MB · รูปจะถูกย่อและบันทึกถาวรพร้อมข้อมูลเกม'} · วางไฟล์จาก Clipboard ได้เมื่อเบราว์เซอร์รองรับ</p>

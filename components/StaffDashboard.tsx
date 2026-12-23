@@ -40,6 +40,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'not-in-store' | 'deleted'>('all');
   const [editing, setEditing] = useState<Game | null>(null);
   const [displayName, setDisplayName] = useState('');
+  const [setupImageInput, setSetupImageInput] = useState('');
   const [isNew, setIsNew] = useState(false);
   const [notice, setNotice] = useState('');
   const jsonInputRef = useRef<HTMLInputElement>(null);
@@ -72,7 +73,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     setGames(next);
     saveStaffGames(next);
     if (msg) {
-      setNotice(msg);
+      setNotice(`${msg} (พรีวิวในเครื่องนี้เท่านั้น ไม่ขึ้นเว็บลูกค้า)`);
       setTimeout(() => setNotice(''), 3500);
     }
   }
@@ -80,7 +81,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const stats = useMemo(() => {
     const hiddenCount = games.filter((g) => g.hidden && !g.deletedAt).length;
     const coverCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.cover?.trim())).length;
-    const rulesCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.rules?.trim() && g.setup?.trim())).length;
+    const rulesCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.rules?.trim() && (g.setup?.trim() || g.setupImages?.some(Boolean)))).length;
     const videoCount = games.filter((g) => !g.deletedAt && !g.hidden && g.inStore !== false && Boolean(g.videoUrl?.trim())).length;
     return { total: games.filter(g=>!g.deletedAt).length, inStoreCount: games.filter(g=>!g.deletedAt && !g.hidden && g.inStore !== false).length, hiddenCount, coverCount, rulesCount, videoCount };
   }, [games]);
@@ -116,6 +117,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     }, 204);
     const nextId = `BG${String(maxNum + 1).padStart(3, '0')}`;
     setIsNew(true);
+    setSetupImageInput('');
     setDisplayName('');
     setEditing({
       id: nextId,
@@ -134,7 +136,13 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     e.preventDefault();
     if (!editing || !displayName.trim() || busy) return;
     const nameChanged = displayName.trim() !== combinedName(editing).trim();
-    const game = nameChanged ? {...editing,name:displayName.trim(),thaiName:''} : editing;
+    const pendingUrl = setupImageInput.trim();
+    if (pendingUrl && !/^https:\/\//i.test(pendingUrl)) {
+      setNotice('ลิงก์รูปวิธีเตรียมเกมต้องขึ้นต้นด้วย https://');
+      return;
+    }
+    const withSetup = pendingUrl ? {...editing,setupImages:[...(editing.setupImages||[]).filter(Boolean),pendingUrl]} : editing;
+    const game = nameChanged ? {...withSetup,name:displayName.trim(),thaiName:''} : withSetup;
     if (new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
       setNotice('รูปประกอบในเกมนี้มากเกินขนาดฐานข้อมูล กรุณาลดจำนวนรูปหรือใช้ลิงก์รูป');
       return;
@@ -322,6 +330,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             {notice}
           </div>
         )}
+        {production === false && (
+          <p className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800" role="status">
+            หน้านี้เป็นพรีวิว ข้อมูลและรูปที่บันทึกจะอยู่เฉพาะเครื่องนี้ · ใช้ <a className="underline" href="https://warox-guide.web.app/staff/">Staff บนเว็บจริง</a> เพื่อให้ลูกค้าเห็นข้อมูล
+          </p>
+        )}
 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -433,7 +446,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                 <span className={missing.length?'text-red-700':'text-green-700'}>{missing.length?`ขาด: ${missing.join(', ')}`:'ข้อมูลครบ'}</span>
                 {g.inStore === false && !g.deletedAt && <span className="text-red-700 ml-2">ยังไม่เข้าร้าน</span>}{g.hidden && !g.deletedAt && <span className="text-red-700 ml-2">ซ่อน</span>}{g.deletedAt && <span className="text-red-700 ml-2">ลบแล้ว</span>}
               </td>
-              <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setEditing({...g});setDisplayName(combinedName(g));}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
+              <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setSetupImageInput('');setEditing({...g});setDisplayName(combinedName(g));}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
               <td className="p-3"><a href={`${BASE_PATH}/qr/?id=${g.id}`} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><QrCode size={14}/>QR</a></td>
               <td className="p-3">{g.deletedAt?<button type="button" onClick={()=>restoreGame(g)} className="px-2 py-1 border rounded-lg text-green-700">กู้คืน</button>:<button type="button" onClick={()=>deleteGame(g)} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border text-red-700"><Trash2 size={14}/>ลบ</button>}</td>
             </tr>;})}</tbody>
@@ -547,7 +560,6 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
               <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
               <h3 className="sm:col-span-2 text-sm font-bold text-[#503520] border-b border-[#F3EBDC] pb-1 pt-2">คู่มือเกม</h3>
-              <label className="space-y-1 sm:col-span-2"><span className="font-bold">อุปกรณ์ภายในกล่อง (หนึ่งรายการต่อบรรทัด ระบุจำนวน)</span><textarea rows={3} value={(editing.components||[]).join('\n')} onChange={e=>setEditing({...editing,components:e.target.value.split('\n').map(x=>x.trim()).filter(Boolean)})} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/></label>
               <label className="space-y-1 sm:col-span-2"><span className="font-bold">รุ่นและภาคของเกม</span><input value={editing.edition||''} onChange={e=>setEditing({...editing,edition:e.target.value})} className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"/></label>
               <label className="space-y-1 sm:col-span-2">
                 <span className="font-bold">วิธีเตรียมเกม (Setup)</span>
@@ -558,8 +570,32 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                   className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
                 />
               </label>
-              {(editing.setupImages||[]).map((url,i)=><StaffMediaField key={i} id={editing.id} kind="setup" value={url} onChange={value=>setEditing({...editing,setupImages:(editing.setupImages||[]).map((item,index)=>index===i?value:item).filter(Boolean)})} onError={setNotice} disabled={isNew}/>)}
-              <StaffMediaField id={editing.id} kind="setup" value="" onChange={value=>setEditing({...editing,setupImages:[...(editing.setupImages||[]),value]})} onError={setNotice} disabled={isNew}/>
+              <div className="sm:col-span-2 space-y-2">
+                <h4 className="font-bold">รูปประกอบวิธีเตรียมเกม</h4>
+                {(editing.setupImages||[]).filter(Boolean).length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
+                      <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2">
+                        <img src={url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
+                        <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline">ลบรูปนี้</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <StaffMediaField id={editing.id} kind="setup" value={setupImageInput} showLabel={false} onChange={value=>{
+                  if (value.startsWith('data:image/')) {
+                    setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),value]}:prev);
+                    setSetupImageInput('');
+                  } else setSetupImageInput(value);
+                }} onError={setNotice} disabled={isNew}/>
+                {setupImageInput.trim() && <button type="button" onClick={()=>{
+                  const url=setupImageInput.trim();
+                  if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
+                  setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),url]}:prev);
+                  setSetupImageInput('');
+                }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold">เพิ่มรูปจากลิงก์</button>}
+                <p className="text-xs text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
+              </div>
               <label className="space-y-1 sm:col-span-2">
                 <span className="font-bold">วิธีเล่นโดยย่อ (How to Play)</span>
                 <textarea
