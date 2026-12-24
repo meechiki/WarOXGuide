@@ -6,6 +6,7 @@ import type { Game } from './GameCard';
 
 export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
   const [failed, setFailed] = useState<string>();
+  const [unusualRatio, setUnusualRatio] = useState<string>();
   const src = game.cover?.startsWith('/images/') ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${game.cover}` : game.cover;
   const time = game.time ? String(game.time).replace(/\s*(นาที|min\.?|m)$/i, '').trim() : '';
   const level = game.level || '—';
@@ -15,7 +16,7 @@ export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: ()
       title={game.name} data-game-id={game.id}>
       <div className="warox-shelf-cover">
         {src && failed !== src ? (
-          <img src={src} alt={`ปก ${game.name}`} loading="lazy" decoding="async" onError={() => setFailed(src)} />
+          <img src={src} alt={`ปก ${game.name}`} loading="lazy" decoding="async" data-wide={unusualRatio === src} onLoad={event => { const img = event.currentTarget; const ratio = img.naturalWidth / img.naturalHeight; if (ratio > 1.5 || ratio < .66) setUnusualRatio(src); }} onError={() => setFailed(src)} />
         ) : (
           <div className="warox-shelf-missing">
             <Dices aria-hidden="true" />

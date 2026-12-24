@@ -208,7 +208,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       '--library-shelf': `url("${BASE_PATH}/images/library-shelf.webp")`,
       '--library-left': `url("${BASE_PATH}/images/library-side-left.webp")`,
       '--library-right': `url("${BASE_PATH}/images/library-side-right.webp")`,
-      '--library-dock-art': `url("${BASE_PATH}/images/library-dock.webp")`,
+      '--library-title-left': `url("${BASE_PATH}/images/library-title-left.webp")`,
+      '--library-title-right': `url("${BASE_PATH}/images/library-title-right.webp")`,
+      '--library-wood': `url("${BASE_PATH}/images/library-wood.webp")`,
     } as CSSProperties) : undefined}>
       {/* Subtle warm decorative background corner accents matching mockup */}
       <div
@@ -248,12 +250,14 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {/* Fantasy bookstore: real catalog records on reusable three-book shelves. */}
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
+            <div className="warox-library-title-row">
             <div className="warox-library-title">
               <BookOpen aria-hidden="true" />
               <div>
                 <h1>คลังเกมของร้าน WarOX</h1>
                 <p>✦ รวมบอร์ดเกมทั้งหมด {countsReady ? visibleGames.length : '…'} เกม ✦</p>
               </div>
+            </div>
             </div>
 
             <div className="warox-library-controls">
