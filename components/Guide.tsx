@@ -298,9 +298,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               <button type="button" onClick={clearFilters}><RotateCcw aria-hidden="true"/> ล้างตัวกรอง</button>
             </div>}
             <div className="warox-bookshelves" aria-label="ชั้นวางบอร์ดเกม">
-              {Array.from({length: Math.ceil(filteredGames.length / 3)}, (_, index) => (
+              {Array.from({length: Math.ceil(filteredGames.length / 2)}, (_, index) => (
                 <div className="warox-shelf-row" key={index}>
-                  {filteredGames.slice(index * 3, index * 3 + 3).map(g => (
+                  {filteredGames.slice(index * 2, index * 2 + 2).map(g => (
                     <BookshelfCard key={g.id} game={g} onOpen={() => openGame(g)}/>
                   ))}
                 </div>

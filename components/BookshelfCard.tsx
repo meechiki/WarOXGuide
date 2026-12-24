@@ -9,10 +9,22 @@ export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: ()
   const [unusualRatio, setUnusualRatio] = useState<string>();
   const src = game.cover?.startsWith('/images/') ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${game.cover}` : game.cover;
   const time = game.time ? String(game.time).replace(/\s*(นาที|min\.?|m)$/i, '').trim() : '';
-  const level = game.level || '—';
+  const level = game.level?.trim() || 'ไม่ระบุ';
+  const rawName = game.name.trim();
+  const thaiName = game.thaiName?.trim() || '';
+  const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  // Catalog names often already contain their Thai translation. Remove only a
+  // literal trailing duplicate; preserve edition suffixes and original titles.
+  const suffix = thaiName && rawName.endsWith(thaiName) && rawName.length > thaiName.length
+    ? rawName.slice(0, -thaiName.length).trim().replace(/[-–:]+\s*$/, '').trim()
+    : '';
+  const displayName = suffix || rawName;
+  const showThaiName = Boolean(thaiName && !normalize(displayName).includes(normalize(thaiName)));
+  const players = String(game.players || '').trim().replace(/\s*[-–]\s*/g, '–').replace(/\s*คน$/, '') || '';
+  const duration = time ? (/\d/.test(time) ? time + ' นาที' : time) : 'ไม่ระบุเวลา';
   return (
     <button type="button" className="warox-shelf-book" onClick={onOpen}
-      aria-label={`${game.name}${game.thaiName ? ' ' + game.thaiName : ''}, ${game.players} คน, ${time ? time + ' นาที' : 'ไม่ระบุเวลา'}, ${level}`}
+      aria-label={`${displayName}${showThaiName ? ' ' + thaiName : ''}, ${players ? players + ' คน' : 'ไม่ระบุผู้เล่น'}, ${duration}, ความยาก ${level}`}
       title={game.name} data-game-id={game.id}>
       <div className="warox-shelf-cover">
         {src && failed !== src ? (
@@ -20,16 +32,18 @@ export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: ()
         ) : (
           <div className="warox-shelf-missing">
             <Dices aria-hidden="true" />
-            <strong>{game.name}</strong>
-            {game.thaiName && <small>{game.thaiName}</small>}
-            <small>รอรูปหน้ากล่อง</small>
+            <span>รอรูปหน้ากล่อง</span>
           </div>
         )}
       </div>
+      <div className="warox-shelf-caption">
+        <strong className="warox-shelf-name">{displayName}</strong>
+        {showThaiName && <span className="warox-shelf-thai-name" lang="th">{thaiName}</span>}
+      </div>
       <div className="warox-shelf-meta">
-        <span title="จำนวนผู้เล่น"><Users aria-hidden="true"/>{game.players?.replace(/\s*[-–]\s*/g, '–') || '—'}</span>
-        <span title="ระยะเวลาเล่น"><Clock aria-hidden="true"/>{time ? `${time}m` : '—'}</span>
-        <span title="ระดับความยาก"><BarChart2 aria-hidden="true"/>{level}</span>
+        <span title="จำนวนผู้เล่น"><Users aria-hidden="true"/><span>{players ? players + ' คน' : 'ไม่ระบุผู้เล่น'}</span></span>
+        <span title="ระยะเวลาเล่น"><Clock aria-hidden="true"/><span>{duration}</span></span>
+        <span className="warox-shelf-difficulty" title="ระดับความยาก"><BarChart2 aria-hidden="true"/><span>ความยาก: {level}</span></span>
       </div>
     </button>
   );
