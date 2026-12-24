@@ -370,45 +370,98 @@ body:has(.warox-home){overflow:hidden;overscroll-behavior:none}
 .warox-home .fantasy-header>.fantasy-banner:focus-visible,.warox-home .fantasy-header>.fantasy-menu:focus-visible{outline:3px solid #ffdf75;outline-offset:1px}
 .warox-home .fantasy-header .fantasy-menu-panel{pointer-events:auto;top:17%;right:2.5%;z-index:4}
 .warox-home .fantasy-header .fantasy-menu-dismiss{pointer-events:auto}
+
+/* Compact contact row. Size from the actual panel, not the browser viewport:
+   desktop portrait frame, mobile address bar changes, and iOS font scaling
+   must never push a label outside its own grid cell. */
 .warox-home-contact-wrap{
   display:grid;place-items:center;min-height:0;min-width:0;
-  padding:2% 3% 3%;
+  padding:1.6% 3% 2.3%;
   background:linear-gradient(#603717,#3b1f0e);
 }
 .warox-home .warox-store-contact{
   width:100%;height:100%;min-height:0;max-height:100%;margin:0;
-  grid-template-columns:.88fr 1.12fr 1.15fr;
-  padding:0 2%;border:2px solid #cf9a53;
+  container-type:size;
+  grid-template-columns:25% 39% 36%;
+  grid-template-rows:minmax(0,1fr);align-items:stretch;
+  padding:2px 1.4%;border:2px solid #cf9a53;
   border-radius:clamp(13px,4vw,24px);
   background:radial-gradient(ellipse at 50% 20%,#fff3d4,#f3d39e);
   box-shadow:inset 0 0 0 2px #ffecb9,inset 0 0 0 4px #c99246,0 3px 3px #2e160b;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
-.warox-home .warox-contact-entry{min-height:0;padding:2px 3px;gap:4px;font-size:clamp(9px,2.5vw,15px);line-height:1.15}
-.warox-home .warox-contact-entry>span:not(.warox-contact-facebook){gap:2px}
-.warox-home .warox-contact-entry>svg{width:clamp(15px,4vw,25px);height:clamp(15px,4vw,25px)}
-.warox-home .warox-contact-facebook{width:clamp(20px,5vw,29px);height:clamp(20px,5vw,29px);font-size:clamp(17px,4.8vw,25px)}
-.warox-home .warox-contact-entry[aria-label]{height:100%;text-align:left}
-.warox-home .warox-contact-entry[aria-label] strong{overflow-wrap:normal;word-break:normal}
-/* The dock is in normal layout flow on home, fixed only on scrolling subpages. */
+.warox-home .warox-contact-entry{
+  align-self:center;display:flex;flex-direction:row;align-items:center;justify-content:center;
+  min-width:0;min-height:0;padding:1px clamp(1px,.65cqw,4px);
+  gap:clamp(2px,.6cqw,4px);
+  font-size:clamp(7px,min(2.40cqw,25cqh),13px);
+  line-height:1.2;white-space:nowrap;
+}
+.warox-home .warox-contact-entry + .warox-contact-entry{border-left:1px solid #ae7d44}
+.warox-home .warox-contact-entry>svg{
+  width:clamp(12px,min(3.7cqw,36cqh),24px);
+  height:clamp(12px,min(3.7cqw,36cqh),24px);
+  flex:0 0 auto;stroke-width:2.5;
+}
+.warox-home .warox-contact-label{
+  display:block;flex:0 0 auto;max-width:none;white-space:nowrap;
+  font-size:inherit;font-weight:800;line-height:inherit;
+  overflow-wrap:normal;word-break:normal;
+}
+.warox-home .warox-contact-facebook{
+  width:clamp(14px,min(4.3cqw,40cqh),27px);
+  height:clamp(14px,min(4.3cqw,40cqh),27px);
+  font:900 clamp(11px,min(3.7cqw,34cqh),23px)/1 Arial;
+  flex:0 0 auto;
+}
+.warox-home .warox-contact-entry[aria-label]{height:100%;text-align:center}
+
+/* Real working nav buttons in normal grid flow. Height and width budgets
+   are independent of viewport zoom or device pixel ratio. */
 .warox-fantasy.warox-home .warox-dock{
   position:relative;inset:auto;transform:none;width:100%;height:100%;max-width:none;
-  margin:0;padding:clamp(5px,1.6vw,10px) 5% calc(clamp(5px,1.6vw,10px) + env(safe-area-inset-bottom,0px));
+  margin:0;padding:6px 5% calc(6px + env(safe-area-inset-bottom,0px));
   border-radius:clamp(20px,6vw,36px) clamp(20px,6vw,36px) 0 0;
   border:2px solid #dca152;
-  background:repeating-linear-gradient(1deg,#4b2817 0px,#502c18 3px,#442415 7px,#59321e 11px);
+  background:
+    radial-gradient(ellipse at 50% 8%,#70432655,transparent 65%),
+    repeating-linear-gradient(1deg,#4b2817 0px,#502c18 3px,#442415 7px,#59321e 11px);
   box-shadow:inset 0 0 0 2px #3e1c0f,inset 0 0 0 4px #c78e43,0 -2px 1px #2e1408;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
-.warox-home .warox-dock-grid{gap:6%}
-.warox-home .warox-dock-button{min-width:0;gap:2px;padding:2px 0;line-height:1.15;font-size:clamp(12px,3.9vw,22px)!important}
-.warox-home .warox-dock-button svg{width:clamp(24px,7vw,42px)!important;height:clamp(24px,7vw,42px)!important}
+.warox-home .warox-dock-grid{
+  container-type:size;min-width:0;min-height:0;
+  grid-template-rows:minmax(0,1fr);gap:5%;
+}
+.warox-home .warox-dock-button{
+  position:relative;isolation:isolate;min-width:0;min-height:0!important;
+  justify-content:center;align-items:center;gap:clamp(1px,2.4cqh,3px);
+  padding:3px 2px 5px;white-space:nowrap;
+  line-height:1.26;font-size:clamp(10px,min(3.65cqw,23cqh),18px)!important;
+}
+.warox-home .warox-dock-button>span{
+  position:relative;z-index:2;flex:0 0 auto;display:block;
+  white-space:nowrap;line-height:1.26;text-align:center;
+}
+.warox-home .warox-dock-button svg{
+  position:relative;z-index:2;flex:0 0 auto;
+  width:clamp(18px,min(7.6cqw,43cqh),36px)!important;
+  height:clamp(18px,min(7.6cqw,43cqh),36px)!important;
+  stroke-width:2.1;
+}
 .warox-home .warox-dock-button[aria-current="page"]{
-  border:2px solid #f9df81;border-radius:14px;
+  border:2px solid #f9df81;border-radius:13px;
   background:radial-gradient(ellipse at 30% 18%,#fff3a4,#fbd04d 58%,#d98b13);
-  box-shadow:inset 0 0 0 2px #ae6a18,inset 0 0 0 4px #ffec9d,0 3px 1px #1c0d06;
+  box-shadow:inset 0 0 0 2px #ae6a18,inset 0 0 0 4px #ffec9d,0 2px 1px #1c0d06;
 }
-.warox-home .warox-dock-button[aria-current="page"] svg{fill:#47270e;stroke:#fff1ac;stroke-width:1.1}
+.warox-home .warox-dock-button[aria-current="page"]::before{
+  content:"";position:absolute;z-index:0;left:50%;top:-6px;
+  width:19px;height:12px;transform:translateX(-50%);
+  background:#ffdf76;clip-path:polygon(50% 0,100% 65%,100% 100%,0 100%,0 65%);
+  filter:drop-shadow(0 1px 0 #9e621d);
+}
+.warox-home .warox-dock-button[aria-current="page"] svg{fill:none;stroke:currentColor;stroke-width:2.4}
 .warox-home .warox-dock-button:not([aria-current="page"])+.warox-dock-button:not([aria-current="page"]):before{left:-9%;top:14%;bottom:14%}
-@media(max-width:350px){.warox-home .warox-contact-entry{flex-direction:row;font-size:8.5px;gap:2px;padding:1px}.warox-home .warox-contact-entry>svg{width:14px;height:14px}.warox-home .warox-contact-facebook{width:18px;height:18px;font-size:15px}.warox-home .warox-dock-grid{gap:4%}}
 @media(orientation:landscape) and (max-height:520px){
   .warox-home{width:min(100%,760px);--home-dock:64px}
   .warox-home-screen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 58px}

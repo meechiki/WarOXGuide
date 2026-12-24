@@ -5,7 +5,7 @@ import {
   Menu,
   Compass,
   Castle,
-  BookOpen,
+  LibraryBig,
   Clock,
   MapPin,
   ChevronLeft,
@@ -197,9 +197,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </section>
             <div className="warox-home-contact-wrap">
               <div className="warox-store-contact">
-                <div className="warox-contact-entry"><MapPin aria-hidden="true"/><span><strong>ร้าน WAROX</strong></span></div>
-                <div className="warox-contact-entry"><Clock aria-hidden="true"/><span><strong>เปิดทุกวัน</strong><span>10.00–23.00 น.</span></span></div>
-                <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><span><strong>WarOx Board Games</strong></span></a>
+                <div className="warox-contact-entry"><MapPin aria-hidden="true"/><strong className="warox-contact-label">ร้าน WAROX</strong></div>
+                <div className="warox-contact-entry"><Clock aria-hidden="true"/><strong className="warox-contact-label">เปิดทุกวัน 10.00–23.00 น.</strong></div>
+                <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><strong className="warox-contact-label">WarOx Board Games</strong></a>
               </div>
             </div>
           </section>
@@ -443,7 +443,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           {(
             [
               ['home', 'หน้าแรก', Home],
-              ['library', 'คลังเกม', BookOpen],
+              ['library', 'คลังเกม', LibraryBig],
               ['quiz', 'แนะนำเกม', Compass],
             ] as const
           ).map(([p, label, Icon]) => {
