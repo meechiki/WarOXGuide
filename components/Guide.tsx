@@ -1,8 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react';
 import {
   Menu,
+  BookOpen,
+  Star,
+  Users,
+  X,
   Compass,
   Castle,
   LibraryBig,
@@ -24,7 +28,8 @@ import {
   Sparkles,
   Tag,
 } from 'lucide-react';
-import GameCard, { type Game } from './GameCard';
+import type { Game } from './GameCard';
+import BookshelfCard from './BookshelfCard';
 import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
@@ -72,8 +77,21 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [type, setType] = useState('');
   const [duration, setDuration] = useState('');
   const [level, setLevel] = useState('');
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const libraryScroll = useRef<number | null>(null);
+  useEffect(() => {
+    if (page === 'library' && libraryScroll.current !== null) {
+      const y = libraryScroll.current; libraryScroll.current = null;
+      requestAnimationFrame(() => window.scrollTo({top: y, behavior: 'instant'}));
+    }
+  }, [page]);
+  useEffect(() => {
+    if (!showFilters) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setShowFilters(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [showFilters]);
 
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
@@ -115,7 +133,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   }
 
   function go(nextPage: 'home' | 'library' | 'quiz') {
+    libraryScroll.current = null;
     setPage(nextPage);
+    setShowFilters(false);
     setMenuOpen(false);
     updateUrl(undefined, nextPage);
     if (nextPage === 'quiz' || nextPage === 'library') clearFilters();
@@ -123,11 +143,21 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   }
 
   function openGame(game: Game) {
+    libraryScroll.current = page === 'library' ? window.scrollY : null;
+    setShowFilters(false);
     setId(game.id);
     setMenuOpen(false);
     setPage('detail');
     updateUrl(game.id);
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function returnToLibrary() {
+    setPage('library');
+    setMenuOpen(false);
+    setShowFilters(false);
+    updateUrl(undefined, 'library');
+    if (libraryScroll.current === null) window.scrollTo({top: 0, behavior: 'instant'});
   }
 
   const categoryCounts = useMemo(() => {
@@ -148,6 +178,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   );
 
   const search = normalizeSearch(query);
+  const playerSearch = query.trim().match(/^(\d+)\s*(?:คน|players?)$/i)?.[1];
   const hasActiveFilters = Boolean(query || num || type || duration || level);
 
   const filteredGames = useMemo(
@@ -157,19 +188,28 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           (!search ||
             normalizeSearch(game.name).includes(search) ||
             (game.thaiName && normalizeSearch(game.thaiName).includes(search)) ||
-            normalizeSearch(game.id).includes(search)) &&
+            normalizeSearch(game.id).includes(search) ||
+            normalizeSearch(categoryOf(game)).includes(search) ||
+            Boolean(playerSearch && game.lo <= Number(playerSearch) && game.hi >= Number(playerSearch))) &&
           (!num || (game.lo <= Number(num) && game.hi >= Number(num))) &&
           (!type || categoryOf(game) === type) &&
           (!duration || (game.minutes != null && game.minutes <= Number(duration))) &&
           (!level || game.level === level)
       ),
-    [visibleGames, search, num, type, duration, level]
+    [visibleGames, search, playerSearch, num, type, duration, level]
   );
 
   const selectedGame = visibleGames.find((g) => g.id === id);
 
   return (
-    <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : ""}`}>
+    <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : ""}`} style={page === 'library' ? ({
+      '--library-hero': `url("${BASE_PATH}/images/library-hero.webp")`,
+      '--library-plaque': `url("${BASE_PATH}/images/library-plaque.webp")`,
+      '--library-shelf': `url("${BASE_PATH}/images/library-shelf.webp")`,
+      '--library-left': `url("${BASE_PATH}/images/library-side-left.webp")`,
+      '--library-right': `url("${BASE_PATH}/images/library-side-right.webp")`,
+      '--library-dock-art': `url("${BASE_PATH}/images/library-dock.webp")`,
+    } as CSSProperties) : undefined}>
       {/* Subtle warm decorative background corner accents matching mockup */}
       <div
         aria-hidden="true"
@@ -205,200 +245,102 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           </section>
         )}
 
-        {/* PHASE 2: GAME LIBRARY */}
+        {/* Fantasy bookstore: real catalog records on reusable three-book shelves. */}
         {page === 'library' && (
-          <section className="fantasy-library">
-            <div className="fantasy-page-heading flex items-start gap-2.5 mb-3">
-              <span className="mt-0.5 p-2 rounded-xl bg-[#FFE4A3]/60 text-[#503520] shrink-0">
-                <Layers className="w-5 h-5" />
-              </span>
+          <section className="warox-library" aria-label="คลังเกม WAROX">
+            <div className="warox-library-title">
+              <BookOpen aria-hidden="true" />
               <div>
-                <h1 className="text-[22px] sm:text-[26px] font-extrabold text-[#503520] leading-tight">
-                  คลังเกมของร้าน WarOX
-                </h1>
-                <p className="text-[13px] text-[#79532E] mt-0.5">
-                  รวมบอร์ดเกมทั้งหมด {countsReady ? visibleGames.length : '…'} เกม
-                </p>
+                <h1>คลังเกมของร้าน WarOX</h1>
+                <p>✦ รวมบอร์ดเกมทั้งหมด {countsReady ? visibleGames.length : '…'} เกม ✦</p>
               </div>
             </div>
 
-            {/* Search & Filter Toggle */}
-            <div className="flex items-center gap-2 mb-3">
-              <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-[#8C6D4F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  aria-label="ค้นหาชื่อเกมภาษาไทยและอังกฤษ หรือรหัสเกม"
-                  placeholder="ค้นหาชื่อเกม (ไทย/อังกฤษ) หรือรหัส..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[#E5D8C8] text-[15px] text-[#503520] placeholder:text-[#9A8268] focus:outline-2 focus:outline-[#C49A50]"
-                />
+            <div className="warox-library-controls">
+              <div className="warox-library-search-row">
+                <label className="warox-library-search">
+                  <Search aria-hidden="true" />
+                  <input type="search" aria-label="ค้นหาชื่อเกม ประเภท จำนวนผู้เล่น หรือรหัสเกม"
+                    placeholder="ค้นหาชื่อเกม, ประเภท, จำนวนผู้เล่น..."
+                    value={query} onChange={e => setQuery(e.target.value)} />
+                </label>
+                <button type="button" className="warox-library-filter" aria-label="ตัวกรอง · เรียง"
+                  aria-expanded={showFilters} aria-controls="library-filters" onClick={() => setShowFilters(true)}>
+                  <SlidersHorizontal aria-hidden="true" />
+                  <span>ตัวกรอง · เรียง</span>
+                  {(num || duration || level || type || sortMode !== 'name') && <b className="warox-filter-dot" aria-hidden="true">!</b>}
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="ตัวกรองเพิ่มเติม"
-                aria-expanded={showFilters}
-                aria-controls="library-filters"
-                onClick={() => setShowFilters((prev) => !prev)}
-                className={`h-11 w-11 shrink-0 flex items-center justify-center rounded-xl border transition cursor-pointer ${
-                  showFilters || num || duration || level
-                    ? 'bg-[#503520] text-white border-[#503520]'
-                    : 'bg-white text-[#503520] border-[#E5D8C8] hover:bg-[#FAF6EE]'
-                }`}
-              >
-                <SlidersHorizontal className="w-5 h-5" />
-              </button>
-            </div>
-
-            <label className="flex items-center justify-end gap-2 mb-3 text-xs font-semibold text-[#79532E]">
-              เรียงตาม
-              <select aria-label="เรียงเกมตาม" value={sortMode} onChange={(e) => setSortMode(e.target.value as GameSortMode)} className="h-9 px-3 rounded-xl bg-white border border-[#E5D8C8] text-[#503520]">
-                <option value="name">ชื่อเกม A–Z / ก–ฮ</option>
-                <option value="code">รหัสเกม BG001–…</option>
-              </select>
-            </label>
-
-            {/* Horizontal Category Chips */}
-            <div
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-3"
-              role="group"
-              aria-label="ประเภทเกม"
-            >
-              {['', ...categories].map((category) => {
-                const isActive = type === category;
-                const count = category
-                  ? categoryCounts.get(category) ?? 0
-                  : visibleGames.length;
-                return (
-                  <button
-                    key={category || 'all'}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setType(category)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold border transition cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#503520] text-white border-[#503520] shadow-xs'
-                        : 'bg-[#FFF5E4] text-[#79532E] border-[#EAD8BC] hover:bg-[#FFE4A3]/50'
-                    }`}
-                  >
-                    {category && <CategoryIcon category={category} />}
-                    <span>
-                      {category || 'ทั้งหมด'} ({countsReady ? count : '…'})
-                    </span>
+              <div className="warox-category-scroll" role="group" aria-label="ประเภทเกม">
+                <button type="button" className="warox-category-plate" aria-pressed={!type && !num} onClick={() => {setType(''); setNum('');}}>
+                  <Star aria-hidden="true"/><span>ทั้งหมด</span><small>({countsReady ? visibleGames.length : '…'})</small>
+                </button>
+                {['ปาร์ตี้', 'กลยุทธ์', categoryCounts.has('ครอบครัว') ? 'ครอบครัว' : 'ร่วมมือ'].map(category => (
+                  <button type="button" key={category} className="warox-category-plate" aria-pressed={type === category} onClick={() => {setType(type === category ? '' : category);setNum('');}}>
+                    <CategoryIcon category={category}/><span>{category}</span><small>({countsReady ? categoryCounts.get(category) ?? 0 : '…'})</small>
                   </button>
-                );
-              })}
-            </div>
-
-            {/* Collapsible Filter Panel */}
-            {showFilters && (
-              <div
-                id="library-filters"
-                className="bg-white rounded-2xl border border-[#E5D8C8] p-3 mb-3 shadow-xs grid grid-cols-2 sm:grid-cols-4 gap-2"
-              >
-                <select
-                  aria-label="จำนวนผู้เล่น"
-                  value={num}
-                  onChange={(e) => setNum(e.target.value)}
-                  className="h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                >
-                  <option value="">จำนวนผู้เล่น</option>
-                  {PLAYER_COUNTS.map((count) => (
-                    <option key={count} value={count}>
-                      {count} คน
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="ประเภทเกม"
-                  value={type}
-                  onChange={(e) => setType(e.target.value)}
-                  className="h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                >
-                  <option value="">ทุกประเภท</option>
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="ระยะเวลาเล่น"
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                  className="h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                >
-                  <option value="">ระยะเวลาเล่น</option>
-                  {DURATIONS.map((minutes) => (
-                    <option key={minutes} value={minutes}>
-                      ไม่เกิน {minutes} นาที
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="ระดับความยาก"
-                  value={level}
-                  onChange={(e) => setLevel(e.target.value)}
-                  className="h-10 px-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-[13px] text-[#503520]"
-                >
-                  <option value="">ระดับความยาก</option>
-                  {LEVELS.map((lv) => (
-                    <option key={lv} value={lv}>
-                      {lv}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* Status & Clear Filters */}
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <small role="status" className="text-[13px] font-medium text-[#79532E]">
-                พบ {countsReady ? filteredGames.length : '…'} เกม
-              </small>
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#503520] bg-[#FFE4A3]/60 hover:bg-[#FFE4A3] px-3 py-1.5 rounded-lg transition cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  ล้างตัวกรอง
+                ))}
+                <button type="button" className="warox-category-plate" aria-pressed={num === '2'} onClick={() => {setNum(num === '2' ? '' : '2');setType('');}}>
+                  <Users aria-hidden="true"/><span>2 คน</span><small>({countsReady ? visibleGames.filter(g => g.lo <= 2 && g.hi >= 2).length : '…'})</small>
                 </button>
-              )}
+                <button type="button" className="warox-category-plate" onClick={() => setShowFilters(true)} aria-label="หมวดหมู่เพิ่มเติม">
+                  <LayoutGrid aria-hidden="true"/><span>หมวดหมู่</span><small>เพิ่มเติม ▾</small>
+                </button>
+              </div>
             </div>
 
-            {/* 2-column Mobile Grid */}
-            <div className="fantasy-library-grid grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {filteredGames.map((g) => (
-                <GameCard key={g.id} game={g} onOpen={() => openGame(g)} />
+            {hasActiveFilters && <div className="warox-library-results">
+              <span role="status">พบ {countsReady ? filteredGames.length : '…'} เกม</span>
+              <button type="button" onClick={clearFilters}><RotateCcw aria-hidden="true"/> ล้างตัวกรอง</button>
+            </div>}
+            <div className="warox-bookshelves" aria-label="ชั้นวางบอร์ดเกม">
+              {Array.from({length: Math.ceil(filteredGames.length / 3)}, (_, index) => (
+                <div className="warox-shelf-row" key={index}>
+                  {filteredGames.slice(index * 3, index * 3 + 3).map(g => (
+                    <BookshelfCard key={g.id} game={g} onOpen={() => openGame(g)}/>
+                  ))}
+                </div>
               ))}
+              {!filteredGames.length && <div className="warox-shelf-empty">
+                <BookOpen aria-hidden="true"/>
+                <strong>{catalogStatus === 'loading' ? 'กำลังเปิดคลังเกม…' : 'ไม่พบเกมที่ตรงกับเงื่อนไข'}</strong>
+                {catalogStatus !== 'loading' && <button type="button" onClick={clearFilters}>ล้างตัวกรองทั้งหมด</button>}
+              </div>}
             </div>
 
-            {!filteredGames.length && (
-              <div className="mt-6 text-center bg-white rounded-2xl border border-[#EFE6D8] p-6">
-                <p className="text-[15px] font-semibold text-[#503520] mb-1">
-                  ไม่พบเกมที่ตรงกับเงื่อนไข
-                </p>
-                <p className="text-[13px] text-[#79532E] mb-3">
-                  ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองเพื่อดูเกมทั้งหมด
-                </p>
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#503520] text-white text-sm font-semibold cursor-pointer"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  ล้างตัวกรองทั้งหมด
-                </button>
-              </div>
-            )}
+            {showFilters && <div className="warox-filter-layer">
+              <button type="button" className="warox-filter-backdrop" aria-label="ปิดตัวกรอง" onClick={() => setShowFilters(false)}/>
+              <section id="library-filters" className="warox-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="warox-filter-heading">
+                <div className="warox-filter-heading">
+                  <h2 id="warox-filter-heading"><SlidersHorizontal aria-hidden="true"/> ตัวกรอง · เรียง</h2>
+                  <button type="button" aria-label="ปิดแผงตัวกรอง" onClick={() => setShowFilters(false)}><X aria-hidden="true"/></button>
+                </div>
+                <div className="warox-filter-fields">
+                  <label>จำนวนผู้เล่น<select aria-label="จำนวนผู้เล่น" value={num} onChange={e => setNum(e.target.value)}>
+                    <option value="">ทุกจำนวน</option>{PLAYER_COUNTS.map(count => <option key={count} value={count}>{count} คน</option>)}
+                  </select></label>
+                  <label>ประเภทเกม<select aria-label="ประเภทเกม" value={type} onChange={e => setType(e.target.value)}>
+                    <option value="">ทุกประเภท</option>{categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                  </select></label>
+                  <label>ระยะเวลาเล่น<select aria-label="ระยะเวลาเล่น" value={duration} onChange={e => setDuration(e.target.value)}>
+                    <option value="">ทุกระยะเวลา</option>{DURATIONS.map(minutes => <option key={minutes} value={minutes}>ไม่เกิน {minutes} นาที</option>)}
+                  </select></label>
+                  <label>ระดับความยาก<select aria-label="ระดับความยาก" value={level} onChange={e => setLevel(e.target.value)}>
+                    <option value="">ทุกระดับ</option>{LEVELS.map(lv => <option key={lv} value={lv}>{lv}</option>)}
+                  </select></label>
+                  <label className="warox-sort-field">เรียงตาม<select aria-label="เรียงเกมตาม" value={sortMode} onChange={e => setSortMode(e.target.value as GameSortMode)}>
+                    <option value="name">ชื่อเกม A–Z / ก–ฮ</option><option value="code">รหัสเกม BG001–…</option>
+                  </select></label>
+                </div>
+                <div className="warox-filter-actions">
+                  <button type="button" onClick={() => {clearFilters();setSortMode('name');}}>ล้างทั้งหมด</button>
+                  <button type="button" onClick={() => setShowFilters(false)}>แสดง {countsReady ? filteredGames.length : '…'} เกม</button>
+                </div>
+              </section>
+            </div>}
           </section>
         )}
+
 
         {/* PHASE 4: GAME DETAIL */}
         {page === 'detail' &&
@@ -407,7 +349,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               key={selectedGame.id}
               game={selectedGame}
               requiredGame={visibleGames.find((game) => game.id === selectedGame.requiresGameId)}
-              onBack={() => go('library')}
+              onBack={returnToLibrary}
             />
           ) : (
             <div className="bg-white rounded-2xl border border-[#EFE6D8] p-6 text-center">
