@@ -9,8 +9,6 @@ import {
   Clock,
   MapPin,
   ChevronLeft,
-  ChevronRight,
-  Flame,
   Crown,
   Dices,
   Eye,
@@ -28,7 +26,6 @@ import {
 } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import GameDetail from './GameDetail';
-import FeaturedGameCard from './FeaturedGameCard';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
@@ -77,14 +74,10 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [level, setLevel] = useState('');
   const [showFilters, setShowFilters] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [featuredIndex, setFeaturedIndex] = useState(0);
 
   const visibleGames = useMemo(() => sortCatalog(games.filter(isListedGame), sortMode), [games, sortMode]);
   const countsReady = catalogStatus === 'ready' || catalogStatus === 'preview';
-  const featured = useMemo(() => {
-    const picks = [['catan', 'catan คาทาน'], ['avalon'], ['excalibur']].map(names => visibleGames.find(g => names.includes(g.name.trim().toLowerCase())) ?? visibleGames.find(g => g.name.toLowerCase().startsWith(names[0] + ' '))).filter((g): g is Game => Boolean(g));
-    return [...picks, ...visibleGames.filter(g => !picks.some(p => p.id === g.id))].slice(0, 10);
-  }, [visibleGames]);
+
 
   useEffect(() => {
     const syncRoute = () => {
@@ -174,8 +167,6 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   );
 
   const selectedGame = visibleGames.find((g) => g.id === id);
-  const masterArt = `url("${BASE_PATH}/images/warox-master.webp")`;
-  const featuredStart = Math.min(featuredIndex, Math.max(0, Math.floor((featured.length - 1) / 2) * 2));
 
   return (
     <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : ""}`}>
@@ -189,36 +180,27 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         id="app"
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
-        <header className="fantasy-header" style={page === "home" ? {backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`} : undefined}>
+        <header className="fantasy-header">
           <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="fantasy-banner"><Castle size={25}/></button>
           <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
           {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
         </header>
         {page === 'home' && (
-          <section className="fantasy-home warox-reference">
-            <div className="fantasy-hero">
-              <div className="fantasy-hero-art" style={{backgroundImage: `url("${BASE_PATH}/images/warox-master.webp")`}} role="img" aria-label="แมวพ่อมด WAROX กับลูกเต๋าและบอร์ดเกมในร้านแฟนตาซี"/>
-              <div className="fantasy-hero-cleanup" style={{backgroundImage: masterArt}} aria-hidden="true"/>
+          <section className="warox-home-screen" aria-label="หน้าแรก WAROX">
+            <div className="warox-home-hero">
+              <img src={`${BASE_PATH}/images/home-hero.webp`} alt="" fetchPriority="high" draggable={false}/>
               <div className="sr-only"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><p>BOARD GAME GUIDE รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
-            <div className="fantasy-popular-heading">
-              <h2><span className="fantasy-fire"><Flame aria-hidden="true"/></span>เกมยอดนิยม</h2>
-              <button type="button" className="fantasy-see-all" onClick={() => go('library')}>ดูทั้งหมด <ChevronRight aria-hidden="true"/></button>
-            </div>
-            <div className="fantasy-carousel" aria-label="เกมยอดนิยม">
-              <button type="button" className="fantasy-carousel-arrow" aria-label="เกมก่อนหน้า" disabled={featuredStart === 0} onClick={() => setFeaturedIndex(Math.max(0,featuredStart-2))}><ChevronLeft aria-hidden="true"/></button>
-              <div className="fantasy-carousel-grid" aria-live="polite">
-                {featured.slice(featuredStart,featuredStart+2).map((game,i) => <FeaturedGameCard key={game.id} game={game} rank={featuredStart+i+1} onOpen={() => openGame(game)} />)}
-              </div>
-              <button type="button" className="fantasy-carousel-arrow" aria-label="เกมถัดไป" disabled={featuredStart+2 >= featured.length} onClick={() => setFeaturedIndex(featuredStart+2)}><ChevronRight aria-hidden="true"/></button>
-            </div>
-            <section className="reference-about" style={{backgroundImage: masterArt}} aria-label="เกี่ยวกับร้าน WAROX">
-              <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่ พร้อมเกมหลากหลายให้เลือก</p><p>{countsReady ? visibleGames.length : '…'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย เหมาะกับทุกกลุ่ม</p></div>
+            <section className="warox-home-about" aria-label="เกี่ยวกับร้าน WAROX">
+              <img src={`${BASE_PATH}/images/home-about.webp`} alt="" draggable={false}/>
+              <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><p>{countsReady ? visibleGames.length : 'กว่า 200'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย</p></div>
             </section>
-            <div className="warox-store-contact">
-              <div className="warox-contact-entry"><MapPin aria-hidden="true"/><span><strong>ร้าน WAROX</strong></span></div>
-              <div className="warox-contact-entry"><Clock aria-hidden="true"/><span><strong>เปิดให้บริการ</strong><span>ทุกวัน 10.00–23.00 น.</span></span></div>
-              <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><span><strong>ติดตาม / สอบถาม</strong><span>WarOx Board Games</span></span></a>
+            <div className="warox-home-contact-wrap">
+              <div className="warox-store-contact">
+                <div className="warox-contact-entry"><MapPin aria-hidden="true"/><span><strong>ร้าน WAROX</strong></span></div>
+                <div className="warox-contact-entry"><Clock aria-hidden="true"/><span><strong>เปิดทุกวัน</strong><span>10.00–23.00 น.</span></span></div>
+                <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><span><strong>WarOx Board Games</strong></span></a>
+              </div>
             </div>
           </section>
         )}
