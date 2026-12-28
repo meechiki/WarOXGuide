@@ -25,7 +25,7 @@ export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: ()
   return (
     <button type="button" className="warox-shelf-book" onClick={onOpen}
       aria-label={`${displayName}${showThaiName ? ' ' + thaiName : ''}, ${players ? players + ' คน' : 'ไม่ระบุผู้เล่น'}, ${duration}, ความยาก ${level}`}
-      title={game.name} data-game-id={game.id}>
+      data-game-id={game.id}>
       <div className="warox-shelf-cover">
         {src && failed !== src ? (
           <img src={src} alt={`ปก ${game.name}`} loading="lazy" decoding="async" data-wide={unusualRatio === src} onLoad={event => { const img = event.currentTarget; const ratio = img.naturalWidth / img.naturalHeight; if (ratio > 1.5 || ratio < .66) setUnusualRatio(src); }} onError={() => setFailed(src)} />

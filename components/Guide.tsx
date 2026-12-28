@@ -201,18 +201,20 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   );
 
   const selectedGame = visibleGames.find((g) => g.id === id);
+  const relatedGames = useMemo(() => {
+    if (!selectedGame) return [];
+    const tags = new Set([selectedGame.type, ...(selectedGame.tags || [])].filter(Boolean));
+    return visibleGames.filter(g => g.id !== selectedGame.id && !g.requiresGameId)
+      .map(g => ({g, relevance: [...new Set([g.type, ...(g.tags || [])].filter(Boolean))].filter(t => tags.has(t)).length}))
+      .filter(x => x.relevance > 0).sort((a,b) => b.relevance - a.relevance).slice(0,3).map(x => x.g);
+  }, [selectedGame, visibleGames]);
 
   return (
-    <div className={`warox-fantasy warox-cozy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : ""}`} style={page === 'library' ? ({
-      '--library-hero': `url("${BASE_PATH}/images/library-hero.webp")`,
-      '--library-plaque': `url("${BASE_PATH}/images/library-plaque.webp")`,
-      '--library-shelf': `url("${BASE_PATH}/images/library-shelf.webp")`,
-      '--library-left': `url("${BASE_PATH}/images/library-side-left.webp")`,
-      '--library-right': `url("${BASE_PATH}/images/library-side-right.webp")`,
-      '--library-title-left': `url("${BASE_PATH}/images/library-title-left.webp")`,
-      '--library-title-right': `url("${BASE_PATH}/images/library-title-right.webp")`,
-      '--library-wood': `url("${BASE_PATH}/images/library-wood.webp")`,
-    } as CSSProperties) : undefined}>
+    <div className={`warox-fantasy warox-cozy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : page === "quiz" ? "warox-finder-view" : "warox-detail-view"}`} style={{
+      '--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`,
+      '--library-art': `url("${BASE_PATH}/images/warox-library-approved.webp")`,
+      '--finder-art': `url("${BASE_PATH}/images/warox-finder-approved.webp")`,
+    } as CSSProperties}>
       {/* Subtle warm decorative background corner accents matching mockup */}
       <div
         aria-hidden="true"
@@ -224,7 +226,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
         <header className="fantasy-header">
-          <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="fantasy-banner"><Castle size={25}/></button>
+          <button type="button" aria-label={page === 'detail' ? 'กลับคลังเกม' : 'หน้าแรก'} onClick={() => page === 'detail' ? returnToLibrary() : go('home')} className="fantasy-banner">{page === 'detail' ? <ChevronLeft size={28}/> : <Castle size={25}/>}</button>
           <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
           {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
         </header>
@@ -263,10 +265,10 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           <section className="warox-library" aria-label="คลังเกม WAROX">
             <div className="warox-library-title-row">
             <div className="warox-library-title">
-              <BookOpen aria-hidden="true" />
+              <span className="library-mascot-art" aria-hidden="true"/>
               <div>
-                <h1>คลังเกมของร้าน WarOX</h1>
-                <p>✦ รวมบอร์ดเกมทั้งหมด {countsReady ? visibleGames.length : '…'} เกม ✦</p>
+                <h1>คลังเกมของร้าน WAROX</h1>
+                <p>✦ รวมบอร์ดเกมทั้งหมด <strong>{countsReady ? visibleGames.length : '…'}</strong> เกม ✦</p>
               </div>
             </div>
             </div>
@@ -309,13 +311,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               <button type="button" onClick={clearFilters}><RotateCcw aria-hidden="true"/> ล้างตัวกรอง</button>
             </div>}
             <div className="warox-bookshelves" aria-label="ชั้นวางบอร์ดเกม">
-              {Array.from({length: Math.ceil(filteredGames.length / 2)}, (_, index) => (
-                <div className="warox-shelf-row" key={index}>
-                  {filteredGames.slice(index * 2, index * 2 + 2).map(g => (
-                    <BookshelfCard key={g.id} game={g} onOpen={() => openGame(g)}/>
-                  ))}
-                </div>
-              ))}
+              {filteredGames.map(g => <BookshelfCard key={g.id} game={g} onOpen={() => openGame(g)}/>)}
               {!filteredGames.length && <div className="warox-shelf-empty">
                 <BookOpen aria-hidden="true"/>
                 <strong>{catalogStatus === 'loading' ? 'กำลังเปิดคลังเกม…' : 'ไม่พบเกมที่ตรงกับเงื่อนไข'}</strong>
@@ -365,6 +361,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               game={selectedGame}
               requiredGame={visibleGames.find((game) => game.id === selectedGame.requiresGameId)}
               onBack={returnToLibrary}
+              relatedGames={relatedGames}
+              onRelatedOpen={openGame}
             />
           ) : (
             <div className="bg-white rounded-2xl border border-[#EFE6D8] p-6 text-center">
@@ -391,7 +389,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
       </main>
 
       {/* Fixed 3-item Bottom Navigation */}
-      <nav
+      {page !== 'detail' && <nav
         id="nav"
         aria-label="เมนูหลัก"
         className="fantasy-nav warox-dock"
@@ -404,7 +402,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               ['quiz', 'แนะนำเกม', Compass],
             ] as const
           ).map(([p, label, Icon]) => {
-            const active = page === p || (page === 'detail' && p === 'library');
+            const active = page === p;
             return (
               <button
                 key={p}
@@ -423,7 +421,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             );
           })}
         </div>
-      </nav>
+      </nav>}
     </div>
   );
 }
