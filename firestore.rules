@@ -31,6 +31,27 @@ service cloud.firestore {
    allow update: if staff() && id.matches('BG[0-9]+') && request.resource.data.id == id && request.resource.data.name is string && request.resource.data.lo is int && request.resource.data.hi is int && request.resource.data.lo >= 1 && request.resource.data.hi >= request.resource.data.lo && (!('deletedAt' in resource.data) || request.resource.data.deletedAt == resource.data.deletedAt || !('deletedAt' in request.resource.data) || request.resource.data.deletedAt == '');
    allow delete: if false;
   }
+  match /metadata/mediaUsage {
+   function valid() {
+    let d = request.resource.data;
+    return staff() && d.keys().hasAll(['coverBytes','bannerBytes','setupBytes','siteBytes','imageCount'])
+     && d.keys().hasOnly(['coverBytes','bannerBytes','setupBytes','siteBytes','imageCount'])
+     && d.coverBytes is int && d.coverBytes >= 0
+     && d.bannerBytes is int && d.bannerBytes >= 0
+     && d.setupBytes is int && d.setupBytes >= 0
+     && d.siteBytes is int && d.siteBytes >= 0
+     && d.imageCount is int && d.imageCount >= 0;
+   }
+   allow get: if staff();
+   allow list, delete: if false;
+   allow create: if valid();
+   allow update: if valid()
+     && request.resource.data.coverBytes >= resource.data.coverBytes
+     && request.resource.data.bannerBytes >= resource.data.bannerBytes
+     && request.resource.data.setupBytes >= resource.data.setupBytes
+     && request.resource.data.siteBytes >= resource.data.siteBytes
+     && request.resource.data.imageCount >= resource.data.imageCount;
+  }
   match /metadata/gameIds {
    allow read: if staff();
    allow create: if staff() && request.resource.data.lastId is int && request.resource.data.lastId > 204;
