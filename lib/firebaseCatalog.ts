@@ -1,18 +1,19 @@
 'use client';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, collection, onSnapshot, doc, runTransaction } from 'firebase/firestore';
+import { getFirestore, collection, onSnapshot, doc, runTransaction, getDoc, type Transaction } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useEffect, useState } from 'react';
 import { cleanLegacyGuide, duplicateCandidates, sortGames } from './gameCatalog';
 import { loadStaffGames, STAFF_STORAGE_KEY } from './waroxStore';
+import { MAX_IMAGE_DATA_LENGTH, prepareSmartImage, type ImageKind } from './prepareGameImage';
 import type { Game } from '../components/GameCard';
 export const staffUid = '87iEjFYtHnZlNAczcJvwqBYqWaF3';
 export function isProduction() { return typeof window !== 'undefined' && ['warox-guide.web.app', 'warox-guide.firebaseapp.com'].includes(location.hostname); }
 const app = getApps().length ? getApp() : initializeApp({ apiKey:'AIzaSyDzGbyCWfmJCvqxCxo50krrW-GQvB3fER4', authDomain:'warox-guide.firebaseapp.com', projectId:'warox-guide', storageBucket:'warox-guide.firebasestorage.app', appId:'1:1082608590385:web:0dab31fa3ecf5558f47f10' });
 export const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
+
 export function useCatalog(baseline: Game[]) {
  const [games, setGames] = useState(() => sortGames(baseline));
  const [status, setStatus] = useState<'loading'|'ready'|'error'|'preview'>('loading');
@@ -37,14 +38,19 @@ export function useCatalog(baseline: Game[]) {
  }, [baseline]);
  return { games, status };
 }
-export async function writeChanges(previous: Game[], next: Game[]) {
+export async function writeChanges(previous: Game[], next: Game[], migrateMediaFor?: string) {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
  const old = new Map(previous.map(g => [g.id,g]));
  const changed = next.filter(g => JSON.stringify(g) !== JSON.stringify(old.get(g.id)));
+ if (changed.length === 0 && migrateMediaFor) {
+  const candidate = next.find(g=>g.id===migrateMediaFor);
+  if (candidate) changed.push(candidate);
+ }
  if (changed.length !== 1) throw Error('Only one game can be edited at a time');
  const g = changed[0];
  if (!/^BG\d+$/.test(g.id) || !g.name.trim() || !Number.isInteger(g.lo) || !Number.isInteger(g.hi) || g.lo < 1 || g.hi < g.lo) throw Error('Invalid game data');
  if (duplicateCandidates(next.filter(x => x.id !== g.id),g).length) throw Error('ชื่อเกมซ้ำในรุ่นและภาคเดียวกัน');
+ const mediaPrepared = migrateMediaFor === g.id ? prepareGameMedia(g) : {next:g,images:[]};
  await runTransaction(db, async tx => {
   const ref = doc(db,'games',g.id);
   const snap = await tx.get(ref);
@@ -56,7 +62,8 @@ export async function writeChanges(previous: Game[], next: Game[]) {
    const normalized = cleanLegacyGuide(current,new Set(previous.filter(x => /^BG(?:0\d\d|1\d\d|20[0-4])$/.test(x.id)).map(x => x.id)));
    if (Object.keys({...normalized,...before}).some(k => JSON.stringify((normalized as Record<string,unknown>)[k]) !== JSON.stringify((before as Record<string,unknown>)[k]))) throw Error('Game changed; reload and retry');
   } else if (before && !before.id.startsWith('BG')) throw Error('Invalid game');
-  const prepared = { ...g, guideRevision: g.guideRevision || 1 };
+  writeImageDocs(tx,mediaPrepared.images);
+  const prepared = { ...mediaPrepared.next, guideRevision: g.guideRevision || 1 };
   tx.set(ref,JSON.parse(JSON.stringify(prepared)));
  });
 }
@@ -67,29 +74,109 @@ export async function createGame(candidate: Game, catalog: Game[]) {
  if (matches.length) throw Error(`อาจซ้ำกับ ${matches.map(g=>g.name).join(', ')}`);
  const maxId = Math.max(204,...catalog.map(g => Number(/^BG(\d+)$/.exec(g.id)?.[1] || 0)));
  return runTransaction(db, async tx => {
-  // Read each candidate ID before writing. A concurrent create retries this
-  // transaction and advances to the next ID; soft-deleted IDs stay reserved.
-  let number = maxId + 1;
-  let id = '';
+  let number=maxId+1;
+  let id='';
   let gameRef;
-  for (;;) {
-   id = `BG${String(number).padStart(3,'0')}`;
-   gameRef = doc(db,'games',id);
-   if (!(await tx.get(gameRef)).exists()) break;
+  for(;;){
+   id=`BG${String(number).padStart(3,'0')}`;
+   gameRef=doc(db,'games',id);
+   if(!(await tx.get(gameRef)).exists())break;
    number++;
   }
-  tx.set(gameRef,JSON.parse(JSON.stringify({...candidate,id,reviewed:false,guideRevision:1})));
+  const prepared=prepareGameMedia({...candidate,id});
+  writeImageDocs(tx,prepared.images);
+  tx.set(gameRef,JSON.parse(JSON.stringify({...prepared.next,id,reviewed:false,guideRevision:1})));
   return id;
  });
 }
-export async function uploadGameFile(id: string, file: File, kind: 'cover'|'setup'|'video') {
+
+export async function uploadGameFile(id: string, file: Blob, kind: 'cover'|'banner'|'setup'|'video') {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
+ if (!/^BG\d+$/.test(id)) throw Error('รหัสเกมไม่ถูกต้อง');
  const image = kind !== 'video';
  if (!(image ? ['image/jpeg','image/png','image/webp'] : ['video/mp4','video/webm']).includes(file.type)) throw Error('ประเภทไฟล์ไม่รองรับ');
  if (file.size > (image ? 8 : 50) * 1024 * 1024) throw Error('ไฟล์ใหญ่เกินกำหนด');
  const ext: Record<string,string> = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4','video/webm':'webm'};
  const path = `games/${id}/${kind}/${crypto.randomUUID()}.${ext[file.type]}`;
- const target = ref(storage,path);
+ const target = ref(getStorage(app),path);
  await uploadBytes(target,file,{contentType:file.type});
  return getDownloadURL(target);
+}
+
+// Immutable image documents are stored separately from the catalogue on Spark.
+// These opaque references are resolved lazily and can later be replaced by Storage URLs.
+export const IMAGE_REF_PREFIX='warox-image:';
+const IMAGE_ID=/^(BG[0-9]+-(cover|banner|setup)|site-[A-Za-z]+)-[a-f0-9-]{36}$/;
+type ImageWrite={id:string;data:string};
+export function isImageReference(value?:string){return Boolean(value?.startsWith(IMAGE_REF_PREFIX));}
+function stageImage(value:string,owner:string,images:ImageWrite[]) {
+ if(!value.startsWith('data:'))return value;
+ if(!/^data:image\/(jpeg|png|webp);base64,/.test(value) || value.length>MAX_IMAGE_DATA_LENGTH)throw Error('รูปใหญ่เกินกำหนด กรุณาเลือกภาพใหม่');
+ const id=`${owner}-${crypto.randomUUID()}`;
+ images.push({id,data:value});
+ return IMAGE_REF_PREFIX+id;
+}
+function writeImageDocs(tx:Transaction,images:ImageWrite[]){
+ // Firestore's transaction request is limited. Leave room for metadata/indexes.
+ if(images.reduce((sum,img)=>sum+img.data.length,0)>5_000_000)throw Error('รูปทั้งหมดใหญ่เกินกำหนด กรุณาแบ่งการบันทึกเป็นรอบ');
+ for(const image of images)tx.set(doc(db,'imageAssets',image.id),{data:image.data});
+}
+function prepareGameMedia(game:Game) {
+ const next={...game};
+ const images:ImageWrite[]=[];
+ if(next.cover)next.cover=stageImage(next.cover,`${game.id}-cover`,images);
+ if(next.banner)next.banner=stageImage(next.banner,`${game.id}-banner`,images);
+ if(next.setupImages)next.setupImages=next.setupImages.map(url=>stageImage(url,`${game.id}-setup`,images));
+ if(new TextEncoder().encode(JSON.stringify(next)).length>800_000)throw Error('ข้อมูลเกมใหญ่เกินกำหนด');
+ return {next,images};
+}
+// Bounded per-page cache avoids repeated Firestore reads and unbounded memory.
+const imageCache=new Map<string,Promise<string>>();
+export function getImageSource(value:string):Promise<string> {
+ if(!isImageReference(value))return Promise.resolve(value.startsWith('/images/')?(process.env.NEXT_PUBLIC_BASE_PATH||'')+value:value);
+ const id=value.slice(IMAGE_REF_PREFIX.length);
+ if(!isProduction() || !IMAGE_ID.test(id))return Promise.reject(Error('ไม่พบรูป'));
+ const cached=imageCache.get(id);
+ if(cached){imageCache.delete(id);imageCache.set(id,cached);return cached;}
+ const pending=getDoc(doc(db,'imageAssets',id)).then(snap=>{
+  const data=snap.data()?.data;
+  if(typeof data!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(data)||data.length>MAX_IMAGE_DATA_LENGTH)throw Error('ไม่พบรูป');
+  return data;
+ }).catch(error=>{imageCache.delete(id);throw error;});
+ imageCache.set(id,pending);
+ while(imageCache.size>60){const first=imageCache.keys().next().value;if(first)imageCache.delete(first);else break;}
+ return pending;
+}
+export function subscribeSiteConfig(onValue:(value:Record<string,unknown>|null, revision:number)=>void, onError:(error:Error)=>void) {
+ return onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
+  if (snap.metadata.fromCache) return;
+  const value=snap.data();
+  onValue(value?.banners??null,value?.revision??0);
+ },onError);
+}
+export async function publishSiteConfig(banners:Record<string,unknown>,expectedRevision:number) {
+ if(!isProduction()||auth.currentUser?.uid!==staffUid)throw Error('ไม่มีสิทธิ์เผยแพร่');
+ const next={...banners};
+ const images:ImageWrite[]=[];
+ const keys=['homeHero','libraryBanner','finderBanner','homeIconSearch','homeIconLibrary','homeIconQuiz','homeIconAbout','homeStoreArt','finderQuickArt','finderQuizArt','finderRandomArt'];
+ for(const key of keys){
+  const value=next[key];
+  if(typeof value!=='string'||!value.startsWith('data:'))continue;
+  let data=value;
+  if(!/^data:image\/(jpeg|png|webp);base64,/.test(data))throw Error('ไฟล์รูปแบบเดิมไม่รองรับ');
+  if(data.length>MAX_IMAGE_DATA_LENGTH){
+   const kind:ImageKind=key==='homeHero'?'homeHero':key.endsWith('Banner')?'pageBanner':key.startsWith('homeIcon')?'icon':'art';
+   data=await prepareSmartImage(await(await fetch(data)).blob(),kind);
+  }
+  next[key]=stageImage(data,`site-${key}`,images);
+ }
+ if(new TextEncoder().encode(JSON.stringify(next)).length>100_000)throw Error('ข้อมูลการตั้งค่าใหญ่เกินกำหนด');
+ await runTransaction(db,async tx=>{
+  const target=doc(db,'siteConfig','banners');
+  const current=await tx.get(target);
+  if((current.data()?.revision??0)!==expectedRevision)throw Error('มีการแก้ไขจากเครื่องอื่น กรุณาโหลดค่าล่าสุดก่อนเผยแพร่');
+  writeImageDocs(tx,images);
+  tx.set(target,{banners:next,revision:expectedRevision+1});
+ });
+ return next;
 }
