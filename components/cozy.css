@@ -566,3 +566,75 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 .warox-cozy .fantasy-detail>section:not(.detail-banner)>p{font-size:clamp(13px,calc(3.2 * var(--cozy-unit)),16px)!important;line-height:1.65!important}
 .warox-fantasy.warox-cozy.warox-detail-view #app{padding-bottom:24px!important}
 @media(max-width:350px){.warox-cozy .warox-shelf-meta{grid-template-columns:1fr!important}.warox-cozy .warox-shelf-name{font-size:13px!important}}
+
+/* Detail header wood badge matching approved Splendor reference */
+.detail-header-brand{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:5px 16px;border-radius:999px;
+ background:linear-gradient(180deg,#8b542b,#5a3319);
+ border:1.5px solid #d9ab5d;
+ box-shadow:0 2px 5px #4b281430,inset 0 1px 0 #b87e45;
+ color:#fff5db;line-height:1.08;text-align:center;
+}
+.detail-header-brand strong{font-size:clamp(13px,calc(3.4 * var(--cozy-unit,4px)),16px);font-weight:900;letter-spacing:.04em}
+.detail-header-brand span{font-size:clamp(7.5px,calc(1.8 * var(--cozy-unit,4px)),9px);font-weight:700;letter-spacing:.1em;color:#f7dfa2}
+.warox-cozy .detail-stat strong{width:100%;max-width:96%;min-height:28px;display:grid;place-items:center;border:1px solid #ecd8aa}
+
+/* Library card: subtle vertical divider between players and duration, reference difficulty tones */
+.warox-cozy .warox-shelf-meta{position:relative}
+.warox-cozy .warox-shelf-meta>span:nth-child(2){border-left:1px solid #dfd0b8;padding-left:6px}
+.warox-cozy .warox-shelf-difficulty[data-tone=easy]{background:#e1f2d5!important;color:#2f6b24!important;border:1px solid #c4dfaf}
+.warox-cozy .warox-shelf-difficulty[data-tone=medium]{background:#fdf0c4!important;color:#8a5d0c!important;border:1px solid #edd48b}
+.warox-cozy .warox-shelf-difficulty[data-tone=hard]{background:#fae0d8!important;color:#a03324!important;border:1px solid #ecc0b3}
+.warox-cozy .warox-shelf-difficulty[data-tone=unknown]{background:#efe6d7!important;color:#715c49!important;border:1px solid #ded0b8}
+
+/* SmartFinder subviews: cohesive Cozy Fantasy theme (no logic changes) */
+.cozy-finder-back{
+ display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;
+ border-radius:999px;border:1.5px solid #d5bd97;background:#fffaf0;color:#54321c;
+ font-size:14px;font-weight:750;box-shadow:0 2px 4px #6b43221a;cursor:pointer;
+}
+.cozy-finder-back:hover{background:#fff1cf}
+.cozy-finder-card{
+ background:#fffaf1;border:1.5px solid #e2cfa9;border-radius:20px;padding:16px;
+ box-shadow:0 3px 8px #7a4e261a,inset 0 0 0 2px #fffdf8;color:#472916;
+}
+.cozy-finder-plaque{
+ display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;
+ padding:7px 14px;border-radius:12px;
+ background:linear-gradient(#9f6232,#6e3e1d);border:1px solid #c89352;
+ color:#fff5d6;font-size:clamp(16px,calc(4.1 * var(--cozy-unit,4px)),21px);font-weight:850;
+ line-height:1.25;box-shadow:0 2px 4px #4d29112e;
+}
+.cozy-finder-plaque svg{color:#ffd368;flex:none}
+.cozy-finder-sublabel{
+ display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#623b20;margin-top:4px;
+}
+.cozy-finder-sublabel svg{color:#b67f36;flex:none}
+.cozy-finder-progress{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;
+ padding:5px;border-radius:999px;background:#f0e2c8;border:1px solid #dcc49a;
+}
+.cozy-finder-progress-step{height:9px;border-radius:999px;background:#e2d1b2;transition:background .2s}
+.cozy-finder-progress-step.is-active{background:linear-gradient(90deg,#f7cf60,#d89b2d);box-shadow:0 1px 2px #7c511533}
+.warox-cozy .finder-choice{
+ background:#fffaf0;border:1.5px solid #dfcca9!important;color:#4a2d19;border-radius:13px!important;
+ box-shadow:0 2px 3px #7a4e2612;
+}
+.warox-cozy .finder-choice[aria-pressed=true]{
+ background:linear-gradient(#fff0a6,#f5cb66)!important;border-color:#c99235!important;color:#43240f!important;
+}
+.warox-cozy .finder-primary{
+ background:linear-gradient(#8e562c,#5e351a)!important;border:1.5px solid #c9944d!important;
+ color:#fff5d6!important;border-radius:14px!important;box-shadow:0 3px 0 #3f2210;
+}
+.cozy-finder-result{
+ background:#fffaf1;border:1.5px solid #e2cfa9;border-radius:18px;padding:12px;
+ box-shadow:0 2px 6px #7a4e2618;
+}
+.cozy-finder-result.finder-best{background:linear-gradient(135deg,#fff6d8,#fae9b8);border-color:#d8aa4f}
+.cozy-finder-rank{
+ display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;
+ background:#764624;color:#ffefb8;font-size:12px;font-weight:800;
+}
+@media(max-width:350px){.warox-cozy .warox-shelf-meta>span:nth-child(2){border-left:0;padding-left:0}}

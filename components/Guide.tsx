@@ -226,7 +226,13 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
         <header className="fantasy-header">
-          <button type="button" aria-label={page === 'detail' ? 'กลับคลังเกม' : 'หน้าแรก'} onClick={() => page === 'detail' ? returnToLibrary() : go('home')} className="fantasy-banner">{page === 'detail' ? <ChevronLeft size={28}/> : <Castle size={25}/>}</button>
+          <button type="button" aria-label={page === 'detail' ? 'กลับคลังเกม' : 'หน้าแรก'} onClick={() => page === 'detail' ? returnToLibrary() : go('home')} className="fantasy-banner">{page === 'detail' ? <ChevronLeft size={26}/> : <Castle size={25}/>}</button>
+          {page === 'detail' && (
+            <div className="detail-header-brand" aria-hidden="true">
+              <strong>WAROX</strong>
+              <span>BOARD GAME GUIDE</span>
+            </div>
+          )}
           <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
           {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
         </header>

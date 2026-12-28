@@ -11,7 +11,7 @@ const output = 'warox-responsive-results';
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const report = [];
-for (const [width, height] of [[360,780],[390,844],[430,932],[768,1024],[1920,1080]]) {
+for (const [width, height] of [[360,780],[390,844],[430,932],[768,1024],[1024,1366],[1920,1080]]) {
   const name = width + 'x' + height;
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   const checks = [];
