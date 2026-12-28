@@ -254,13 +254,13 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </section>
             <dialog ref={aboutDialog} className="home-about-dialog" aria-labelledby="home-about-title">
               <button type="button" className="home-about-close" aria-label="ปิดรายละเอียดร้าน" onClick={()=>aboutDialog.current?.close()}><X size={22}/></button>
-              <h2 id="home-about-title">เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><p><strong>เวลาเปิดร้าน:</strong> ทุกวัน 10.00–23.00 น.</p><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer">ดู WarOx Board Games บน Facebook ↗</a>
+              <h2 id="home-about-title">เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><p><strong>เวลาเปิดร้าน:</strong> ทุกวัน 10.00–23.00 น.</p><div className="space-y-2"><a href="https://maps.app.goo.gl/UeDN9QV6sC1d58KeA" target="_blank" rel="noopener noreferrer">เปิดแผนที่ร้าน WAROX ↗</a><a href="https://web.facebook.com/profile.php?id=61556113996659" target="_blank" rel="noopener noreferrer">ดู WarOx Board Games บน Facebook ↗</a></div>
             </dialog>
             <div className="warox-home-contact-wrap">
               <div className="warox-store-contact">
-                <div className="warox-contact-entry"><MapPin aria-hidden="true"/><strong className="warox-contact-label">ร้าน WAROX</strong></div>
+                <a className="warox-contact-entry" aria-label="เปิดแผนที่ร้าน WAROX บน Google Maps" href="https://maps.app.goo.gl/UeDN9QV6sC1d58KeA" target="_blank" rel="noopener noreferrer"><MapPin aria-hidden="true"/><strong className="warox-contact-label">ร้าน WAROX</strong></a>
                 <div className="warox-contact-entry"><Clock aria-hidden="true"/><strong className="warox-contact-label">เปิดทุกวัน 10.00–23.00 น.</strong></div>
-                <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><strong className="warox-contact-label">WarOx Board Games</strong></a>
+                <a className="warox-contact-entry" aria-label="ติดตามหรือสอบถาม WarOx Board Games บน Facebook" href="https://web.facebook.com/profile.php?id=61556113996659" target="_blank" rel="noopener noreferrer"><span className="warox-contact-facebook" aria-hidden="true">f</span><strong className="warox-contact-label">WarOx Board Games</strong></a>
               </div>
             </div>
           </section>
