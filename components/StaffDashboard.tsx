@@ -55,6 +55,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [busy,setBusy]=useState(false);
+  const [mediaPending,setMediaPending]=useState(0);
   useEffect(() => {
     const productionHost = isProduction();
     setProduction(productionHost);
@@ -137,7 +138,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
   async function saveEdit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editing || !displayName.trim() || busy) return;
+    if (!editing || !displayName.trim() || busy || mediaPending > 0) return;
     const nameChanged = displayName.trim() !== combinedName(editing).trim();
     const pendingUrl = setupImageInput.trim();
     if (pendingUrl && !/^https:\/\//i.test(pendingUrl)) {
@@ -146,7 +147,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     }
     const withSetup = pendingUrl ? {...editing,setupImages:[...(editing.setupImages||[]).filter(Boolean),pendingUrl]} : editing;
     const game = nameChanged ? {...withSetup,name:displayName.trim(),thaiName:''} : withSetup;
-    if (new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
+    if (!production && new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
       setNotice('รูปประกอบในเกมนี้มากเกินขนาดฐานข้อมูล กรุณาลดจำนวนรูปหรือใช้ลิงก์รูป');
       return;
     }
@@ -160,7 +161,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           const id = await createGame(game,games);
           setNotice(`เพิ่มเกม ${id} แล้ว · QR Code สร้างอัตโนมัติ`);
         } else {
-          await writeChanges(games,games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g));
+          await writeChanges(games,games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g),editing.id);
           setNotice(`บันทึกข้อมูล ${editing.id} แล้ว`);
         }
         setEditing(null); setIsNew(false);
@@ -490,7 +491,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                 </h2>
                 <button
                   type="button"
-                  onClick={() => setEditing(null)}
+                  disabled={busy || mediaPending > 0} onClick={() => setEditing(null)}
                   className="p-1.5 rounded-lg hover:bg-[#FAF6EE] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
@@ -641,10 +642,10 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               {editTab === 'media' && (
                 <div className="space-y-4">
                   <div className="font-extrabold text-[#503520]">รูปภาพเกม</div>
-                  <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
+                  <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing(prev=>prev?{...prev,cover}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
 
                   <div className="rounded-xl border border-[#E8D8BC] bg-[#FFFAF1] p-3 space-y-2">
-                    <StaffMediaField id={editing.id} kind="banner" value={editing.banner||''} onChange={banner=>setEditing({...editing,banner})} onError={setNotice} disabled={isNew}/>
+                    <StaffMediaField id={editing.id} kind="banner" value={editing.banner||''} onChange={banner=>setEditing(prev=>prev?{...prev,banner}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                     <label className="flex items-center gap-2 font-semibold text-[#5A371D] cursor-pointer">
                       <input type="checkbox" checked={Boolean(editing.hideBannerTitle)} onChange={e=>setEditing({...editing,hideBannerTitle:e.target.checked})}/>
                       ซ่อนชื่อเกมบน Banner (ติ๊กเมื่อรูป Banner มีโลโก้ชื่อเกมในตัวแล้ว)
@@ -668,7 +669,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                         setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),value]}:prev);
                         setSetupImageInput('');
                       } else setSetupImageInput(value);
-                    }} onError={setNotice} disabled={isNew}/>
+                    }} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                     {setupImageInput.trim() && <button type="button" onClick={()=>{
                       const url=setupImageInput.trim();
                       if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
@@ -690,7 +691,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                     <textarea rows={4} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} placeholder="สรุปวิธีเล่นและเงื่อนไขการชนะ" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
                   </label>
 
-                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
+                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing(prev=>prev?{...prev,videoUrl}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                 </div>
               )}
 
@@ -741,14 +742,14 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             <div className="bg-white flex justify-end gap-2 px-4 py-3 border-t border-[#F3EBDC]">
               <button
                 type="button"
-                onClick={() => setEditing(null)}
+                disabled={busy || mediaPending > 0} onClick={() => setEditing(null)}
                 className="px-4 py-2 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-bold cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                disabled={busy} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                disabled={busy || mediaPending > 0} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 บันทึกข้อมูล
