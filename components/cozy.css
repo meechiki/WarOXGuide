@@ -639,22 +639,53 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 }
 @media(max-width:350px){.warox-cozy .warox-shelf-meta>span:nth-child(2){border-left:0;padding-left:0}}
 
-/* Library header & mascot fix: separate ox cleanly from castle home flag & title */
-.warox-fantasy.warox-cozy .warox-library-title-row{
- margin-top:4px!important;padding:2px 0 8px!important;
+/* Full-width illustrated library banner matching approved reference 1:1 */
+.warox-fantasy.warox-cozy.warox-library-view #app{
+ padding:0 12px var(--cozy-dock-space)!important;
 }
-.warox-fantasy.warox-cozy .warox-library-title{
- justify-content:center!important;align-items:center!important;gap:10px!important;
- width:100%!important;padding:0 4px!important;text-align:left!important;
+.warox-library-hero-banner{
+ position:relative;width:calc(100% + 24px);margin:0 -12px 6px;
+ aspect-ratio:414/148;overflow:visible;isolation:isolate;background:#fff6e9;
 }
-.warox-fantasy.warox-cozy .warox-library-title>div{flex:0 1 auto!important;min-width:0}
-.library-mascot-img{
- display:block;flex:0 0 clamp(60px,calc(15.5 * var(--cozy-unit,4px)),82px);
- width:clamp(60px,calc(15.5 * var(--cozy-unit,4px)),82px);height:auto;
- object-fit:contain;mix-blend-mode:multiply;pointer-events:none;user-select:none;
+.warox-library-hero-banner>img{
+ display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;
+}
+.library-hero-home-btn{
+ position:absolute;left:2%;top:2%;width:15%;height:56%;min-width:44px;min-height:44px;
+ background:transparent;border:0;border-radius:8px;cursor:pointer;z-index:3;
+}
+.library-hero-menu-btn{
+ position:absolute;right:2%;top:2%;width:16%;height:42%;min-width:44px;min-height:44px;
+ background:transparent;border:0;border-radius:50%;cursor:pointer;z-index:3;
+}
+.library-hero-menu-btn[aria-expanded="true"]{
+ box-shadow:0 0 0 2px #f7d779,0 0 10px 2px #e9b144;
+}
+.library-hero-home-btn:focus-visible,.library-hero-menu-btn:focus-visible{
+ outline:2px solid #c99235;outline-offset:2px;
+}
+.warox-library-hero-banner .fantasy-menu-panel{
+ top:44%;right:3%;z-index:10;
+}
+.library-hero-title-overlay{
+ position:absolute;left:39%;right:2%;top:40%;bottom:16%;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ text-align:center;pointer-events:none;z-index:2;
+}
+.library-hero-title-overlay h1{
+ margin:0;font-weight:900;color:#442818;white-space:nowrap;
+ font-size:clamp(14px,calc(4.05 * var(--cozy-unit,4px)),26px);line-height:1.18;letter-spacing:-.02em;
+}
+.library-hero-title-overlay p{
+ margin:2px 0 0;font-weight:800;color:#5a371d;white-space:nowrap;
+ font-size:clamp(9.5px,calc(2.55 * var(--cozy-unit,4px)),16px);line-height:1.25;
+}
+.library-hero-title-overlay p strong{
+ display:inline-block;background:linear-gradient(#ffeba8,#f7cf60);border:1px solid #d9a443;
+ color:#43240f;padding:0 5px;border-radius:5px;font-weight:900;margin:0 2px;
 }
 .warox-fantasy.warox-cozy .warox-library-controls{
- padding:4px 0 6px!important;
+ padding:2px 0 8px!important;
 }
 .warox-fantasy.warox-cozy .warox-library-search-row{
  padding:0!important;
