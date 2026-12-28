@@ -51,9 +51,9 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
-  const catalog=useCatalog(baselineGames,true);
   const [production, setProduction] = useState<boolean | null>(null);
   const [authorized,setAuthorized]=useState(false);
+  const catalog=useCatalog(baselineGames,true,authorized);
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [busy,setBusy]=useState(false);
@@ -319,7 +319,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         <div className="bg-[#FFF4DF] border border-[#E6B35A] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#503520]">
           <ShieldAlert className="w-4 h-4 text-[#C49A50] shrink-0 mt-0.5" />
           <div>
-            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว':catalog.status==='error'?firebaseConnectionMessage(catalog.connectionError):'กำลังซิงก์ฐานข้อมูล…'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&catalog.status==='error'&&<a href="https://console.firebase.google.com/project/warox-guide/firestore/usage" target="_blank" rel="noopener noreferrer" className="underline ml-2 font-bold">ตรวจ Firebase Usage</a>} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
+            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว':catalog.status==='error'?firebaseConnectionMessage(catalog.connectionError):'กำลังซิงก์ฐานข้อมูล…'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&catalog.status==='error'&&<a href="https://console.firebase.google.com/project/warox-guide/firestore/usage" target="_blank" rel="noopener noreferrer" className="underline ml-2 font-bold">ตรวจ Firebase Usage</a>} {production&&<button type="button" onClick={catalog.refresh} disabled={catalog.status==='loading'||busy} className="underline ml-2 font-bold disabled:opacity-50">ซิงก์ใหม่</button>} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
           </div>
         </div>
 
@@ -781,3 +781,4 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     </div>
   );
 }
+
