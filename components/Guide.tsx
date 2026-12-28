@@ -33,7 +33,13 @@ import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
-import { DEFAULT_MENU_POSITION, getBannerTextConfig, useSiteBanners } from '../lib/themeAssets';
+import {
+  DEFAULT_MENU_POSITION,
+  type BannerTextBox,
+  getBannerTextBoxes,
+  textBoxStyle,
+  useSiteBanners,
+} from '../lib/themeAssets';
 import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -85,15 +91,53 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const siteBanners = useSiteBanners();
   const homeHeroSrc = siteBanners.homeHero || `${BASE_PATH}/images/home-hero-clean.webp`;
   const libraryBannerSrc = siteBanners.libraryBanner || `${BASE_PATH}/images/library-header-bg.webp`;
-  const libraryText = getBannerTextConfig(siteBanners, 'libraryBanner');
-  const finderText = getBannerTextConfig(siteBanners, 'finderBanner');
+  const homeBoxes = getBannerTextBoxes(siteBanners, 'homeHero');
+  const libraryBoxes = getBannerTextBoxes(siteBanners, 'libraryBanner');
+  const finderBoxes = getBannerTextBoxes(siteBanners, 'finderBanner');
   const menuPos = siteBanners.menuPosition || DEFAULT_MENU_POSITION;
-  const renderLibrarySubtitle = (text: string) => {
+  const renderDynamicCount = (text: string) => {
     const countText = countsReady ? String(visibleGames.length) : '…';
     if (!text.includes('{count}')) return text;
     const [before, ...rest] = text.split('{count}');
-    return <>{before}<strong>{countText}</strong>{rest.join(countText)}</>;
+    return <>{before}<strong style={{ display: 'inline-block', background: 'linear-gradient(#ffeba8,#f7cf60)', border: '1px solid #d9a443', color: '#43240f', padding: '0 5px', borderRadius: 5, fontWeight: 900, margin: '0 2px' }}>{countText}</strong>{rest.join(countText)}</>;
   };
+  const renderBannerBoxes = (boxes: BannerTextBox[], dynamicCount = false) =>
+    boxes.map((box) => {
+      if (!box.enabled) return null;
+      return (
+        <div
+          key={box.id}
+          style={{
+            position: 'absolute',
+            left: `${box.x}%`,
+            top: `${box.y}%`,
+            transform: 'translate(-50%, -50%)',
+            textAlign: box.align,
+            maxWidth: '84%',
+            pointerEvents: 'none',
+            zIndex: 2,
+            ...(box.backdrop === 'soft'
+              ? {
+                  background: 'rgba(255,248,236,0.78)',
+                  backdropFilter: 'blur(2px)',
+                  padding: '4px 10px',
+                  borderRadius: 12,
+                }
+              : {}),
+          }}
+        >
+          <span
+            style={{
+              ...textBoxStyle(box),
+              fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 40px)`,
+              whiteSpace: 'pre-wrap',
+            }}
+          >
+            {dynamicCount ? renderDynamicCount(box.text) : box.text}
+          </span>
+        </div>
+      );
+    });
   useEffect(() => {
     if (page === 'library' && libraryScroll.current !== null) {
       const y = libraryScroll.current; libraryScroll.current = null;
@@ -251,18 +295,23 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         )}
         {page === 'home' && (
           <section className="warox-home-screen" aria-label="หน้าแรก WAROX" style={{'--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`} as CSSProperties}>
-            <div className="warox-approved-hero">
+            <div className="warox-approved-hero" style={{ containerType: 'inline-size' } as CSSProperties}>
               <img src={homeHeroSrc} alt="" aria-hidden="true" fetchPriority="high" width={982} height={662}/>
+              {renderBannerBoxes(homeBoxes, false)}
               <div className="sr-only"><h1>ยินดีต้อนรับสู่ WAROX คู่มือบอร์ดเกมออนไลน์</h1><p>รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
             <div className="cozy-shortcuts">
-              <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}><span aria-hidden="true" className="home-shortcut-art home-art-dice"/><strong>ค้นหาเกม</strong></button>
-              <button type="button" onClick={()=>go('library')}><span aria-hidden="true" className="home-shortcut-art home-art-books"/><strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
-              <button type="button" onClick={()=>go('quiz')}><span aria-hidden="true" className="home-shortcut-art home-art-people"/><strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
-              <button type="button" onClick={()=>aboutDialog.current?.showModal()}><span aria-hidden="true" className="home-shortcut-art home-art-cafe"/><strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
+              <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}>{siteBanners.homeIconSearch ? <img src={siteBanners.homeIconSearch} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-dice"/>}<strong>ค้นหาเกม</strong></button>
+              <button type="button" onClick={()=>go('library')}>{siteBanners.homeIconLibrary ? <img src={siteBanners.homeIconLibrary} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-books"/>}<strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
+              <button type="button" onClick={()=>go('quiz')}>{siteBanners.homeIconQuiz ? <img src={siteBanners.homeIconQuiz} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-people"/>}<strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
+              <button type="button" onClick={()=>aboutDialog.current?.showModal()}>{siteBanners.homeIconAbout ? <img src={siteBanners.homeIconAbout} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-cafe"/>}<strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
             </div>
             <section id="cozy-about" className="cozy-about">
-              <div className="home-store-art" role="img" aria-label="ภาพวาดร้าน WAROX Board Game Café"/>
+              {siteBanners.homeStoreArt ? (
+                <img src={siteBanners.homeStoreArt} alt="ภาพร้าน WAROX Board Game Café" className="home-store-custom-img"/>
+              ) : (
+                <div className="home-store-art" role="img" aria-label="ภาพวาดร้าน WAROX Board Game Café"/>
+              )}
               <div className="home-store-copy"><h2>เกี่ยวกับร้าน WAROX <span aria-hidden="true">✦</span></h2><p>พื้นที่สำหรับคนรักบอร์ดเกม<br/>เล่นกับเพื่อน ครอบครัว<br/>หรือกลุ่มใหญ่</p><button type="button" onClick={()=>aboutDialog.current?.showModal()}>ดูรายละเอียด <span aria-hidden="true">→</span></button></div>
             </section>
             <dialog ref={aboutDialog} className="home-about-dialog" aria-labelledby="home-about-title">
@@ -284,36 +333,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           <section className="warox-library" aria-label="คลังเกม WAROX">
             <header className="warox-library-hero-banner" style={{ containerType: 'inline-size' } as CSSProperties}>
               <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
-              {libraryText.enabled && (libraryText.title || libraryText.subtitle) && (
-                <div
-                  className="library-hero-title-overlay"
-                  style={{
-                    left: `${libraryText.x}%`,
-                    top: `${libraryText.y}%`,
-                    right: 'auto',
-                    bottom: 'auto',
-                    transform: 'translate(-50%, -50%)',
-                    textAlign: libraryText.align,
-                    maxWidth: '82%',
-                    ...(libraryText.backdrop === 'soft'
-                      ? { background: 'rgba(255,248,236,0.78)', backdropFilter: 'blur(2px)', borderRadius: 12, padding: '4px 10px' }
-                      : libraryText.backdrop === 'shadow'
-                        ? { textShadow: '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)' }
-                        : {}),
-                  }}
-                >
-                  {libraryText.title && (
-                    <h1 style={{ color: libraryText.titleColor, fontSize: `clamp(12px, ${(libraryText.titleSize / 414) * 100}cqw, 36px)` }}>
-                      {libraryText.title}
-                    </h1>
-                  )}
-                  {libraryText.subtitle && (
-                    <p style={{ color: libraryText.subtitleColor, fontSize: `clamp(8px, ${(libraryText.subtitleSize / 414) * 100}cqw, 20px)` }}>
-                      {renderLibrarySubtitle(libraryText.subtitle)}
-                    </p>
-                  )}
-                </div>
-              )}
+              {renderBannerBoxes(libraryBoxes, true)}
             </header>
 
             <div className="warox-library-controls">
@@ -412,7 +432,17 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
           ))}
 
-        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} bannerUrl={siteBanners.finderBanner} textConfig={finderText} />}
+        {page === 'quiz' && (
+          <SmartFinder
+            games={visibleGames}
+            onOpen={openGame}
+            bannerUrl={siteBanners.finderBanner}
+            textBoxes={finderBoxes}
+            quickArt={siteBanners.finderQuickArt}
+            quizArt={siteBanners.finderQuizArt}
+            randomArt={siteBanners.finderRandomArt}
+          />
+        )}
       </main>
 
       {/* Locked 3-line menu button inside exact frame layer: zero calc bugs, identical on all 3 pages */}

@@ -2,13 +2,29 @@
 import {useState,useEffect} from 'react';
 import {Sparkles,Zap,ArrowLeft,ArrowRight,Users,Clock,BookOpen,Scale,Search,Dices} from 'lucide-react';
 import GameCard,{type Game} from './GameCard';
-import type { BannerTextConfig } from '../lib/themeAssets';
+import { type BannerTextBox, textBoxStyle } from '../lib/themeAssets';
 type Answers={count:number;types:string[];time:string;experience:string;group:string;mood:string;mode:string;language:string;exclude:string[]};
 const initial:Answers={count:4,types:[],time:'',experience:'',group:'',mood:'',mode:'',language:'',exclude:[]};
 const types=['ปาร์ตี้','กลยุทธ์','ร่วมมือ','จับโกหก','อื่น ๆ','ไม่จำกัด'];
 const button='finder-choice rounded-xl border border-[#DFCCA9] bg-[#FFFAF0] px-3 py-3 font-semibold text-sm text-[#4A2D19] transition-all cursor-pointer';
 const primary='finder-primary rounded-xl bg-[#75492A] text-[#FFF6DC] px-4 py-3 font-bold cursor-pointer';
-export default function SmartFinder({games,onOpen,bannerUrl,textConfig}:{games:Game[];onOpen:(g:Game)=>void;bannerUrl?:string;textConfig?:BannerTextConfig}){
+export default function SmartFinder({
+ games,
+ onOpen,
+ bannerUrl,
+ textBoxes,
+ quickArt,
+ quizArt,
+ randomArt,
+}:{
+ games:Game[];
+ onOpen:(g:Game)=>void;
+ bannerUrl?:string;
+ textBoxes?:BannerTextBox[];
+ quickArt?:string;
+ quizArt?:string;
+ randomArt?:string;
+}){
  const [view,setView]=useState<'home'|'quick'|'quiz'|'results'|'compare'|'random'|'randomResult'>('home');
  const [drawn,setDrawn]=useState<string[]>([]);const [randomId,setRandomId]=useState('');
  const [a,setA]=useState<Answers>(initial);const [step,setStep]=useState(0);const [offset,setOffset]=useState(0);const [compare,setCompare]=useState<string[]>([]);const [origin,setOrigin]=useState<'quick'|'quiz'>('quick');
@@ -46,36 +62,53 @@ export default function SmartFinder({games,onOpen,bannerUrl,textConfig}:{games:G
      <span className="finder-title-art" aria-hidden="true"/>
     </>
    )}
-   {(!textConfig || textConfig.enabled) && (
-    <div
-     className="cozy-finder-heading-copy"
-     style={bannerUrl && textConfig ? {
-      position: 'absolute',
-      left: `${textConfig.x}%`,
-      top: `${textConfig.y}%`,
-      transform: 'translate(-50%, -50%)',
-      textAlign: textConfig.align,
-      maxWidth: '82%',
-      ...(textConfig.backdrop === 'soft'
-       ? { background: 'rgba(255,248,236,0.78)', backdropFilter: 'blur(2px)', borderRadius: 12, padding: '6px 14px' }
-       : textConfig.backdrop === 'shadow'
-        ? { textShadow: '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)' }
-        : {}),
-     } : undefined}
-    >
-     <h1 style={textConfig ? { color: textConfig.titleColor, fontSize: bannerUrl ? `clamp(14px, ${(textConfig.titleSize / 414) * 100}cqw, 36px)` : undefined } : undefined}>
-      {textConfig?.title ?? 'วันนี้เล่นอะไรดี?'}
-     </h1>
-     <p style={textConfig ? { color: textConfig.subtitleColor, fontSize: bannerUrl ? `clamp(9px, ${(textConfig.subtitleSize / 414) * 100}cqw, 20px)` : undefined } : undefined}>
-      {textConfig?.subtitle ?? <>ให้ WAROX ช่วยแนะนำบอร์ดเกม<br/>ที่เหมาะกับคุณในวันนี้!</>}
-     </p>
+   {bannerUrl && textBoxes ? (
+    textBoxes.map((box) =>
+     box.enabled ? (
+      <div
+       key={box.id}
+       style={{
+        position: 'absolute',
+        left: `${box.x}%`,
+        top: `${box.y}%`,
+        transform: 'translate(-50%, -50%)',
+        textAlign: box.align,
+        maxWidth: '84%',
+        pointerEvents: 'none',
+        zIndex: 2,
+        ...(box.backdrop === 'soft'
+         ? {
+            background: 'rgba(255,248,236,0.78)',
+            backdropFilter: 'blur(2px)',
+            padding: '4px 10px',
+            borderRadius: 12,
+           }
+         : {}),
+       }}
+      >
+       <span
+        style={{
+         ...textBoxStyle(box),
+         fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 40px)`,
+         whiteSpace: 'pre-wrap',
+        }}
+       >
+        {box.text}
+       </span>
+      </div>
+     ) : null
+    )
+   ) : (
+    <div className="cozy-finder-heading-copy">
+     <h1>วันนี้เล่นอะไรดี?</h1>
+     <p>ให้ WAROX ช่วยแนะนำบอร์ดเกม<br/>ที่เหมาะกับคุณในวันนี้!</p>
     </div>
    )}
   </header>
   <div className="cozy-finder-actions">
-   {([{title:'แนะนำเกมด่วน',desc:'เลือกไม่กี่ข้อ ก็ได้เกมที่เล่นได้ทันที เหมาะสำหรับคนที่อยากเริ่มเล่นเลย!',cta:'เริ่มเลย',Icon:Zap,mode:'quick'},{title:'ค้นหาเกมที่ใช่',desc:'ตอบคำถามสั้น ๆ เพื่อให้เราแนะนำเกมที่ตรงกับกลุ่มของคุณมากที่สุด',cta:'เริ่มค้นหา',Icon:Search,mode:'quiz'}] as const).map(({title,desc,cta,Icon,mode})=><button key={mode} type="button" onClick={()=>{setStep(0);if(mode==='quick')setA(old=>({...initial,count:old.count}));setView(mode)}} className={'cozy-finder-action cozy-finder-'+mode}><span aria-hidden="true" className={'finder-mascot-art finder-art-'+mode}/><span className="finder-action-copy"><strong><Icon aria-hidden="true"/>{title}</strong><small>{desc}</small><span className="finder-cta">{cta} <ArrowRight aria-hidden="true"/></span></span></button>)}
+   {([{title:'แนะนำเกมด่วน',desc:'เลือกไม่กี่ข้อ ก็ได้เกมที่เล่นได้ทันที เหมาะสำหรับคนที่อยากเริ่มเล่นเลย!',cta:'เริ่มเลย',Icon:Zap,mode:'quick',customArt:quickArt},{title:'ค้นหาเกมที่ใช่',desc:'ตอบคำถามสั้น ๆ เพื่อให้เราแนะนำเกมที่ตรงกับกลุ่มของคุณมากที่สุด',cta:'เริ่มค้นหา',Icon:Search,mode:'quiz',customArt:quizArt}] as const).map(({title,desc,cta,Icon,mode,customArt})=><button key={mode} type="button" onClick={()=>{setStep(0);if(mode==='quick')setA(old=>({...initial,count:old.count}));setView(mode)}} className={'cozy-finder-action cozy-finder-'+mode}>{customArt ? <img src={customArt} alt="" aria-hidden="true" className="finder-mascot-custom-img"/> : <span aria-hidden="true" className={'finder-mascot-art finder-art-'+mode}/>}<span className="finder-action-copy"><strong><Icon aria-hidden="true"/>{title}</strong><small>{desc}</small><span className="finder-cta">{cta} <ArrowRight aria-hidden="true"/></span></span></button>)}
   </div>
-  <button type="button" className="cozy-random-action" onClick={()=>{setDrawn([]);setRandomId('');setView('random')}}><span aria-hidden="true" className="finder-random-art"/><span><strong>เลือกไม่ถูก? ให้เราสุ่ม!</strong><small>ลองเปิดประสบการณ์กับเกมใหม่ ๆ</small></span><span className="finder-random-arrow"><ArrowRight aria-hidden="true"/></span></button>
+  <button type="button" className="cozy-random-action" onClick={()=>{setDrawn([]);setRandomId('');setView('random')}}>{randomArt ? <img src={randomArt} alt="" aria-hidden="true" className="finder-random-custom-img"/> : <span aria-hidden="true" className="finder-random-art"/>}<span><strong>เลือกไม่ถูก? ให้เราสุ่ม!</strong><small>ลองเปิดประสบการณ์กับเกมใหม่ ๆ</small></span><span className="finder-random-arrow"><ArrowRight aria-hidden="true"/></span></button>
  </div>}
  {view==='random'&&<div className="cozy-finder-card space-y-4"><h1 className="cozy-finder-plaque"><Dices size={20}/>มากันกี่คน?</h1>{count}<button type="button" className={primary+' w-full'} onClick={draw}>สุ่มเกมเลย</button></div>}
  {view==='randomResult'&&<div className="cozy-finder-card space-y-4"><h1 className="cozy-finder-plaque"><Dices size={20}/>เกมที่สุ่มได้</h1>{randomGame?<GameCard game={randomGame} onOpen={()=>onOpen(randomGame)}/>:<p>ไม่พบเกมที่รองรับจำนวนผู้เล่นนี้</p>}<button type="button" className={primary+' w-full'} onClick={draw}>สุ่มใหม่</button><button type="button" className={button+' w-full'} onClick={()=>{setDrawn([]);setView('random')}}>เปลี่ยนจำนวนผู้เล่น</button></div>}

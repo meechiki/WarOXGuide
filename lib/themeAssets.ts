@@ -4,9 +4,38 @@ import { useEffect, useState } from 'react';
 
 export type BannerKey = 'homeHero' | 'libraryBanner' | 'finderBanner';
 
+export type ExtraImageKey =
+  | 'homeIconSearch'
+  | 'homeIconLibrary'
+  | 'homeIconQuiz'
+  | 'homeIconAbout'
+  | 'homeStoreArt'
+  | 'finderQuickArt'
+  | 'finderQuizArt'
+  | 'finderRandomArt';
+
+export type AssetKey = BannerKey | ExtraImageKey;
+
 export type BannerBackdrop = 'none' | 'soft' | 'shadow';
 export type BannerAlign = 'left' | 'center' | 'right';
 
+export type BannerTextBox = {
+  id: string;
+  enabled: boolean;
+  text: string;
+  x: number;
+  y: number;
+  size: number;
+  bold: boolean;
+  color: string;
+  strokeWidth: number;
+  strokeColor: string;
+  align: BannerAlign;
+  backdrop: BannerBackdrop;
+  lockedCount?: boolean;
+};
+
+// Backwards-compat type for older saved configs
 export type BannerTextConfig = {
   enabled: boolean;
   title: string;
@@ -28,8 +57,9 @@ export type MenuPosition = {
 
 export const DEFAULT_MENU_POSITION: MenuPosition = { top: 12, right: 12 };
 
-export type SiteBanners = Partial<Record<BannerKey, string>> & {
+export type SiteBanners = Partial<Record<AssetKey, string>> & {
   text?: Partial<Record<BannerKey, BannerTextConfig>>;
+  textBoxes?: Partial<Record<BannerKey, BannerTextBox[]>>;
   menuPosition?: MenuPosition;
 };
 
@@ -37,6 +67,7 @@ export const SITE_BANNERS_KEY = 'warox-site-banners-v1';
 
 export type BannerSpec = {
   key: BannerKey;
+  tabLabel: string;
   title: string;
   description: string;
   width: number;
@@ -44,9 +75,19 @@ export type BannerSpec = {
   recommendedText: string;
   ratioText: string;
   defaultPath: string;
-  menuSafeZoneNote: string;
-  defaultText: BannerTextConfig;
+  previewHref: string;
   supportsDynamicCount?: boolean;
+  defaultBoxes: BannerTextBox[];
+};
+
+export type ExtraImageSpec = {
+  key: ExtraImageKey;
+  page: BannerKey;
+  title: string;
+  recommendedText: string;
+  ratioText: string;
+  aspect: string;
+  hint: string;
 };
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -54,82 +95,203 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const BANNER_SPECS: BannerSpec[] = [
   {
     key: 'homeHero',
-    title: 'รูปปกหน้าแรก (Home Hero)',
+    tabLabel: 'หน้าแรก',
+    title: 'รูปปกด้านบนหน้าแรก (Home Hero)',
     description: 'ภาพฉากร้าน/โลโก้/มาสคอตด้านบนสุดของหน้าแรก',
     width: 982,
     height: 662,
     recommendedText: '982 × 662 px (แนะนำ 2x: 1964 × 1324 px)',
     ratioText: '1.48 : 1',
     defaultPath: `${BASE_PATH}/images/home-hero-clean.webp`,
-    menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด (46 × 46 px)',
-    defaultText: {
-      enabled: false,
-      title: '',
-      subtitle: '',
-      x: 50,
-      y: 50,
-      titleSize: 28,
-      subtitleSize: 15,
-      titleColor: '#442818',
-      subtitleColor: '#5A371D',
-      align: 'center',
-      backdrop: 'none',
-    },
+    previewHref: `${BASE_PATH}/`,
+    defaultBoxes: [],
   },
   {
     key: 'libraryBanner',
+    tabLabel: 'คลังเกม',
     title: 'รูปปกหน้าคลังเกม (Library Banner)',
-    description: 'ภาพพื้นหลังแถบหัวข้อหน้าคลังเกม (ใช้ {count} แทนจำนวนเกมจริงอัตโนมัติ)',
+    description: 'ภาพพื้นหลังแถบหัวข้อหน้าคลังเกม (กล่อง {count} ถูกล็อกห้ามลบ)',
     width: 1242,
     height: 444,
     recommendedText: '1242 × 444 px (ขั้นต่ำ 414 × 148 px)',
     ratioText: '2.80 : 1',
     defaultPath: `${BASE_PATH}/images/library-header-bg.webp`,
-    menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด และพื้นที่ข้อความ',
+    previewHref: `${BASE_PATH}/?view=library`,
     supportsDynamicCount: true,
-    defaultText: {
-      enabled: true,
-      title: 'คลังเกมของร้าน WAROX',
-      subtitle: '✦ รวมบอร์ดเกมทั้งหมด {count} เกม ✦',
-      x: 68,
-      y: 62,
-      titleSize: 17,
-      subtitleSize: 11,
-      titleColor: '#442818',
-      subtitleColor: '#5A371D',
-      align: 'center',
-      backdrop: 'none',
-    },
+    defaultBoxes: [
+      {
+        id: 'lib-title',
+        enabled: true,
+        text: 'คลังเกมของร้าน WAROX',
+        x: 68,
+        y: 54,
+        size: 17,
+        bold: true,
+        color: '#442818',
+        strokeWidth: 0,
+        strokeColor: '#FFFFFF',
+        align: 'center',
+        backdrop: 'none',
+      },
+      {
+        id: 'lib-count',
+        enabled: true,
+        text: '✦ รวมบอร์ดเกมทั้งหมด {count} เกม ✦',
+        x: 68,
+        y: 72,
+        size: 11,
+        bold: true,
+        color: '#5A371D',
+        strokeWidth: 0,
+        strokeColor: '#FFFFFF',
+        align: 'center',
+        backdrop: 'none',
+        lockedCount: true,
+      },
+    ],
   },
   {
     key: 'finderBanner',
+    tabLabel: 'แนะนำเกม',
     title: 'รูปปกหน้าแนะนำเกม (Recommendation Banner)',
-    description: 'ภาพ Banner ด้านบนของหน้าแนะนำเกม (ถ้าไม่ใส่จะใช้หัวข้อมาตรฐานพร้อมกิ่งใบไม้)',
+    description: 'ภาพพื้นหลังด้านบนของหน้าแนะนำเกม (ถ้าไม่ใส่จะใช้หัวข้อมาตรฐานพร้อมกิ่งใบไม้)',
     width: 1242,
     height: 444,
     recommendedText: '1242 × 444 px (ขั้นต่ำ 414 × 148 px)',
     ratioText: '2.80 : 1',
     defaultPath: '',
-    menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด (46 × 46 px)',
-    defaultText: {
-      enabled: true,
-      title: 'วันนี้เล่นอะไรดี?',
-      subtitle: 'ให้ WAROX ช่วยแนะนำบอร์ดเกมที่เหมาะกับคุณในวันนี้!',
-      x: 50,
-      y: 52,
-      titleSize: 22,
-      subtitleSize: 11,
-      titleColor: '#442818',
-      subtitleColor: '#5A371D',
-      align: 'center',
-      backdrop: 'none',
-    },
+    previewHref: `${BASE_PATH}/?view=quiz`,
+    defaultBoxes: [
+      {
+        id: 'finder-title',
+        enabled: true,
+        text: 'วันนี้เล่นอะไรดี?',
+        x: 50,
+        y: 42,
+        size: 22,
+        bold: true,
+        color: '#442818',
+        strokeWidth: 0,
+        strokeColor: '#FFFFFF',
+        align: 'center',
+        backdrop: 'none',
+      },
+      {
+        id: 'finder-sub',
+        enabled: true,
+        text: 'ให้ WAROX ช่วยแนะนำบอร์ดเกมที่เหมาะกับคุณในวันนี้!',
+        x: 50,
+        y: 64,
+        size: 11,
+        bold: false,
+        color: '#5A371D',
+        strokeWidth: 0,
+        strokeColor: '#FFFFFF',
+        align: 'center',
+        backdrop: 'none',
+      },
+    ],
   },
 ];
 
-export function getBannerTextConfig(banners: SiteBanners, key: BannerKey): BannerTextConfig {
+export const EXTRA_IMAGE_SPECS: ExtraImageSpec[] = [
+  // Home (5 more images -> total 6)
+  {
+    key: 'homeIconSearch',
+    page: 'homeHero',
+    title: 'ไอคอนปุ่มทางลัด 1: ค้นหาเกม',
+    recommendedText: '256 × 256 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1 : 1',
+    aspect: '1 / 1',
+    hint: 'PNG พื้นหลังโปร่งใสจะกลืนกับการ์ดสวยที่สุด',
+  },
+  {
+    key: 'homeIconLibrary',
+    page: 'homeHero',
+    title: 'ไอคอนปุ่มทางลัด 2: คลังเกม',
+    recommendedText: '256 × 256 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1 : 1',
+    aspect: '1 / 1',
+    hint: 'PNG พื้นหลังโปร่งใสจะกลืนกับการ์ดสวยที่สุด',
+  },
+  {
+    key: 'homeIconQuiz',
+    page: 'homeHero',
+    title: 'ไอคอนปุ่มทางลัด 3: แนะนำเกม',
+    recommendedText: '256 × 256 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1 : 1',
+    aspect: '1 / 1',
+    hint: 'PNG พื้นหลังโปร่งใสจะกลืนกับการ์ดสวยที่สุด',
+  },
+  {
+    key: 'homeIconAbout',
+    page: 'homeHero',
+    title: 'ไอคอนปุ่มทางลัด 4: เกี่ยวกับร้าน',
+    recommendedText: '256 × 256 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1 : 1',
+    aspect: '1 / 1',
+    hint: 'PNG พื้นหลังโปร่งใสจะกลืนกับการ์ดสวยที่สุด',
+  },
+  {
+    key: 'homeStoreArt',
+    page: 'homeHero',
+    title: 'ภาพหน้าร้าน: การ์ดเกี่ยวกับร้าน WAROX',
+    recommendedText: '800 × 624 px (แนะนำ PNG/WebP)',
+    ratioText: '1.28 : 1',
+    aspect: '500 / 390',
+    hint: 'ภาพด้านซ้ายของการ์ดเกี่ยวกับร้าน',
+  },
+  // Recommendation (3 more images -> total 4)
+  {
+    key: 'finderQuickArt',
+    page: 'finderBanner',
+    title: 'ภาพการ์ด: แนะนำเกมด่วน',
+    recommendedText: '512 × 480 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1.06 : 1',
+    aspect: '325 / 307',
+    hint: 'ภาพมาสคอตด้านซ้ายของการ์ดแนะนำเกมด่วน',
+  },
+  {
+    key: 'finderQuizArt',
+    page: 'finderBanner',
+    title: 'ภาพการ์ด: ค้นหาเกมที่ใช่',
+    recommendedText: '512 × 504 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1.02 : 1',
+    aspect: '327 / 322',
+    hint: 'ภาพมาสคอตด้านซ้ายของการ์ดค้นหาเกมที่ใช่',
+  },
+  {
+    key: 'finderRandomArt',
+    page: 'finderBanner',
+    title: 'ภาพในปุ่ม: เลือกไม่ถูก? ให้เราสุ่ม!',
+    recommendedText: '256 × 256 px (แนะนำ PNG พื้นใส)',
+    ratioText: '1.20 : 1',
+    aspect: '175 / 146',
+    hint: 'ภาพลูกเต๋าเล็กด้านซ้ายของปุ่มสุ่มเกม',
+  },
+];
+
+export function getBannerTextBoxes(banners: SiteBanners, key: BannerKey): BannerTextBox[] {
+  const custom = banners.textBoxes?.[key];
+  if (custom && Array.isArray(custom)) return custom;
   const spec = BANNER_SPECS.find((s) => s.key === key)!;
-  return { ...spec.defaultText, ...(banners.text?.[key] || {}) };
+  return spec.defaultBoxes.map((b) => ({ ...b }));
+}
+
+export function textBoxStyle(box: BannerTextBox): React.CSSProperties {
+  const style: React.CSSProperties = {
+    color: box.color,
+    fontWeight: box.bold ? 900 : 600,
+    lineHeight: 1.2,
+  };
+  if (box.strokeWidth > 0) {
+    style.WebkitTextStroke = `${box.strokeWidth}px ${box.strokeColor}`;
+    style.paintOrder = 'stroke fill';
+  }
+  if (box.backdrop === 'shadow') {
+    style.textShadow = '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)';
+  }
+  return style;
 }
 
 export function loadSiteBanners(): SiteBanners {
@@ -168,7 +330,12 @@ export function useSiteBanners(): SiteBanners {
   return banners;
 }
 
-export async function prepareBannerImage(file: File, maxWidth: number): Promise<string> {
+/** Resize while preserving PNG/WebP alpha transparency. */
+export async function prepareBannerImage(
+  file: File,
+  maxWidth: number,
+  preservePng = false
+): Promise<string> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
     throw new Error('รองรับเฉพาะไฟล์ JPG, PNG หรือ WebP');
   }
@@ -191,8 +358,13 @@ export async function prepareBannerImage(file: File, maxWidth: number): Promise<
     canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('ไม่สามารถประมวลผลรูปภาพได้');
+    ctx.clearRect(0, 0, width, height);
     ctx.drawImage(img, 0, 0, width, height);
-    return canvas.toDataURL('image/webp', 0.88);
+    // Keep PNG transparency when user uploads PNG (or WebP alpha otherwise)
+    if (preservePng && file.type === 'image/png') {
+      return canvas.toDataURL('image/png');
+    }
+    return canvas.toDataURL('image/webp', 0.9);
   } finally {
     URL.revokeObjectURL(url);
   }

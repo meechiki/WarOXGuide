@@ -879,6 +879,37 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
  background:#e2cfb0;
  flex:none;
 }
+
+/* Custom PNG image replacements uploaded by Staff */
+.home-shortcut-custom-img{
+ display:block;
+ width:clamp(38px,calc(10.2 * var(--cozy-unit,4px)),54px);
+ height:clamp(38px,calc(10.2 * var(--cozy-unit,4px)),54px);
+ object-fit:contain;
+}
+.home-store-custom-img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:100%;
+ object-fit:cover;
+ align-self:stretch;
+}
+.finder-mascot-custom-img{
+ display:block;
+ width:min(100%,calc(39 * var(--cozy-unit,4px)));
+ aspect-ratio:1/1;
+ object-fit:contain;
+ justify-self:center;
+ align-self:center;
+}
+.finder-random-custom-img{
+ display:block;
+ width:min(100%,calc(15 * var(--cozy-unit,4px)));
+ aspect-ratio:1/1;
+ object-fit:contain;
+ justify-self:center;
+}
 /* Give Finder breathing room at top so locked 3-line menu never overlaps title */
 .warox-fantasy.warox-cozy.warox-finder-view #app{
  padding-top:16px!important;
