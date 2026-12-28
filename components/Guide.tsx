@@ -34,6 +34,7 @@ import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
+import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
 const UNCATEGORIZED = 'ยังไม่ระบุประเภท';
@@ -202,7 +203,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const selectedGame = visibleGames.find((g) => g.id === id);
 
   return (
-    <div className={`warox-fantasy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : ""}`} style={page === 'library' ? ({
+    <div className={`warox-fantasy warox-cozy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : ""}`} style={page === 'library' ? ({
       '--library-hero': `url("${BASE_PATH}/images/library-hero.webp")`,
       '--library-plaque': `url("${BASE_PATH}/images/library-plaque.webp")`,
       '--library-shelf': `url("${BASE_PATH}/images/library-shelf.webp")`,
@@ -229,14 +230,10 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         </header>
         {page === 'home' && (
           <section className="warox-home-screen" aria-label="หน้าแรก WAROX">
-            <div className="warox-home-hero">
-              <img src={`${BASE_PATH}/images/home-hero.webp`} alt="" fetchPriority="high" draggable={false}/>
-              <div className="sr-only"><p>ยินดีต้อนรับสู่</p><h1>WAROX</h1><p>BOARD GAME GUIDE รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
-            </div>
-            <section className="warox-home-about" aria-label="เกี่ยวกับร้าน WAROX">
-              <img src={`${BASE_PATH}/images/home-about.webp`} alt="" draggable={false}/>
-              <div className="sr-only"><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><p>{countsReady ? visibleGames.length : 'กว่า 200'} เกม พื้นที่เล่นหลากหลาย บรรยากาศสบาย</p></div>
-            </section>
+            <div className="cozy-brand"><Dices/><strong>WAROX</strong><span>BOARD GAME GUIDE</span></div>
+            <div className="cozy-hero"><div><h1>ยินดีต้อนรับสู่<br/><strong>WAROX</strong></h1><b>คู่มือบอร์ดเกมออนไลน์</b><p>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</p></div><img src={`${BASE_PATH}/images/cozy-ox.svg`} alt="มาสคอตวัว WAROX" fetchPriority="high"/></div>
+            <div className="cozy-shortcuts">{([[Search,'ค้นหาเกม',()=>go('library')],[LibraryBig,'คลังเกม',()=>go('library')],[Users,'แนะนำเกม',()=>go('quiz')],[BookOpen,'เกี่ยวกับร้าน',()=>document.getElementById('cozy-about')?.scrollIntoView({behavior:'smooth'})]] as const).map(([Icon,label,action])=><button key={label} onClick={action}><Icon/><span>{label}</span></button>)}</div>
+            <section id="cozy-about" className="cozy-about"><img src={`${BASE_PATH}/images/cozy-cafe.svg`} alt="ภาพประกอบร้าน WAROX"/><div><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><button onClick={()=>go('library')}>ดูคลังเกม {countsReady?visibleGames.length:'…'} เกม →</button></div></section>
             <div className="warox-home-contact-wrap">
               <div className="warox-store-contact">
                 <div className="warox-contact-entry"><MapPin aria-hidden="true"/><strong className="warox-contact-label">ร้าน WAROX</strong></div>
