@@ -638,3 +638,27 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
  background:#764624;color:#ffefb8;font-size:12px;font-weight:800;
 }
 @media(max-width:350px){.warox-cozy .warox-shelf-meta>span:nth-child(2){border-left:0;padding-left:0}}
+
+/* Library header & mascot fix: separate ox cleanly from castle home flag & title */
+.warox-fantasy.warox-cozy .warox-library-title-row{
+ margin-top:4px!important;padding:2px 0 8px!important;
+}
+.warox-fantasy.warox-cozy .warox-library-title{
+ justify-content:center!important;align-items:center!important;gap:10px!important;
+ width:100%!important;padding:0 4px!important;text-align:left!important;
+}
+.warox-fantasy.warox-cozy .warox-library-title>div{flex:0 1 auto!important;min-width:0}
+.library-mascot-img{
+ display:block;flex:0 0 clamp(60px,calc(15.5 * var(--cozy-unit,4px)),82px);
+ width:clamp(60px,calc(15.5 * var(--cozy-unit,4px)),82px);height:auto;
+ object-fit:contain;mix-blend-mode:multiply;pointer-events:none;user-select:none;
+}
+.warox-fantasy.warox-cozy .warox-library-controls{
+ padding:4px 0 6px!important;
+}
+.warox-fantasy.warox-cozy .warox-library-search-row{
+ padding:0!important;
+}
+.warox-fantasy.warox-cozy .warox-bookshelves{
+ padding-top:4px!important;
+}

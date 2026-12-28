@@ -271,7 +271,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           <section className="warox-library" aria-label="คลังเกม WAROX">
             <div className="warox-library-title-row">
             <div className="warox-library-title">
-              <span className="library-mascot-art" aria-hidden="true"/>
+              <img src={`${BASE_PATH}/images/library-ox-clean.webp`} alt="" aria-hidden="true" className="library-mascot-img" width={92} height={108}/>
               <div>
                 <h1>คลังเกมของร้าน WAROX</h1>
                 <p>✦ รวมบอร์ดเกมทั้งหมด <strong>{countsReady ? visibleGames.length : '…'}</strong> เกม ✦</p>
@@ -292,22 +292,6 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
                   <SlidersHorizontal aria-hidden="true" />
                   <span>ตัวกรอง · เรียง</span>
                   {(num || duration || level || type || sortMode !== 'name') && <b className="warox-filter-dot" aria-hidden="true">!</b>}
-                </button>
-              </div>
-              <div className="warox-category-scroll" role="group" aria-label="ประเภทเกม">
-                <button type="button" className="warox-category-plate" aria-pressed={!type && !num} onClick={() => {setType(''); setNum('');}}>
-                  <Star aria-hidden="true"/><span>ทั้งหมด</span><small>({countsReady ? visibleGames.length : '…'})</small>
-                </button>
-                {['ปาร์ตี้', 'กลยุทธ์', categoryCounts.has('ครอบครัว') ? 'ครอบครัว' : 'ร่วมมือ'].map(category => (
-                  <button type="button" key={category} className="warox-category-plate" aria-pressed={type === category} onClick={() => {setType(type === category ? '' : category);setNum('');}}>
-                    <CategoryIcon category={category}/><span>{category}</span><small>({countsReady ? categoryCounts.get(category) ?? 0 : '…'})</small>
-                  </button>
-                ))}
-                <button type="button" className="warox-category-plate" aria-pressed={num === '2'} onClick={() => {setNum(num === '2' ? '' : '2');setType('');}}>
-                  <Users aria-hidden="true"/><span>2 คน</span><small>({countsReady ? visibleGames.filter(g => g.lo <= 2 && g.hi >= 2).length : '…'})</small>
-                </button>
-                <button type="button" className="warox-category-plate" onClick={() => setShowFilters(true)} aria-label="หมวดหมู่เพิ่มเติม">
-                  <LayoutGrid aria-hidden="true"/><span>หมวดหมู่</span><small>เพิ่มเติม ▾</small>
                 </button>
               </div>
             </div>
