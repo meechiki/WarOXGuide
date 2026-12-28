@@ -519,6 +519,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                   <option value="จับโกหก">จับโกหก</option>
                 </select>
               </label>
+              <div className="space-y-3">
+                {([{key:'tags',label:'ประเภทเพิ่มเติม',options:['ปาร์ตี้','กลยุทธ์','ร่วมมือ','จับโกหก','ครอบครัว','บลัฟ','สืบสวน','การ์ด','ความจำ','ความเร็ว','ทักษะทางกายภาพ','ภาษา','ใบ้คำ','เจรจา','บริหารทรัพยากร','ผจญภัย','ไขปริศนา','เสี่ยงดวง','สงคราม','สวมบทบาท','นามธรรม']},{key:'moods',label:'บรรยากาศ',options:['ชิล','เฮฮา','จริงจัง','ลุ้นระทึก','ปั่นเพื่อน']},{key:'groups',label:'เหมาะกับกลุ่ม',options:['แฟน','เพื่อน','ครอบครัว','เพื่อนร่วมงาน','คนเพิ่งรู้จัก']},{key:'mechanics',label:'กลไกเกม',options:['สะสมชุด','สร้างชุดการ์ด','สร้างกลไก','จัดวางแผ่นเกม','ประมูล','เจรจา','ทอยเต๋า','จัดการมือ','วางคนงาน','ควบคุมพื้นที่','ทรงตัว']}] as const).map(({key,label,options})=><fieldset key={key}><legend className="font-bold">{label}</legend><div className="flex flex-wrap gap-2">{[...new Set([...options,...(editing[key]||[])])].map(v=><label key={v} className="flex items-center gap-1 rounded-lg border px-2 py-1"><input type="checkbox" checked={(editing[key]||[]).includes(v)} onChange={e=>setEditing({...editing,[key]:e.target.checked?[...(editing[key]||[]),v]:(editing[key]||[]).filter(x=>x!==v)})}/>{v}</label>)}</div></fieldset>)}
+                <label className="block font-bold">รูปแบบการเล่น<select className="block w-full border rounded-lg p-2" value={editing.playMode||''} onChange={e=>setEditing({...editing,playMode:e.target.value})}>{['','แข่งขัน','ร่วมมือ','กึ่งร่วมมือ'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select></label>
+                <label className="block font-bold">ภาษาเกม<select className="block w-full border rounded-lg p-2" value={editing.language||''} onChange={e=>setEditing({...editing,language:e.target.value})}>{['','ภาษาไทย','อังกฤษ','ไม่พึ่งภาษา'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select></label>
+              </div>
               <label className="space-y-1">
                 <span className="font-bold">ระดับความยาก</span>
                 <select
