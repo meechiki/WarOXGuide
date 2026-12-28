@@ -672,6 +672,10 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
  display:flex;flex-direction:column;justify-content:center;align-items:center;
  text-align:center;pointer-events:none;z-index:2;
 }
+.warox-library-hero-banner.has-custom-banner .library-hero-title-overlay{
+ background:rgba(255,248,236,0.82);backdrop-filter:blur(2px);
+ border-radius:12px;padding:4px 8px;
+}
 .library-hero-title-overlay h1{
  margin:0;font-weight:900;color:#442818;white-space:nowrap;
  font-size:clamp(14px,calc(4.05 * var(--cozy-unit,4px)),26px);line-height:1.18;letter-spacing:-.02em;
@@ -799,11 +803,14 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 .finder-leaf-left{left:48px}
 .finder-leaf-right{right:48px;transform:scaleX(-1)}
 
-/* === Locked global 3-line menu button: identical size & position across Home, Library, and Recommendation === */
+/* === Locked global 3-line menu button: identical size & position across Home, Library, and Recommendation ===
+   Anchored to left:50% (same coordinate system as Bottom Dock) so scrollbar presence NEVER shifts it. */
 .warox-global-menu-btn{
  position:fixed;
  top:12px;
- right:calc(max(0px,(100vw - var(--cozy-frame)) / 2) + 12px);
+ left:50%;
+ right:auto;
+ transform:translateX(calc(var(--cozy-frame) / 2 - 58px));
  z-index:45;
  display:grid;place-items:center;
  width:46px;height:46px;min-width:46px;min-height:46px;
@@ -819,26 +826,45 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 .warox-global-menu-btn[aria-expanded="true"]{
  box-shadow:0 0 0 2px #f7d779,0 2px 10px #e9b14466;
 }
-.warox-global-menu-dismiss{z-index:44!important}
+.warox-global-menu-dismiss{position:fixed!important;inset:0!important;z-index:44!important}
 .warox-global-menu-panel{
  position:fixed!important;
  top:64px!important;
- right:calc(max(0px,(100vw - var(--cozy-frame)) / 2) + 12px)!important;
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(calc(var(--cozy-frame) / 2 - 12px - min(195px,52vw)))!important;
+ width:min(195px,52vw)!important;
  z-index:46!important;
 }
 /* Give Finder breathing room at top so locked 3-line menu never overlaps title */
 .warox-fantasy.warox-cozy.warox-finder-view #app{
  padding-top:16px!important;
 }
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading{
+ position:relative;padding:2px 8px 10px!important;overflow:hidden;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading.has-custom-banner{
+ width:calc(100% + 24px);
+ margin:-16px -12px 4px;
+ aspect-ratio:414/148;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:18px 54px 12px!important;
+ background:#fff6e9;
+}
+.cozy-finder-bg-banner{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ pointer-events:none;user-select:none;z-index:0;
+}
+.cozy-finder-heading-copy{
+ position:relative;z-index:1;text-align:center;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading.has-custom-banner .cozy-finder-heading-copy{
+ background:rgba(255,248,236,0.78);
+ backdrop-filter:blur(2px);
+ padding:8px 16px;border-radius:16px;
+}
 .warox-fantasy.warox-cozy.warox-finder-view .finder-leaf{
  top:0!important;
 }
 .warox-fantasy.warox-cozy.warox-finder-view .finder-leaf-left{left:8px!important}
 .warox-fantasy.warox-cozy.warox-finder-view .finder-leaf-right{right:54px!important}
-.cozy-finder-custom-banner{
- width:calc(100% + 24px);margin:-16px -12px 4px;
- aspect-ratio:414/148;overflow:hidden;background:#fff6e9;
-}
-.cozy-finder-custom-banner img{
- display:block;width:100%;height:100%;object-fit:cover;
-}

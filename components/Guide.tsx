@@ -296,7 +296,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {/* Fantasy bookstore: real catalog records on reusable three-book shelves. */}
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
-            <header className="warox-library-hero-banner">
+            <header className={`warox-library-hero-banner${siteBanners.libraryBanner ? ' has-custom-banner' : ''}`}>
               <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
               <div className="library-hero-title-overlay">
                 <h1>คลังเกมของร้าน WAROX</h1>

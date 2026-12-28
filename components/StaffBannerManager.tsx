@@ -70,11 +70,39 @@ function BannerEditorCard({
             ใช้หัวข้อมาตรฐานพร้อมกิ่งใบไม้ (ยังไม่ได้ใส่รูป Banner)
           </div>
         )}
+        {/* Locked text overlays so Staff sees EXACTLY where live HTML text sits over their image */}
+        {spec.key === 'libraryBanner' && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col items-center justify-center text-center"
+            style={{ left: '39%', right: '2%', top: '40%', bottom: '16%' }}
+          >
+            <span className="rounded bg-[#FFF8EC]/70 px-1.5 py-0.5 text-[11px] sm:text-sm font-black leading-tight text-[#442818] border border-dashed border-[#C99235]">
+              คลังเกมของร้าน WAROX
+            </span>
+            <span className="mt-0.5 rounded bg-[#FFF8EC]/70 px-1.5 text-[9px] sm:text-[11px] font-bold text-[#5A371D]">
+              ✦ รวมบอร์ดเกมทั้งหมด 204 เกม ✦
+            </span>
+          </div>
+        )}
+        {spec.key === 'finderBanner' && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-12"
+          >
+            <span className="rounded bg-[#FFF8EC]/75 px-2 py-0.5 text-sm sm:text-lg font-black leading-tight text-[#442818] border border-dashed border-[#C99235]">
+              วันนี้เล่นอะไรดี?
+            </span>
+            <span className="mt-1 rounded bg-[#FFF8EC]/75 px-2 py-0.5 text-[9px] sm:text-xs font-bold text-[#5A371D]">
+              ให้ WAROX ช่วยแนะนำบอร์ดเกมที่เหมาะกับคุณในวันนี้!
+            </span>
+          </div>
+        )}
         {/* Locked 3-line hamburger button zone indicator */}
         <div
           aria-hidden="true"
           title="ตำแหน่งปุ่ม 3 ขีด (ห้ามย้าย/ห้ามวางข้อความทับ)"
-          className="pointer-events-none absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/85 text-[#503520] shadow-sm"
+          className="pointer-events-none absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/90 text-[#503520] shadow-sm"
         >
           <Menu size={18} />
         </div>
