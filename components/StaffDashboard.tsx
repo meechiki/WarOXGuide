@@ -32,6 +32,7 @@ import StaffMediaField from './StaffMediaField';
 import FirestoreImage from './FirestoreImage';
 import StaffBannerManager from './StaffBannerManager';
 import SectionNav from './SectionNav';
+import StorageUsageCard from './StorageUsageCard';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -50,7 +51,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
-  const catalog=useCatalog(baselineGames);
+  const catalog=useCatalog(baselineGames,true);
   const [production, setProduction] = useState<boolean | null>(null);
   const [authorized,setAuthorized]=useState(false);
   const [email,setEmail]=useState('');
@@ -318,7 +319,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         <div className="bg-[#FFF4DF] border border-[#E6B35A] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#503520]">
           <ShieldAlert className="w-4 h-4 text-[#C49A50] shrink-0 mt-0.5" />
           <div>
-            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว': 'ฐานข้อมูลยังไม่พร้อม'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
+            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว':catalog.status==='error'?`เชื่อมฐานข้อมูลไม่ได้ (${catalog.connectionError || 'error'})`:'กำลังซิงก์ฐานข้อมูล…'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
           </div>
         </div>
 
@@ -333,15 +334,15 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-4 gap-1.5 w-full lg:w-[410px] min-w-0">
             <button
               type="button"
               onClick={() => setShowBannerManager(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFE4A3] border border-[#DFC07D] text-[#503520] text-xs font-bold cursor-pointer"
+              className="inline-flex min-h-11 min-w-0 items-center justify-center whitespace-nowrap px-1 sm:px-2 rounded-xl bg-[#FFE4A3] border border-[#DFC07D] text-[#503520] text-[11px] sm:text-xs font-bold cursor-pointer"
             >
               เปลี่ยนปก
             </button>
-            <SectionNav current="staff" />
+            <SectionNav current="staff" variant="compact" />
           </div>
         </div>
 
@@ -368,7 +369,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           </div>
         )}
         {/* Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {[
             ['เกมในร้าน', `${stats.inStoreCount}`],
             ['ซ่อนอยู่', `${stats.hiddenCount}`],
@@ -381,6 +382,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <div className="text-lg font-extrabold text-[#503520]">{val}</div>
             </div>
           ))}
+          <StorageUsageCard production={production} gameBytes={catalog.cloudPayloadBytes} />
         </div>
 
         {/* Toolbar: Search, Filter, Import/Export */}
