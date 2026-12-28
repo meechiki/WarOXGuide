@@ -1,5 +1,6 @@
 'use client';
 import GameCover from './GameCover';
+import { useImageSource } from './FirestoreImage';
 import './cozy.css';
 import { useEffect, useState } from 'react';
 import { BarChart2, ChevronLeft, Clock, Dices, Layers, Image as ImageIcon, PlayCircle, Users, BookOpen, X, Trophy, ArrowUp, Maximize } from 'lucide-react';
@@ -7,6 +8,12 @@ import type { Game } from './GameCard';
 import { videoSource } from '../lib/videoUrl';
 import { gameDisplayNames } from '../lib/gamePresentation';
 
+function SetupImage({value,index,onExpand}:{value:string;index:number;onExpand:(src:string)=>void}){
+ const image=useImageSource<HTMLButtonElement>(value,true);
+ return <button ref={image.ref} type="button" disabled={!image.src} onClick={()=>image.src && onExpand(image.src)} className="detail-setup-image relative block w-full cursor-zoom-in rounded-xl overflow-hidden" aria-label={`ขยายรูปวิธีเตรียมเกม ภาพ ${index+1}`}>
+  {image.src?<><img src={image.src} alt={`วิธีเตรียมเกม ภาพ ${index+1}`} className="block w-full h-auto" loading="lazy"/><span className="detail-zoom-mark" aria-hidden="true"><Maximize size={20}/></span></>:<div className="min-h-24 flex items-center justify-center text-sm">{image.pending?'กำลังโหลดรูป…':'ไม่สามารถโหลดรูปได้'}</div>}
+ </button>;
+}
 function RelatedGameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
  const { displayName, subtitle } = gameDisplayNames(game.name, game.thaiName);
  const time = game.time ? String(game.time).replace(/\s*(นาที|min\.?|m)$/i, '').trim() + ' นาที' : 'ยังไม่ระบุเวลา';
@@ -29,7 +36,7 @@ const card = 'bg-white rounded-2xl border border-[#EFE6D8] p-4 shadow-xs';
 export default function GameDetail({game:g,requiredGame,onBack,backHref,relatedGames=[],onRelatedOpen}:Props) {
  const video = videoSource(g.videoUrl);
  const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
- const banner = g.banner?.startsWith('/images/') ? base + g.banner : g.banner;
+ const {src:banner}=useImageSource(g.banner);
  const duration = g.time ? String(g.time).replace(/\s*(นาที|min\.?|m)$/i,'').trim()+' นาที' : 'ยังไม่ระบุ';
  const { displayName, subtitle } = gameDisplayNames(g.name, g.thaiName);
  const [failedBanner, setFailedBanner] = useState<string | null>(null);
@@ -57,7 +64,7 @@ export default function GameDetail({game:g,requiredGame,onBack,backHref,relatedG
   {g.requiresGameId && <p className="detail-required">ต้องใช้เกมหลัก {requiredGame&&<a className="underline" href={`${base}/?game=${encodeURIComponent(requiredGame.id)}`}>{requiredGame.thaiName||requiredGame.name}</a>}</p>}
   <section className={card}><div className="detail-section-heading"><h2><BookOpen size={18}/>รายละเอียดเกม</h2></div><p className={`text-sm whitespace-pre-line ${g.desc?.trim() ? '' : 'detail-empty-copy'}`}>{g.desc?.trim() || 'กำลังจัดทำข้อมูลเกม'}</p></section>
   <section className={card}><div className="detail-section-heading"><h2><Trophy size={18}/>วิธีเล่นและเงื่อนไขการชนะ</h2></div><p className={`text-sm whitespace-pre-line ${[g.rules,g.win].filter(Boolean).length ? '' : 'detail-empty-copy'}`}>{[g.rules,g.win].filter(Boolean).join('\n\n')||'รอพนักงานเพิ่มข้อมูล'}</p></section>
-  <section className={card}><div className="detail-section-heading"><h2><Dices size={18}/>วิธีเตรียมเกม</h2></div>{g.setupImages?.filter(Boolean).length? <div className="space-y-3 mt-1">{g.setupImages.filter(Boolean).map((url,i)=><button key={`${g.id}-setup-${i}`} type="button" onClick={()=>setExpandedImage(url.startsWith('/images/') ? base + url : url)} className="detail-setup-image relative block w-full cursor-zoom-in rounded-xl overflow-hidden" aria-label={`ขยายรูปวิธีเตรียมเกม ภาพ ${i+1}`}><img src={url.startsWith('/images/') ? base + url : url} alt={`วิธีเตรียมเกม ภาพ ${i+1}`} className="block w-full h-auto" loading="lazy"/><span className="detail-zoom-mark" aria-hidden="true"><Maximize size={20}/></span></button>)}</div>:<div className="detail-setup-placeholder"><ImageIcon size={26} aria-hidden="true"/><p className="detail-empty-copy">กำลังจัดทำภาพตัวอย่าง</p></div>}</section>
+  <section className={card}><div className="detail-section-heading"><h2><Dices size={18}/>วิธีเตรียมเกม</h2></div>{g.setupImages?.filter(Boolean).length? <div className="space-y-3 mt-1">{g.setupImages.filter(Boolean).map((url,i)=><SetupImage key={`${g.id}-setup-${i}`} value={url} index={i} onExpand={setExpandedImage}/>)}</div>:<div className="detail-setup-placeholder"><ImageIcon size={26} aria-hidden="true"/><p className="detail-empty-copy">กำลังจัดทำภาพตัวอย่าง</p></div>}</section>
   <section className={card}><div className="detail-section-heading"><h2><PlayCircle size={18}/>คลิปสอนเล่น</h2></div>{video?.type==='youtube'?<iframe title={`คลิปสอนเล่น ${g.name}`} src={video.url} className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen loading="lazy"/>:video?.type==='file'?<video controls playsInline className="w-full rounded-xl" src={video.url}/>:<p className="detail-empty-copy text-sm">ยังไม่มีคลิปสอนเล่น</p>}</section>
   {relatedGames.length > 0 && onRelatedOpen && <section className={card}><div className="detail-section-heading"><h2><BookOpen size={18}/>เกมแนวใกล้เคียง</h2></div><div className="detail-related-scroll" aria-label="เกมแนวใกล้เคียง เลื่อนแนวนอน" tabIndex={0}>{relatedGames.map(game => <RelatedGameCard key={game.id} game={game} onOpen={()=>onRelatedOpen(game)}/>)}</div></section>}
   <button type="button" className="detail-top" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}><ArrowUp size={18}/>กลับขึ้นด้านบน</button>

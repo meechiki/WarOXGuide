@@ -38,9 +38,14 @@ import {
   prepareBannerImage,
   saveSiteBanners,
   textBoxStyle,
-  useSiteBanners,
+  useSiteBannersState,
+  loadSiteBanners,
+  type SiteBanners,
 } from '../lib/themeAssets';
 import BannerTextContent from './BannerTextContent';
+import { isProduction,isImageReference,getImageSource } from '../lib/firebaseCatalog';
+import FirestoreImage from './FirestoreImage';
+import { imageBytes } from '../lib/prepareGameImage';
 
 type EyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
@@ -59,28 +64,34 @@ function ExtraImageCard({
   spec,
   value,
   onSave,
+  onPending,
 }: {
   spec: ExtraImageSpec;
   value: string;
   onSave: (key: AssetKey, next: string) => void;
+  onPending: (delta:number)=>void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [urlDraft, setUrlDraft] = useState(value.startsWith('data:') ? '' : value);
+  const [urlDraft, setUrlDraft] = useState(value.startsWith('data:') || isImageReference(value) ? '' : value);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [compression,setCompression]=useState('');
 
   async function handleFile(file?: File) {
     if (!file) return;
     setBusy(true);
+    onPending(1);
     setError('');
     try {
-      const prepared = await prepareBannerImage(file, 900, true);
+      const prepared=await prepareBannerImage(file,spec.key.startsWith('homeIcon')||spec.key==='finderRandomArt'?'icon':'art');
+      setCompression(`ต้นฉบับ ${(file.size/1000).toFixed(1)} KB → WebP ${(imageBytes(prepared)/1000).toFixed(1)} KB`);
       onSave(spec.key, prepared);
       setUrlDraft('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'อัปโหลดไม่สำเร็จ');
     } finally {
       setBusy(false);
+      onPending(-1);
     }
   }
 
@@ -107,7 +118,7 @@ function ExtraImageCard({
           }}
         >
           {value ? (
-            <img src={value} alt={spec.title} className="h-full w-full object-contain" />
+            <FirestoreImage src={value} alt={spec.title} className="h-full w-full object-contain" />
           ) : (
             <span className="text-[10px] font-semibold text-[#9A7A58] text-center px-1">ค่าเดิม</span>
           )}
@@ -121,7 +132,7 @@ function ExtraImageCard({
               className="inline-flex items-center gap-1 rounded-lg bg-[#75492A] px-2.5 py-1.5 text-[11px] font-bold text-[#FFF6DC] disabled:opacity-50 cursor-pointer"
             >
               <Upload size={12} />
-              {busy ? 'กำลังย่อ…' : 'เลือกรูป PNG'}
+              {busy ? 'กำลังย่อ…' : 'เลือกรูป'}
             </button>
             <input
               ref={inputRef}
@@ -168,13 +179,66 @@ function ExtraImageCard({
           </div>
         </div>
       </div>
+      {compression && <p className="text-xs text-green-800">{compression}</p>}
       {error && <p className="text-[11px] font-semibold text-[#B93824]">{error}</p>}
     </div>
   );
 }
 
 export default function StaffBannerManager({ gameCount }: { gameCount: number }) {
-  const banners = useSiteBanners();
+  const cloud = useSiteBannersState();
+  const [draft,setDraft] = useState<SiteBanners | null>(null);
+  const [draftRevision,setDraftRevision] = useState(0);
+  const [publishing,setPublishing] = useState(false);
+  const [publishNotice,setPublishNotice] = useState('');
+  const [pendingFiles,setPendingFiles] = useState(0);
+  const banners = draft ?? cloud.banners;
+  function updateDraft(next:SiteBanners) {
+    if (draft === null) setDraftRevision(cloud.revision);
+    setDraft(next);
+    setPublishNotice('');
+  }
+  async function publish() {
+    if (!cloud.ready || publishing || pendingFiles || busy || !draft) return;
+    setPublishing(true);
+    setPublishNotice('');
+    try {
+      await saveSiteBanners(draft,draftRevision);
+      setDraft(null);
+      setPublishNotice(isProduction()?'เผยแพร่แล้ว · ซิงก์กับหน้าลูกค้า':'บันทึกตัวอย่างในเครื่องแล้ว');
+    } catch (err) {
+      setPublishNotice(err instanceof Error ? err.message : 'บันทึกไม่สำเร็จ');
+    } finally { setPublishing(false); }
+  }
+  async function downloadConfig() {
+    const value={...(draft ?? cloud.banners)};
+    try{
+      for(const key of [...BANNER_SPECS,...EXTRA_IMAGE_SPECS].map(s=>s.key)){
+        const src=value[key];
+        if(src && isImageReference(src))value[key]=await getImageSource(src);
+      }
+    }catch{setPublishNotice('สำรองรูปจาก Firebase ไม่สำเร็จ กรุณาลองอีกครั้ง');return;}
+    const url = URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));
+    const link=document.createElement('a');
+    link.href=url;link.download='warox-banner-backup.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function importConfig(file?:File) {
+    if (!file) return;
+    try {
+      if(file.size>50*1024*1024) throw Error('ไฟล์สำรองใหญ่เกินกำหนด');
+      const value=JSON.parse(await file.text()) as SiteBanners;
+      if(!value || typeof value!=='object' || Array.isArray(value))throw Error('ไฟล์ไม่ถูกต้อง');
+      if(!window.confirm('นำเข้าค่าจากไฟล์เป็นฉบับร่าง? ยังไม่เปลี่ยนหน้าลูกค้าจนกดเผยแพร่'))return;
+      const clean:SiteBanners={};
+      for(const key of [...BANNER_SPECS,...EXTRA_IMAGE_SPECS].map(s=>s.key)){
+        if(typeof value[key]==='string' && /^(https:\/\/|data:image\/(jpeg|png|webp);base64,|\/images\/)/.test(value[key]!))clean[key]=value[key];
+      }
+      // Import only images; existing text positions remain intact.
+      updateDraft({...banners,...clean});
+      setPublishNotice('นำเข้ารูปแล้ว ตรวจสอบก่อนเผยแพร่');
+    }catch(err){setPublishNotice(err instanceof Error?err.message:'เปิดไฟล์ไม่สำเร็จ');}
+  }
   const [activeTab, setActiveTab] = useState<BannerKey>('homeHero');
   const [selectedBoxId, setSelectedBoxId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -189,6 +253,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
   const [urlDraft, setUrlDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [bannerCompression,setBannerCompression]=useState('');
   const supportsEyeDropper = typeof window !== 'undefined' && 'EyeDropper' in window;
 
   const spec = BANNER_SPECS.find((s) => s.key === activeTab)!;
@@ -200,14 +265,18 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
   const menuPos: MenuPosition = banners.menuPosition || DEFAULT_MENU_POSITION;
 
   function saveAsset(key: AssetKey, nextValue: string) {
-    const updated = { ...banners };
-    if (nextValue) updated[key] = nextValue;
-    else delete updated[key];
-    saveSiteBanners(updated);
+    if (draft === null) setDraftRevision(cloud.revision);
+    setDraft(previous=>{
+      const updated={...(previous ?? cloud.banners)};
+      if(nextValue)updated[key]=nextValue;
+      else delete updated[key];
+      return updated;
+    });
+    setPublishNotice('');
   }
 
   function saveBoxes(nextBoxes: BannerTextBox[]) {
-    saveSiteBanners({
+    updateDraft({
       ...banners,
       textBoxes: { ...(banners.textBoxes || {}), [activeTab]: nextBoxes },
     });
@@ -255,7 +324,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
   }
 
   function saveMenuPos(pos: MenuPosition) {
-    saveSiteBanners({ ...banners, menuPosition: pos });
+    updateDraft({ ...banners, menuPosition: pos });
   }
 
   function resetCurrentPageBanner() {
@@ -266,7 +335,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
       delete next[activeTab];
       updated.textBoxes = next;
     }
-    saveSiteBanners(updated);
+    updateDraft(updated);
     setSelectedBoxId(null);
     setUrlDraft('');
   }
@@ -276,7 +345,8 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
     setBusy(true);
     setErrorMsg('');
     try {
-      const prepared = await prepareBannerImage(file, spec.width * 2, true);
+      const prepared=await prepareBannerImage(file,activeTab==='homeHero'?'homeHero':'pageBanner');
+      setBannerCompression(`ต้นฉบับ ${(file.size/1000).toFixed(1)} KB → WebP ${(imageBytes(prepared)/1000).toFixed(1)} KB`);
       saveAsset(activeTab, prepared);
       setUrlDraft('');
     } catch (err) {
@@ -346,6 +416,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
               type="button"
               onClick={() => {
                 setActiveTab(s.key);
+                setBannerCompression('');
                 setSelectedBoxId(null);
                 setErrorMsg('');
                 setUrlDraft('');
@@ -363,9 +434,22 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
       </div>
 
       <p className="text-[11px] text-[#79532E]">
-        ทุกการแก้ไขมีผลทันที · ตัวอย่างใช้สัดส่วนเดียวกับหน้าจริงแม้ขนาดหน้าจอแตกต่างกัน · ลากข้อความและปุ่ม 3 ขีดเพื่อย้ายตำแหน่ง
+        ปรับรูปและข้อความในฉบับร่างก่อน กดบันทึกหรือเผยแพร่เมื่อเรียบร้อย · ลากข้อความและปุ่ม 3 ขีดเพื่อย้ายตำแหน่ง
       </p>
 
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={!cloud.ready || !draft || publishing || busy || pendingFiles>0} onClick={()=>void publish()} className="rounded-xl bg-[#75492A] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+          {publishing?'กำลังบันทึก…':isProduction()?'เผยแพร่หน้าลูกค้า':'บันทึกตัวอย่าง'}
+        </button>
+        <button type="button" disabled={publishing || busy || pendingFiles>0} onClick={()=>{setDraft(null);setPublishNotice('');}} className="rounded-xl border px-3 py-2 text-xs">ทิ้งฉบับร่าง</button>
+        <button type="button" onClick={()=>void downloadConfig()} className="rounded-xl border px-3 py-2 text-xs">สำรองรูป (JSON)</button>
+        <label className="rounded-xl border px-3 py-2 text-xs cursor-pointer">นำเข้ารูปสำรอง
+          <input type="file" accept="application/json,.json" hidden disabled={!cloud.ready || publishing || busy || pendingFiles>0} onChange={e=>{void importConfig(e.target.files?.[0]);e.target.value='';}}/>
+        </label>
+        {isProduction() && <button type="button" disabled={!cloud.ready || publishing || busy || pendingFiles>0} onClick={()=>{if(window.confirm('นำรูปและการตั้งค่าจาก Local Storage ของเครื่องนี้มาเป็นฉบับร่าง?'))updateDraft({...banners,...loadSiteBanners()});}} className="rounded-xl border px-3 py-2 text-xs">นำค่าจากเครื่องเดิม</button>}
+      </div>
+      {(!cloud.ready || cloud.error || publishNotice) && <p role="status" className="text-xs text-[#79532E]">{cloud.error || publishNotice || 'กำลังโหลดการตั้งค่า…'}</p>}
+      <fieldset disabled={!cloud.ready || publishing || busy || pendingFiles>0} className="space-y-3 min-w-0">
       {/* Main Banner Editor */}
       <div className="rounded-2xl border border-[#E5D8C8] bg-[#FFFAF1] p-3.5 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -393,7 +477,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
           }}
         >
           {previewSrc ? (
-            <img
+            <FirestoreImage
               src={previewSrc}
               alt={`ตัวอย่าง ${spec.title}`}
               className="pointer-events-none block h-full w-full object-cover"
@@ -532,6 +616,7 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
             คืนค่าหน้านี้
           </button>
         </div>
+        {bannerCompression && <p className="text-xs text-green-800">{bannerCompression}</p>}
         {errorMsg && <p className="text-xs font-semibold text-[#B93824]">{errorMsg}</p>}
 
         {/* Multi Text Box List + Editor */}
@@ -761,11 +846,13 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
                 spec={extra}
                 value={banners[extra.key] || ''}
                 onSave={saveAsset}
+                onPending={delta=>setPendingFiles(n=>n+delta)}
               />
             ))}
           </div>
         </div>
       )}
+      </fieldset>
     </section>
   );
 }
