@@ -33,7 +33,7 @@ import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
-import { getBannerTextConfig, useSiteBanners } from '../lib/themeAssets';
+import { DEFAULT_MENU_POSITION, getBannerTextConfig, useSiteBanners } from '../lib/themeAssets';
 import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -87,6 +87,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const libraryBannerSrc = siteBanners.libraryBanner || `${BASE_PATH}/images/library-header-bg.webp`;
   const libraryText = getBannerTextConfig(siteBanners, 'libraryBanner');
   const finderText = getBannerTextConfig(siteBanners, 'finderBanner');
+  const menuPos = siteBanners.menuPosition || DEFAULT_MENU_POSITION;
   const renderLibrarySubtitle = (text: string) => {
     const countText = countsReady ? String(visibleGames.length) : '…';
     if (!text.includes('{count}')) return text;
@@ -414,32 +415,39 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} bannerUrl={siteBanners.finderBanner} textConfig={finderText} />}
       </main>
 
-      {/* Locked 3-line menu button: rendered outside <main> so no page layer can ever block clicks */}
+      {/* Locked 3-line menu button inside exact frame layer: zero calc bugs, identical on all 3 pages */}
       {page !== 'detail' && (
         <>
-          <button
-            type="button"
-            aria-label="เมนู"
-            aria-expanded={menuOpen}
-            aria-controls="warox-customer-menu"
-            onClick={() => setMenuOpen(v => !v)}
-            className="warox-global-menu-btn"
-          >
-            <Menu size={24} aria-hidden="true" />
-          </button>
           {menuOpen && (
-            <>
-              <button
-                type="button"
-                className="fantasy-menu-dismiss warox-global-menu-dismiss"
-                aria-label="ปิดเมนู"
-                onClick={() => setMenuOpen(false)}
-              />
-              <div id="warox-customer-menu" className="fantasy-menu-panel warox-global-menu-panel">
+            <button
+              type="button"
+              className="fantasy-menu-dismiss warox-global-menu-dismiss"
+              aria-label="ปิดเมนู"
+              onClick={() => setMenuOpen(false)}
+            />
+          )}
+          <div className="warox-fixed-frame-layer">
+            <button
+              type="button"
+              aria-label="เมนู"
+              aria-expanded={menuOpen}
+              aria-controls="warox-customer-menu"
+              onClick={() => setMenuOpen(v => !v)}
+              className="warox-global-menu-btn"
+              style={{ top: `${menuPos.top}px`, right: `${menuPos.right}px` }}
+            >
+              <Menu size={24} aria-hidden="true" />
+            </button>
+            {menuOpen && (
+              <div
+                id="warox-customer-menu"
+                className="fantasy-menu-panel warox-global-menu-panel"
+                style={{ top: `${menuPos.top + 52}px`, right: `${menuPos.right}px` }}
+              >
                 <SectionNav current="customer" variant="fantasy" />
               </div>
-            </>
-          )}
+            )}
+          </div>
         </>
       )}
 

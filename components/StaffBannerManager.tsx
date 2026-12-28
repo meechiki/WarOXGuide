@@ -21,6 +21,8 @@ import {
   type BannerKey,
   type BannerSpec,
   type BannerTextConfig,
+  DEFAULT_MENU_POSITION,
+  type MenuPosition,
   getBannerTextConfig,
   prepareBannerImage,
   saveSiteBanners,
@@ -62,20 +64,24 @@ function BannerEditorCard({
   spec,
   imageValue,
   textConfig,
+  menuPos,
   onSaveImage,
   onSaveText,
+  onSaveMenuPos,
   onResetAll,
 }: {
   spec: BannerSpec;
   imageValue: string;
   textConfig: BannerTextConfig;
+  menuPos: MenuPosition;
   onSaveImage: (key: BannerKey, next: string) => void;
   onSaveText: (key: BannerKey, next: BannerTextConfig) => void;
+  onSaveMenuPos: (pos: MenuPosition) => void;
   onResetAll: (key: BannerKey) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef(false);
+  const draggingRef = useRef<'text' | 'menu' | null>(null);
   const [urlDraft, setUrlDraft] = useState(imageValue.startsWith('data:') ? '' : imageValue);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -93,6 +99,17 @@ function BannerEditorCard({
     const x = Math.max(8, Math.min(92, Math.round(((clientX - rect.left) / rect.width) * 100)));
     const y = Math.max(12, Math.min(88, Math.round(((clientY - rect.top) / rect.height) * 100)));
     patchText({ x, y });
+  }
+
+  function updateMenuPosFromPointer(clientX: number, clientY: number) {
+    const el = previewRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    // Map preview coordinates to a 414px reference frame width so it matches real screen px
+    const scale = 414 / rect.width;
+    const top = Math.max(0, Math.min(180, Math.round((clientY - rect.top - 18) * scale)));
+    const right = Math.max(0, Math.min(340, Math.round((rect.right - clientX - 18) * scale)));
+    onSaveMenuPos({ top, right });
   }
 
   async function handleFile(file?: File) {
@@ -134,13 +151,14 @@ function BannerEditorCard({
         style={{ aspectRatio: `${spec.width} / ${spec.height}`, containerType: 'inline-size' }}
         onPointerMove={(e) => {
           if (!draggingRef.current) return;
-          updatePositionFromPointer(e.clientX, e.clientY);
+          if (draggingRef.current === 'text') updatePositionFromPointer(e.clientX, e.clientY);
+          if (draggingRef.current === 'menu') updateMenuPosFromPointer(e.clientX, e.clientY);
         }}
         onPointerUp={() => {
-          draggingRef.current = false;
+          draggingRef.current = null;
         }}
         onPointerLeave={() => {
-          draggingRef.current = false;
+          draggingRef.current = null;
         }}
       >
         {previewSrc ? (
@@ -163,7 +181,7 @@ function BannerEditorCard({
             aria-label="ลากเพื่อย้ายตำแหน่งข้อความ"
             title="ลากเพื่อย้ายตำแหน่งข้อความบนรูปปก"
             onPointerDown={(e) => {
-              draggingRef.current = true;
+              draggingRef.current = 'text';
               (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
               updatePositionFromPointer(e.clientX, e.clientY);
             }}
@@ -208,13 +226,25 @@ function BannerEditorCard({
           </div>
         )}
 
-        {/* Locked 3-line hamburger button zone indicator */}
+        {/* Draggable 3-line hamburger button (shared position across Home, Library, and Recommendation) */}
         <div
-          aria-hidden="true"
-          title="ตำแหน่งปุ่ม 3 ขีด (ห้ามย้าย/ห้ามวางข้อความทับ)"
-          className="pointer-events-none absolute right-2 top-2 z-[3] flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/90 text-[#503520] shadow-sm"
+          role="button"
+          tabIndex={0}
+          aria-label="ลากเพื่อย้ายปุ่ม 3 ขีด"
+          title="ลากเพื่อย้ายปุ่ม 3 ขีด (ตำแหน่งเดียวทั้ง 3 หน้า)"
+          onPointerDown={(e) => {
+            e.stopPropagation();
+            draggingRef.current = 'menu';
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            updateMenuPosFromPointer(e.clientX, e.clientY);
+          }}
+          style={{
+            top: `${(menuPos.top / 414) * 100}%`,
+            right: `${(menuPos.right / 414) * 100}%`,
+          }}
+          className="absolute z-[3] flex h-9 w-9 cursor-grab items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/95 text-[#503520] shadow-sm active:cursor-grabbing"
         >
-          <Menu size={18} />
+          <Menu size={18} className="pointer-events-none" />
         </div>
       </div>
 
@@ -448,9 +478,18 @@ function BannerEditorCard({
         )}
       </div>
 
-      <p className="text-[11px] text-[#8C6D4F]">
-        <strong className="text-[#B93824]">ตำแหน่งปุ่ม 3 ขีดคงที่:</strong> {spec.menuSafeZoneNote} · ปุ่มล่าง 3 ปุ่มถูกล็อกตำแหน่งถาวร
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8C6D4F]">
+        <span>
+          <strong className="text-[#B93824]">ปุ่ม 3 ขีด (ลากย้ายบนภาพได้):</strong> ใช้ตำแหน่งเดียวกันทั้ง 3 หน้า (บน: {menuPos.top}px, ขวา: {menuPos.right}px)
+        </span>
+        <button
+          type="button"
+          onClick={() => onSaveMenuPos(DEFAULT_MENU_POSITION)}
+          className="rounded-lg border border-[#DFCCA9] bg-white px-2 py-0.5 font-bold text-[#6B4223] cursor-pointer"
+        >
+          รีเซ็ตปุ่ม 3 ขีดมุมขวาบน
+        </button>
+      </div>
       {message && <p className="text-xs font-semibold text-[#2F6B24]">{message}</p>}
     </div>
   );
@@ -472,6 +511,10 @@ export default function StaffBannerManager() {
       text: { ...(banners.text || {}), [key]: nextText },
     };
     saveSiteBanners(updated);
+  }
+
+  function updateMenuPos(pos: MenuPosition) {
+    saveSiteBanners({ ...banners, menuPosition: pos });
   }
 
   function resetAll(key: BannerKey) {
@@ -511,8 +554,10 @@ export default function StaffBannerManager() {
             spec={spec}
             imageValue={banners[spec.key] || ''}
             textConfig={getBannerTextConfig(banners, spec.key)}
+            menuPos={banners.menuPosition || DEFAULT_MENU_POSITION}
             onSaveImage={updateImage}
             onSaveText={updateText}
+            onSaveMenuPos={updateMenuPos}
             onResetAll={resetAll}
           />
         ))}

@@ -21,8 +21,16 @@ export type BannerTextConfig = {
   backdrop: BannerBackdrop;
 };
 
+export type MenuPosition = {
+  top: number;
+  right: number;
+};
+
+export const DEFAULT_MENU_POSITION: MenuPosition = { top: 12, right: 12 };
+
 export type SiteBanners = Partial<Record<BannerKey, string>> & {
   text?: Partial<Record<BannerKey, BannerTextConfig>>;
+  menuPosition?: MenuPosition;
 };
 
 export const SITE_BANNERS_KEY = 'warox-site-banners-v1';

@@ -799,15 +799,22 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
 .finder-leaf-left{left:48px}
 .finder-leaf-right{right:48px;transform:scaleX(-1)}
 
-/* === Locked global 3-line menu button: identical size & position across Home, Library, and Recommendation ===
-   Anchored to left:50% (same coordinate system as Bottom Dock) so scrollbar presence NEVER shifts it. */
-.warox-global-menu-btn{
+/* === Locked global 3-line menu button inside exact frame layer ===
+   Same left:50%/translateX(-50%)/width as the frame & Bottom Dock: zero calc bugs, identical on all 3 pages. */
+.warox-fixed-frame-layer{
  position:fixed;
- top:12px;
+ top:0;
  left:50%;
- right:auto;
- transform:translateX(calc(var(--cozy-frame) / 2 - 58px));
+ transform:translateX(-50%);
+ width:var(--cozy-frame);
+ height:0;
+ pointer-events:none;
  z-index:60;
+}
+.warox-global-menu-btn{
+ position:absolute;
+ top:12px;
+ right:12px;
  display:grid;place-items:center;
  width:46px;height:46px;min-width:46px;min-height:46px;
  padding:0;margin:0;
@@ -825,11 +832,11 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
 }
 .warox-global-menu-dismiss{position:fixed!important;inset:0!important;z-index:59!important}
 .warox-global-menu-panel{
- position:fixed!important;
- top:64px!important;
- left:50%!important;
- right:auto!important;
- transform:translateX(calc(var(--cozy-frame) / 2 - 12px - min(195px,52vw)))!important;
+ position:absolute!important;
+ top:64px;
+ right:12px;
+ left:auto!important;
+ transform:none!important;
  width:min(195px,52vw)!important;
  z-index:61!important;
  pointer-events:auto!important;
