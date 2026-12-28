@@ -1,4 +1,5 @@
 'use client';
+import FirestoreImage from './FirestoreImage';
 import {useState,useEffect} from 'react';
 import {Sparkles,Zap,ArrowLeft,ArrowRight,Users,Clock,BookOpen,Scale,Search,Dices} from 'lucide-react';
 import GameCard,{type Game} from './GameCard';
@@ -53,7 +54,7 @@ export default function SmartFinder({
  {view==='home'&&<div className="cozy-finder-home">
   <header data-banner-frame="finderBanner" className={`cozy-finder-heading${bannerUrl ? ' has-custom-banner' : ''}`} style={bannerUrl ? { containerType: 'inline-size' } : undefined}>
    {bannerUrl && (
-    <img className="cozy-finder-bg-banner" src={bannerUrl} alt="" aria-hidden="true" />
+    <FirestoreImage className="cozy-finder-bg-banner" src={bannerUrl} alt="" aria-hidden="true" />
    )}
    {!bannerUrl && (
     <>
@@ -76,9 +77,9 @@ export default function SmartFinder({
    )}
   </header>
   <div className="cozy-finder-actions">
-   {([{title:'แนะนำเกมด่วน',desc:'เลือกไม่กี่ข้อ ก็ได้เกมที่เล่นได้ทันที เหมาะสำหรับคนที่อยากเริ่มเล่นเลย!',cta:'เริ่มเลย',Icon:Zap,mode:'quick',customArt:quickArt},{title:'ค้นหาเกมที่ใช่',desc:'ตอบคำถามสั้น ๆ เพื่อให้เราแนะนำเกมที่ตรงกับกลุ่มของคุณมากที่สุด',cta:'เริ่มค้นหา',Icon:Search,mode:'quiz',customArt:quizArt}] as const).map(({title,desc,cta,Icon,mode,customArt})=><button key={mode} type="button" onClick={()=>{setStep(0);if(mode==='quick')setA(old=>({...initial,count:old.count}));setView(mode)}} className={'cozy-finder-action cozy-finder-'+mode}>{customArt ? <img src={customArt} alt="" aria-hidden="true" className="finder-mascot-custom-img"/> : <span aria-hidden="true" className={'finder-mascot-art finder-art-'+mode}/>}<span className="finder-action-copy"><strong><Icon aria-hidden="true"/>{title}</strong><small>{desc}</small><span className="finder-cta">{cta} <ArrowRight aria-hidden="true"/></span></span></button>)}
+   {([{title:'แนะนำเกมด่วน',desc:'เลือกไม่กี่ข้อ ก็ได้เกมที่เล่นได้ทันที เหมาะสำหรับคนที่อยากเริ่มเล่นเลย!',cta:'เริ่มเลย',Icon:Zap,mode:'quick',customArt:quickArt},{title:'ค้นหาเกมที่ใช่',desc:'ตอบคำถามสั้น ๆ เพื่อให้เราแนะนำเกมที่ตรงกับกลุ่มของคุณมากที่สุด',cta:'เริ่มค้นหา',Icon:Search,mode:'quiz',customArt:quizArt}] as const).map(({title,desc,cta,Icon,mode,customArt})=><button key={mode} type="button" onClick={()=>{setStep(0);if(mode==='quick')setA(old=>({...initial,count:old.count}));setView(mode)}} className={'cozy-finder-action cozy-finder-'+mode}>{customArt ? <FirestoreImage src={customArt} alt="" aria-hidden="true" className="finder-mascot-custom-img"/> : <span aria-hidden="true" className={'finder-mascot-art finder-art-'+mode}/>}<span className="finder-action-copy"><strong><Icon aria-hidden="true"/>{title}</strong><small>{desc}</small><span className="finder-cta">{cta} <ArrowRight aria-hidden="true"/></span></span></button>)}
   </div>
-  <button type="button" className="cozy-random-action" onClick={()=>{setDrawn([]);setRandomId('');setView('random')}}>{randomArt ? <img src={randomArt} alt="" aria-hidden="true" className="finder-random-custom-img"/> : <span aria-hidden="true" className="finder-random-art"/>}<span><strong>เลือกไม่ถูก? ให้เราสุ่ม!</strong><small>ลองเปิดประสบการณ์กับเกมใหม่ ๆ</small></span><span className="finder-random-arrow"><ArrowRight aria-hidden="true"/></span></button>
+  <button type="button" className="cozy-random-action" onClick={()=>{setDrawn([]);setRandomId('');setView('random')}}>{randomArt ? <FirestoreImage src={randomArt} alt="" aria-hidden="true" className="finder-random-custom-img"/> : <span aria-hidden="true" className="finder-random-art"/>}<span><strong>เลือกไม่ถูก? ให้เราสุ่ม!</strong><small>ลองเปิดประสบการณ์กับเกมใหม่ ๆ</small></span><span className="finder-random-arrow"><ArrowRight aria-hidden="true"/></span></button>
  </div>}
  {view==='random'&&<div className="cozy-finder-card space-y-4"><h1 className="cozy-finder-plaque"><Dices size={20}/>มากันกี่คน?</h1>{count}<button type="button" className={primary+' w-full'} onClick={draw}>สุ่มเกมเลย</button></div>}
  {view==='randomResult'&&<div className="cozy-finder-card space-y-4"><h1 className="cozy-finder-plaque"><Dices size={20}/>เกมที่สุ่มได้</h1>{randomGame?<GameCard game={randomGame} onOpen={()=>onOpen(randomGame)}/>:<p>ไม่พบเกมที่รองรับจำนวนผู้เล่นนี้</p>}<button type="button" className={primary+' w-full'} onClick={draw}>สุ่มใหม่</button><button type="button" className={button+' w-full'} onClick={()=>{setDrawn([]);setView('random')}}>เปลี่ยนจำนวนผู้เล่น</button></div>}
