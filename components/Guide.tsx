@@ -275,7 +275,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
             <div className="cozy-shortcuts">
               <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}>{siteBanners.homeIconSearch ? <FirestoreImage src={siteBanners.homeIconSearch} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-dice"/>}<strong>ค้นหาเกม</strong></button>
-              <button type="button" onClick={()=>go('library')}>{siteBanners.homeIconLibrary ? <FirestoreImage src={siteBanners.homeIconLibrary} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-books"/>}<strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
+              <button type="button" onClick={()=>go('library')}>{siteBanners.homeIconLibrary ? <FirestoreImage src={siteBanners.homeIconLibrary} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-books"/>}<strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : catalogStatus==='error'?'ข้อมูลสำรอง':'กำลังโหลด…'}</small></button>
               <button type="button" onClick={()=>go('quiz')}>{siteBanners.homeIconQuiz ? <FirestoreImage src={siteBanners.homeIconQuiz} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-people"/>}<strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
               <button type="button" onClick={()=>aboutDialog.current?.showModal()}>{siteBanners.homeIconAbout ? <FirestoreImage src={siteBanners.homeIconAbout} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-cafe"/>}<strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
             </div>
@@ -327,7 +327,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
 
             {hasActiveFilters && <div className="warox-library-results">
-              <span role="status">พบ {countsReady ? filteredGames.length : '…'} เกม</span>
+              <span role="status">{catalogStatus==='error'?`พบ ${filteredGames.length} เกมจากข้อมูลสำรอง`:`พบ ${countsReady?filteredGames.length:'…'} เกม`}</span>
               <button type="button" onClick={clearFilters}><RotateCcw aria-hidden="true"/> ล้างตัวกรอง</button>
             </div>}
             <div className="warox-bookshelves" aria-label="ชั้นวางบอร์ดเกม">
