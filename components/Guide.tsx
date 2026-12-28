@@ -113,7 +113,8 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             top: `${box.y}%`,
             transform: 'translate(-50%, -50%)',
             textAlign: box.align,
-            maxWidth: '84%',
+            width: box.width ? `${box.width}%` : undefined,
+            maxWidth: '96%',
             pointerEvents: 'none',
             zIndex: 2,
             ...(box.backdrop === 'soft'

@@ -40,6 +40,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'not-in-store' | 'deleted'>('all');
   const [editing, setEditing] = useState<Game | null>(null);
+  const [editTab, setEditTab] = useState<'basic' | 'media' | 'tags'>('basic');
   const [showBannerManager, setShowBannerManager] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [setupImageInput, setSetupImageInput] = useState('');
@@ -465,7 +466,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                 <span className={missing.length?'text-red-700':'text-green-700'}>{missing.length?`ขาด: ${missing.join(', ')}`:'ข้อมูลครบ'}</span>
                 {g.inStore === false && !g.deletedAt && <span className="text-red-700 ml-2">ยังไม่เข้าร้าน</span>}{g.hidden && !g.deletedAt && <span className="text-red-700 ml-2">ซ่อน</span>}{g.deletedAt && <span className="text-red-700 ml-2">ลบแล้ว</span>}
               </td>
-              <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setSetupImageInput('');setEditing({...g});setDisplayName(combinedName(g));}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
+              <td className="p-3"><button type="button" disabled={Boolean(g.deletedAt)} onClick={()=>{setIsNew(false);setEditTab('basic');setSetupImageInput('');setEditing({...g});setDisplayName(combinedName(g));}} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><Edit3 size={14}/>แก้ไข</button></td>
               <td className="p-3"><a href={`${BASE_PATH}/qr/?id=${g.id}`} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border"><QrCode size={14}/>QR</a></td>
               <td className="p-3">{g.deletedAt?<button type="button" onClick={()=>restoreGame(g)} className="px-2 py-1 border rounded-lg text-green-700">กู้คืน</button>:<button type="button" onClick={()=>deleteGame(g)} className="inline-flex gap-1 items-center px-2 py-1 rounded-lg border text-red-700"><Trash2 size={14}/>ลบ</button>}</td>
             </tr>;})}</tbody>
@@ -473,174 +474,259 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         </div>
       </div>
 
-      {/* Edit / Add Modal */}
+      {/* Edit / Add Modal — cleanly split into 3 tabs */}
       {editing && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={saveEdit}
-            className="bg-white rounded-2xl border border-[#EFE6D8] w-full max-w-2xl max-h-[90dvh] overflow-y-auto p-5 space-y-3 shadow-xl"
+            className="bg-white rounded-2xl border border-[#EFE6D8] w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden shadow-xl"
           >
-            <div className="flex items-center justify-between pb-2 border-b border-[#F3EBDC]">
-              <h2 className="text-lg font-extrabold text-[#503520]">
-                {isNew ? `เพิ่มเกมใหม่ (${editing.id})` : `แก้ไขเกม ${editing.id}`}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setEditing(null)}
-                className="p-1.5 rounded-lg hover:bg-[#FAF6EE] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            {/* Modal Header + completeness checklist */}
+            <div className="p-4 pb-3 border-b border-[#F3EBDC] space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-extrabold text-[#503520]">
+                  {isNew ? `เพิ่มเกมใหม่ (${editing.id})` : `แก้ไขเกม ${editing.id}`}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setEditing(null)}
+                  className="p-1.5 rounded-lg hover:bg-[#FAF6EE] cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                {([
+                  ['รูปปก', Boolean(editing.cover?.trim())],
+                  ['วิธีเตรียม', Boolean(editing.setup?.trim() || editing.setupImages?.some(Boolean))],
+                  ['วิธีเล่น', Boolean(editing.rules?.trim())],
+                  ['คลิป', Boolean(editing.videoUrl?.trim())],
+                ] as const).map(([label, ok]) => (
+                  <span
+                    key={label}
+                    className={`rounded-full px-2.5 py-0.5 border ${
+                      ok
+                        ? 'bg-[#E1F2D5] border-[#B8D9A2] text-[#2F6B24]'
+                        : 'bg-[#FDF0EC] border-[#ECC0B3] text-[#A03324]'
+                    }`}
+                  >
+                    {ok ? '✓' : '✕'} {label}
+                  </span>
+                ))}
+              </div>
+              {/* 3 Tabs */}
+              <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F5EDE0] p-1">
+                {([
+                  ['basic', 'ข้อมูลหลัก'],
+                  ['media', 'รูป & คู่มือ'],
+                  ['tags', 'แท็กแนะนำเกม'],
+                ] as const).map(([tab, label]) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setEditTab(tab)}
+                    className={`rounded-lg py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                      editTab === tab
+                        ? 'bg-[#75492A] text-[#FFF6DC] shadow-xs'
+                        : 'text-[#6B4223] hover:bg-[#EFE2CE]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <h3 className="sm:col-span-2 text-sm font-bold text-[#503520] border-b border-[#F3EBDC] pb-1">ข้อมูลเกม</h3>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">ชื่อเกม *</span>
-                <input required value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="เช่น 7 Wonders 7 สิ่งมหัศจรรย์" className="w-full h-10 px-3 rounded-lg border border-[#E5D8C8]" />
-                <span className="block text-[11px] text-[#79532E]">พิมพ์ภาษาไทย อังกฤษ หรือทั้งสองภาษาในช่องเดียว</span>
-              </label>
-              <label className="space-y-1">
-                <span className="font-bold">จำนวนผู้เล่น (เช่น 2 - 4)</span>
-                <input
-                  value={editing.players}
-                  onChange={(e) => setEditing({ ...editing, players: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <label className="space-y-1">
-                  <span className="font-bold">ต่ำสุด (คน)</span>
-                  <input
-                    type="number"
-                    min={1}
-                    value={editing.lo}
-                    onChange={(e) => setEditing({ ...editing, lo: Number(e.target.value) })}
-                    className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                  />
-                </label>
-                <label className="space-y-1">
-                  <span className="font-bold">สูงสุด (คน)</span>
-                  <input
-                    type="number"
-                    min={1}
-                    value={editing.hi}
-                    onChange={(e) => setEditing({ ...editing, hi: Number(e.target.value) })}
-                    className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                  />
-                </label>
-              </div>
-              <label className="space-y-1">
-                <span className="font-bold">ประเภทเกม</span>
-                <select
-                  value={editing.type || ''}
-                  onChange={(e) => setEditing({ ...editing, type: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                >
-                  <option value="">ยังไม่ระบุ</option>
-                  <option value="ปาร์ตี้">ปาร์ตี้</option>
-                  <option value="กลยุทธ์">กลยุทธ์</option>
-                  <option value="ร่วมมือ">ร่วมมือ</option>
-                  <option value="จับโกหก">จับโกหก</option>
-                </select>
-              </label>
-              <div className="space-y-3">
-                {([{key:'tags',label:'ประเภทเพิ่มเติม',options:['ปาร์ตี้','กลยุทธ์','ร่วมมือ','จับโกหก','ครอบครัว','บลัฟ','สืบสวน','การ์ด','ความจำ','ความเร็ว','ทักษะทางกายภาพ','ภาษา','ใบ้คำ','เจรจา','บริหารทรัพยากร','ผจญภัย','ไขปริศนา','เสี่ยงดวง','สงคราม','สวมบทบาท','นามธรรม']},{key:'moods',label:'บรรยากาศ',options:['ชิล','เฮฮา','จริงจัง','ลุ้นระทึก','ปั่นเพื่อน']},{key:'groups',label:'เหมาะกับกลุ่ม',options:['แฟน','เพื่อน','ครอบครัว','เพื่อนร่วมงาน','คนเพิ่งรู้จัก']},{key:'mechanics',label:'กลไกเกม',options:['สะสมชุด','สร้างชุดการ์ด','สร้างกลไก','จัดวางแผ่นเกม','ประมูล','เจรจา','ทอยเต๋า','จัดการมือ','วางคนงาน','ควบคุมพื้นที่','ทรงตัว']}] as const).map(({key,label,options})=><fieldset key={key}><legend className="font-bold">{label}</legend><div className="flex flex-wrap gap-2">{[...new Set([...options,...(editing[key]||[])])].map(v=><label key={v} className="flex items-center gap-1 rounded-lg border px-2 py-1"><input type="checkbox" checked={(editing[key]||[]).includes(v)} onChange={e=>setEditing({...editing,[key]:e.target.checked?[...(editing[key]||[]),v]:(editing[key]||[]).filter(x=>x!==v)})}/>{v}</label>)}</div></fieldset>)}
-                <label className="block font-bold">รูปแบบการเล่น<select className="block w-full border rounded-lg p-2" value={editing.playMode||''} onChange={e=>setEditing({...editing,playMode:e.target.value})}>{['','แข่งขัน','ร่วมมือ','กึ่งร่วมมือ'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select></label>
-                <label className="block font-bold">ภาษาเกม<select className="block w-full border rounded-lg p-2" value={editing.language||''} onChange={e=>setEditing({...editing,language:e.target.value})}>{['','ภาษาไทย','อังกฤษ','ไม่พึ่งภาษา'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select></label>
-              </div>
-              <label className="space-y-1">
-                <span className="font-bold">ระดับความยาก</span>
-                <select
-                  value={editing.level || ''}
-                  onChange={(e) => setEditing({ ...editing, level: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                >
-                  <option value="">ยังไม่ระบุ</option>
-                  <option value="ง่าย">ง่าย</option>
-                  <option value="กลาง">กลาง</option>
-                  <option value="ยาก">ยาก</option>
-                </select>
-              </label>
-              <label className="space-y-1">
-                <span className="font-bold">เวลาเล่น (เช่น 30 - 45)</span>
-                <input
-                  value={editing.time || ''}
-                  onChange={(e) => setEditing({ ...editing, time: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="font-bold">อายุที่แนะนำ (เช่น 10+)</span>
-                <input
-                  value={editing.age || ''}
-                  onChange={(e) => setEditing({ ...editing, age: e.target.value })}
-                  className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <label className="sm:col-span-2 flex items-center gap-2 font-bold"><input type="checkbox" checked={editing.inStore !== false} onChange={e=>setEditing({...editing,inStore:e.target.checked})}/>เกมอยู่ในร้านแล้ว</label>
-              <label className="sm:col-span-2 flex items-center gap-2 font-bold"><input type="checkbox" checked={Boolean(editing.hidden)} onChange={e=>setEditing({...editing,hidden:e.target.checked})}/>ซ่อนเกมจากหน้าลูกค้า</label>
-              <h3 className="sm:col-span-2 text-sm font-bold text-[#503520] border-b border-[#F3EBDC] pb-1 pt-2">รูปและคลิป</h3>
-              <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
-              <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
-              <h3 className="sm:col-span-2 text-sm font-bold text-[#503520] border-b border-[#F3EBDC] pb-1 pt-2">คู่มือเกม</h3>
-              <label className="space-y-1 sm:col-span-2"><span className="font-bold">รุ่นและภาคของเกม</span><input value={editing.edition||''} onChange={e=>setEditing({...editing,edition:e.target.value})} className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"/></label>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">วิธีเตรียมเกม (Setup)</span>
-                <textarea
-                  rows={2}
-                  value={editing.setup || ''}
-                  onChange={(e) => setEditing({ ...editing, setup: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <div className="sm:col-span-2 space-y-2">
-                <h4 className="font-bold">รูปประกอบวิธีเตรียมเกม</h4>
-                {(editing.setupImages||[]).filter(Boolean).length > 0 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
-                      <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2">
-                        <img src={url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
-                        <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline">ลบรูปนี้</button>
-                      </div>
-                    ))}
+            {/* Tab Body */}
+            <div className="flex-1 overflow-y-auto p-4 text-xs">
+              {editTab === 'basic' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="space-y-1 sm:col-span-2">
+                    <span className="font-bold">ชื่อเกม *</span>
+                    <input required value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="เช่น 7 Wonders 7 สิ่งมหัศจรรย์" className="w-full h-10 px-3 rounded-lg border border-[#E5D8C8]" />
+                    <span className="block text-[11px] text-[#79532E]">พิมพ์ภาษาไทย อังกฤษ หรือทั้งสองภาษาในช่องเดียว</span>
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="space-y-1">
+                      <span className="font-bold">ผู้เล่นต่ำสุด (คน)</span>
+                      <input
+                        type="number"
+                        min={1}
+                        value={editing.lo}
+                        onChange={(e) => {
+                          const lo = Math.max(1, Number(e.target.value) || 1);
+                          const hi = Math.max(lo, editing.hi);
+                          setEditing({ ...editing, lo, hi, players: lo === hi ? `${lo}` : `${lo} - ${hi}` });
+                        }}
+                        className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="font-bold">ผู้เล่นสูงสุด (คน)</span>
+                      <input
+                        type="number"
+                        min={1}
+                        value={editing.hi}
+                        onChange={(e) => {
+                          const hi = Math.max(1, Number(e.target.value) || 1);
+                          const lo = Math.min(editing.lo, hi);
+                          setEditing({ ...editing, lo, hi, players: lo === hi ? `${lo}` : `${lo} - ${hi}` });
+                        }}
+                        className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                      />
+                    </label>
                   </div>
-                )}
-                <StaffMediaField id={editing.id} kind="setup" value={setupImageInput} showLabel={false} onChange={value=>{
-                  if (value.startsWith('data:image/')) {
-                    setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),value]}:prev);
-                    setSetupImageInput('');
-                  } else setSetupImageInput(value);
-                }} onError={setNotice} disabled={isNew}/>
-                {setupImageInput.trim() && <button type="button" onClick={()=>{
-                  const url=setupImageInput.trim();
-                  if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
-                  setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),url]}:prev);
-                  setSetupImageInput('');
-                }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold">เพิ่มรูปจากลิงก์</button>}
-                <p className="text-xs text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
-              </div>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">วิธีเล่นโดยย่อ (How to Play)</span>
-                <textarea
-                  rows={3}
-                  value={editing.rules || ''}
-                  onChange={(e) => setEditing({ ...editing, rules: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
-              <label className="space-y-1 sm:col-span-2">
-                <span className="font-bold">เงื่อนไขการชนะ</span>
-                <textarea
-                  rows={2}
-                  value={editing.win || ''}
-                  onChange={(e) => setEditing({ ...editing, win: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"
-                />
-              </label>
+                  <label className="space-y-1">
+                    <span className="font-bold">ข้อความจำนวนผู้เล่น (อัตโนมัติ)</span>
+                    <input
+                      value={editing.players}
+                      onChange={(e) => setEditing({ ...editing, players: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8] bg-[#FFFAF1]"
+                    />
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="font-bold">ประเภทเกม</span>
+                    <select
+                      value={editing.type || ''}
+                      onChange={(e) => setEditing({ ...editing, type: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                    >
+                      <option value="">ยังไม่ระบุ</option>
+                      <option value="ปาร์ตี้">ปาร์ตี้</option>
+                      <option value="กลยุทธ์">กลยุทธ์</option>
+                      <option value="ร่วมมือ">ร่วมมือ</option>
+                      <option value="จับโกหก">จับโกหก</option>
+                    </select>
+                  </label>
+                  <label className="space-y-1">
+                    <span className="font-bold">ระดับความยาก</span>
+                    <select
+                      value={editing.level || ''}
+                      onChange={(e) => setEditing({ ...editing, level: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                    >
+                      <option value="">ยังไม่ระบุ</option>
+                      <option value="ง่าย">ง่าย</option>
+                      <option value="กลาง">กลาง</option>
+                      <option value="ยาก">ยาก</option>
+                    </select>
+                  </label>
+                  <label className="space-y-1">
+                    <span className="font-bold">เวลาเล่น (เช่น 30 - 45)</span>
+                    <input
+                      value={editing.time || ''}
+                      onChange={(e) => setEditing({ ...editing, time: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="font-bold">อายุที่แนะนำ (เช่น 10+)</span>
+                    <input
+                      value={editing.age || ''}
+                      onChange={(e) => setEditing({ ...editing, age: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"
+                    />
+                  </label>
+                  <div className="sm:col-span-2 flex flex-wrap gap-4 pt-1">
+                    <label className="flex items-center gap-2 font-bold cursor-pointer"><input type="checkbox" checked={editing.inStore !== false} onChange={e=>setEditing({...editing,inStore:e.target.checked})}/>เกมอยู่ในร้านแล้ว</label>
+                    <label className="flex items-center gap-2 font-bold cursor-pointer"><input type="checkbox" checked={Boolean(editing.hidden)} onChange={e=>setEditing({...editing,hidden:e.target.checked})}/>ซ่อนเกมจากหน้าลูกค้า</label>
+                  </div>
+                </div>
+              )}
+
+              {editTab === 'media' && (
+                <div className="grid grid-cols-1 gap-3">
+                  <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
+                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
+                  <label className="space-y-1"><span className="font-bold">รุ่นและภาคของเกม</span><input value={editing.edition||''} onChange={e=>setEditing({...editing,edition:e.target.value})} className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"/></label>
+                  <label className="space-y-1">
+                    <span className="font-bold">วิธีเตรียมเกม (Setup)</span>
+                    <textarea rows={2} value={editing.setup || ''} onChange={(e) => setEditing({ ...editing, setup: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
+                  <div className="space-y-2">
+                    <h4 className="font-bold">รูปประกอบวิธีเตรียมเกม</h4>
+                    {(editing.setupImages||[]).filter(Boolean).length > 0 && (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
+                          <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2">
+                            <img src={url.startsWith('/images/') ? `${BASE_PATH}${url}` : url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
+                            <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline">ลบรูปนี้</button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <StaffMediaField id={editing.id} kind="setup" value={setupImageInput} showLabel={false} onChange={value=>{
+                      if (value.startsWith('data:image/')) {
+                        setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),value]}:prev);
+                        setSetupImageInput('');
+                      } else setSetupImageInput(value);
+                    }} onError={setNotice} disabled={isNew}/>
+                    {setupImageInput.trim() && <button type="button" onClick={()=>{
+                      const url=setupImageInput.trim();
+                      if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
+                      setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),url]}:prev);
+                      setSetupImageInput('');
+                    }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold">เพิ่มรูปจากลิงก์</button>}
+                    <p className="text-xs text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
+                  </div>
+                  <label className="space-y-1">
+                    <span className="font-bold">วิธีเล่นโดยย่อ (How to Play)</span>
+                    <textarea rows={3} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
+                  <label className="space-y-1">
+                    <span className="font-bold">เงื่อนไขการชนะ</span>
+                    <textarea rows={2} value={editing.win || ''} onChange={(e) => setEditing({ ...editing, win: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
+                </div>
+              )}
+
+              {editTab === 'tags' && (
+                <div className="space-y-4">
+                  {([
+                    {key:'tags',label:'ประเภทเพิ่มเติม',options:['ปาร์ตี้','กลยุทธ์','ร่วมมือ','จับโกหก','ครอบครัว','บลัฟ','สืบสวน','การ์ด','ความจำ','ความเร็ว','ทักษะทางกายภาพ','ภาษา','ใบ้คำ','เจรจา','บริหารทรัพยากร','ผจญภัย','ไขปริศนา','เสี่ยงดวง','สงคราม','สวมบทบาท','นามธรรม']},
+                    {key:'moods',label:'บรรยากาศ',options:['ชิล','เฮฮา','จริงจัง','ลุ้นระทึก','ปั่นเพื่อน']},
+                    {key:'groups',label:'เหมาะกับกลุ่ม',options:['แฟน','เพื่อน','ครอบครัว','เพื่อนร่วมงาน','คนเพิ่งรู้จัก']},
+                    {key:'mechanics',label:'กลไกเกม',options:['สะสมชุด','สร้างชุดการ์ด','สร้างกลไก','จัดวางแผ่นเกม','ประมูล','เจรจา','ทอยเต๋า','จัดการมือ','วางคนงาน','ควบคุมพื้นที่','ทรงตัว']},
+                  ] as const).map(({key,label,options})=>(
+                    <fieldset key={key} className="space-y-1.5">
+                      <legend className="font-extrabold text-[#503520]">{label}</legend>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[...new Set([...options,...(editing[key]||[])])].map(v=>{
+                          const active=(editing[key]||[]).includes(v);
+                          return (
+                            <button
+                              key={v}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={()=>setEditing({...editing,[key]:active?(editing[key]||[]).filter(x=>x!==v):[...(editing[key]||[]),v]})}
+                              className={`rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                                active
+                                  ? 'bg-[#FFE4A3] border-[#C99235] text-[#43240F]'
+                                  : 'bg-[#FFFAF1] border-[#E5D8C8] text-[#6B4223] hover:bg-[#F5E9D3]'
+                              }`}
+                            >
+                              {active ? '✓ ' : ''}{v}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <label className="space-y-1 font-bold">รูปแบบการเล่น
+                      <select className="w-full h-9 px-3 border border-[#E5D8C8] rounded-lg" value={editing.playMode||''} onChange={e=>setEditing({...editing,playMode:e.target.value})}>{['','แข่งขัน','ร่วมมือ','กึ่งร่วมมือ'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select>
+                    </label>
+                    <label className="space-y-1 font-bold">ภาษาเกม
+                      <select className="w-full h-9 px-3 border border-[#E5D8C8] rounded-lg" value={editing.language||''} onChange={e=>setEditing({...editing,language:e.target.value})}>{['','ภาษาไทย','อังกฤษ','ไม่พึ่งภาษา'].map(v=><option key={v} value={v}>{v||'ยังไม่ระบุ'}</option>)}</select>
+                    </label>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="sticky bottom-0 bg-white flex justify-end gap-2 py-3 border-t border-[#F3EBDC]">
+            <div className="bg-white flex justify-end gap-2 px-4 py-3 border-t border-[#F3EBDC]">
               <button
                 type="button"
                 onClick={() => setEditing(null)}

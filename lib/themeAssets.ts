@@ -25,6 +25,7 @@ export type BannerTextBox = {
   text: string;
   x: number;
   y: number;
+  width?: number;
   size: number;
   bold: boolean;
   color: string;

@@ -174,7 +174,13 @@ export default function StaffBannerManager() {
   const [selectedBoxId, setSelectedBoxId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef<{ type: 'box'; id: string } | { type: 'menu' } | null>(null);
+  const draggingRef = useRef<
+    | { type: 'box'; id: string }
+    | { type: 'resize-w'; id: string; startX: number; startW: number }
+    | { type: 'resize-size'; id: string; startX: number; startY: number; startSize: number }
+    | { type: 'menu' }
+    | null
+  >(null);
   const [urlDraft, setUrlDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -284,6 +290,14 @@ export default function StaffBannerManager() {
       const x = Math.max(5, Math.min(95, Math.round(((clientX - rect.left) / rect.width) * 100)));
       const y = Math.max(8, Math.min(92, Math.round(((clientY - rect.top) / rect.height) * 100)));
       patchBox(drag.id, { x, y });
+    } else if (drag.type === 'resize-w') {
+      const deltaPct = ((clientX - drag.startX) / rect.width) * 100 * 2;
+      const width = Math.max(12, Math.min(96, Math.round(drag.startW + deltaPct)));
+      patchBox(drag.id, { width });
+    } else if (drag.type === 'resize-size') {
+      const delta = (clientX - drag.startX + (clientY - drag.startY)) / 4;
+      const size = Math.max(8, Math.min(48, Math.round(drag.startSize + delta)));
+      patchBox(drag.id, { size });
     } else {
       const scale = 414 / rect.width;
       const top = Math.max(0, Math.min(180, Math.round((clientY - rect.top - 18) * scale)));
@@ -410,7 +424,8 @@ export default function StaffBannerManager() {
                   top: `${box.y}%`,
                   transform: 'translate(-50%, -50%)',
                   textAlign: box.align,
-                  maxWidth: '84%',
+                  width: box.width ? `${box.width}%` : undefined,
+                  maxWidth: '96%',
                   cursor: 'grab',
                   ...(box.backdrop === 'soft'
                     ? {
@@ -421,19 +436,54 @@ export default function StaffBannerManager() {
                       }
                     : {}),
                 }}
-                className={`z-[2] rounded-lg px-1 ${
+                className={`z-[2] rounded-lg px-2 py-0.5 ${
                   selected ? 'outline-2 outline-dashed outline-[#C99235]' : 'hover:outline-1 hover:outline-dashed hover:outline-[#C99235]/60'
                 }`}
               >
                 <span
                   style={{
                     ...textBoxStyle(box),
-                    fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 40px)`,
+                    fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 48px)`,
                     whiteSpace: 'pre-wrap',
                   }}
                 >
                   {displayText}
                 </span>
+                {selected && (
+                  <>
+                    {/* Right edge width resize handle */}
+                    <span
+                      role="separator"
+                      title="ลากเพื่อปรับความกว้างกล่องข้อความ"
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        const parent = (e.currentTarget.parentElement as HTMLElement);
+                        const pRect = previewRef.current?.getBoundingClientRect();
+                        const startW = box.width || (pRect ? Math.round((parent.getBoundingClientRect().width / pRect.width) * 100) : 50);
+                        draggingRef.current = { type: 'resize-w', id: box.id, startX: e.clientX, startW };
+                        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                      }}
+                      className="absolute -right-1.5 top-1/2 h-5 w-2.5 -translate-y-1/2 cursor-ew-resize rounded-full border border-[#8E562C] bg-[#FFE4A3]"
+                    />
+                    {/* Bottom-right corner font-size resize handle */}
+                    <span
+                      role="separator"
+                      title="ลากเพื่อขยาย/ย่อขนาดตัวอักษร"
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        draggingRef.current = {
+                          type: 'resize-size',
+                          id: box.id,
+                          startX: e.clientX,
+                          startY: e.clientY,
+                          startSize: box.size,
+                        };
+                        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                      }}
+                      className="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 cursor-nwse-resize rounded-full border-2 border-[#8E562C] bg-[#FFE4A3]"
+                    />
+                  </>
+                )}
               </div>
             );
           })}
