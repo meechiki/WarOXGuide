@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { isProduction, subscribeSiteConfig, publishSiteConfig } from './firebaseCatalog';
 
 export type BannerKey = 'homeHero' | 'libraryBanner' | 'finderBanner';
 
@@ -344,28 +345,88 @@ export function loadSiteBanners(): SiteBanners {
   }
 }
 
-export function saveSiteBanners(banners: SiteBanners) {
-  if (typeof window === 'undefined') return;
-  window.localStorage.setItem(SITE_BANNERS_KEY, JSON.stringify(banners));
-  window.dispatchEvent(new Event('warox-banners-updated'));
+// Preview storage remains device-local, but IndexedDB supports much larger
+// binary/image drafts than the old 5 MiB localStorage limit.
+function previewDb(): Promise<IDBDatabase> {
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open('warox-preview-assets',1);
+    req.onupgradeneeded = () => req.result.createObjectStore('settings');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
-
-export function useSiteBanners(): SiteBanners {
-  const [banners, setBanners] = useState<SiteBanners>({});
-  useEffect(() => {
-    const refresh = () => setBanners(loadSiteBanners());
-    refresh();
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === SITE_BANNERS_KEY || event.key === null) refresh();
-    };
-    window.addEventListener('storage', onStorage);
-    window.addEventListener('warox-banners-updated', refresh);
-    return () => {
-      window.removeEventListener('storage', onStorage);
-      window.removeEventListener('warox-banners-updated', refresh);
-    };
-  }, []);
+async function loadPreviewBanners(): Promise<SiteBanners> {
+  try {
+    const db = await previewDb();
+    try {
+      return await new Promise<SiteBanners>((resolve,reject)=>{
+        const req = db.transaction('settings','readonly').objectStore('settings').get('banners');
+        req.onsuccess = () => resolve(req.result ?? loadSiteBanners());
+        req.onerror = () => reject(req.error);
+      });
+    } finally { db.close(); }
+  } catch { return loadSiteBanners(); }
+}
+export async function saveSiteBanners(banners: SiteBanners, revision = 0) {
+  if (isProduction()) return publishSiteConfig(banners,revision);
+  const db = await previewDb();
+  try {
+    await new Promise<void>((resolve,reject)=>{
+      const tx = db.transaction('settings','readwrite');
+      tx.objectStore('settings').put(banners,'banners');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally { db.close(); }
+  window.dispatchEvent(new Event('warox-banners-updated'));
+  if (typeof BroadcastChannel !== 'undefined') {
+    const channel = new BroadcastChannel('warox-banners');
+    channel.postMessage('updated');
+    channel.close();
+  }
   return banners;
+}
+export function useSiteBannersState() {
+  const [banners, setBanners] = useState<SiteBanners>({});
+  const [revision,setRevision] = useState(0);
+  const [ready,setReady] = useState(false);
+  const [error,setError] = useState('');
+  useEffect(() => {
+    if (isProduction()) {
+      // Preserve this browser's legacy settings until a cloud config exists.
+      setBanners(loadSiteBanners());
+      return subscribeSiteConfig((value,version)=>{
+        setBanners(value ? value as SiteBanners : loadSiteBanners());
+        setRevision(version);
+        setReady(true);
+        setError('');
+      },err=>{setReady(false);setError(err.message);});
+    }
+    let active = true;
+    const refresh = () => {void loadPreviewBanners().then(value=>{
+      if(active){setBanners(value);setReady(true);}
+    });};
+    refresh();
+    const onStorage = (e:StorageEvent) => {if(e.key===SITE_BANNERS_KEY || e.key===null)refresh();};
+    const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('warox-banners') : null;
+    if (channel) channel.onmessage = refresh;
+    window.addEventListener('storage',onStorage);
+    window.addEventListener('warox-banners-updated',refresh);
+    return ()=>{
+      active=false;
+      channel?.close();
+      window.removeEventListener('storage',onStorage);
+      window.removeEventListener('warox-banners-updated',refresh);
+    };
+  },[]);
+  return {banners,revision,ready,error};
+}
+export function useSiteBanners(): SiteBanners {
+  return useSiteBannersState().banners;
+}
+export async function exportPreviewBanners(): Promise<SiteBanners> {
+  return isProduction() ? loadSiteBanners() : loadPreviewBanners();
 }
 
 /** Resize while preserving PNG/WebP alpha transparency. */
@@ -388,7 +449,7 @@ export async function prepareBannerImage(
       el.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์รูปภาพได้'));
       el.src = url;
     });
-    const scale = img.naturalWidth > maxWidth ? maxWidth / img.naturalWidth : 1;
+    const scale = Math.min(1,maxWidth / Math.max(img.naturalWidth,img.naturalHeight));
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
     const height = Math.max(1, Math.round(img.naturalHeight * scale));
     const canvas = document.createElement('canvas');
@@ -398,11 +459,12 @@ export async function prepareBannerImage(
     if (!ctx) throw new Error('ไม่สามารถประมวลผลรูปภาพได้');
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(img, 0, 0, width, height);
-    // Keep PNG transparency when user uploads PNG (or WebP alpha otherwise)
-    if (preservePng && file.type === 'image/png') {
-      return canvas.toDataURL('image/png');
-    }
-    return canvas.toDataURL('image/webp', 0.9);
+    // WebP preserves alpha while avoiding oversized PNG/Base64 payloads.
+    // The third parameter remains for compatibility with editor call sites.
+    void preservePng;
+    const encoded = canvas.toDataURL('image/webp', 0.86);
+    if (encoded.length > 10_500_000) throw Error('รูปที่แปลงแล้วมีขนาดใหญ่เกินกำหนด');
+    return encoded;
   } finally {
     URL.revokeObjectURL(url);
   }
