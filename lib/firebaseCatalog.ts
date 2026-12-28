@@ -1,7 +1,7 @@
 'use client';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, collection, onSnapshot, doc, runTransaction, getDoc, type Transaction } from 'firebase/firestore';
+import { getFirestore, collection, onSnapshot, doc, runTransaction, getDoc, increment, type Transaction } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useEffect, useState } from 'react';
 import { cleanLegacyGuide, duplicateCandidates, sortGames } from './gameCatalog';
@@ -14,9 +14,11 @@ const app = getApps().length ? getApp() : initializeApp({ apiKey:'AIzaSyDzGbyCWf
 export const auth = getAuth(app);
 const db = getFirestore(app);
 
-export function useCatalog(baseline: Game[]) {
+export function useCatalog(baseline: Game[], measurePayload = false) {
  const [games, setGames] = useState(() => sortGames(baseline));
  const [status, setStatus] = useState<'loading'|'ready'|'error'|'preview'>('loading');
+ const [cloudPayloadBytes,setCloudPayloadBytes]=useState<number|null>(null);
+ const [connectionError,setConnectionError]=useState('');
  useEffect(() => {
   if (!isProduction()) {
    const refreshPreview = () => setGames(sortGames(loadStaffGames(baseline)));
@@ -31,12 +33,19 @@ export function useCatalog(baseline: Game[]) {
   const ids = new Set(baseline.map(g => g.id));
   return onSnapshot(collection(db,'games'), { includeMetadataChanges:true }, snap => {
    const merged = new Map(baseline.map(g => [g.id,g]));
-   snap.forEach(d => { const g = d.data() as Game; if (g.id === d.id) merged.set(g.id, cleanLegacyGuide(g,ids)); });
+let payloadBytes=0;
+   snap.forEach(d => {
+    const g=d.data() as Game;
+    if(measurePayload)payloadBytes+=jsonBytes(g);
+    if(g.id===d.id)merged.set(g.id,cleanLegacyGuide(g,ids));
+   });
+   if(measurePayload && !snap.metadata.fromCache && !snap.metadata.hasPendingWrites)setCloudPayloadBytes(payloadBytes);
    setGames(sortGames([...merged.values()]));
    setStatus(snap.metadata.fromCache ? 'loading' : 'ready');
-  }, () => setStatus('error'));
- }, [baseline]);
- return { games, status };
+   setConnectionError('');
+  }, error=>{setStatus('error');setConnectionError(error.code);});
+ }, [baseline,measurePayload]);
+ return { games, status, cloudPayloadBytes, connectionError };
 }
 export async function writeChanges(previous: Game[], next: Game[], migrateMediaFor?: string) {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
@@ -120,6 +129,20 @@ function writeImageDocs(tx:Transaction,images:ImageWrite[]){
  // Firestore's transaction request is limited. Leave room for metadata/indexes.
  if(images.reduce((sum,img)=>sum+img.data.length,0)>5_000_000)throw Error('รูปทั้งหมดใหญ่เกินกำหนด กรุณาแบ่งการบันทึกเป็นรอบ');
  for(const image of images)tx.set(doc(db,'imageAssets',image.id),{data:image.data});
+ // Track only new immutable documents, including assets later replaced. No
+ // full image query, no separate transaction, and no read of image payloads.
+ if(images.length){
+  const bytes={cover:0,banner:0,setup:0,site:0};
+  for(const image of images){
+   const kind: keyof typeof bytes=image.id.startsWith('site-')?'site':image.id.includes('-cover-')?'cover':image.id.includes('-banner-')?'banner':'setup';
+   bytes[kind]+=jsonBytes({data:image.data});
+  }
+  tx.set(doc(db,'metadata','mediaUsage'),{
+   coverBytes:increment(bytes.cover),bannerBytes:increment(bytes.banner),
+   setupBytes:increment(bytes.setup),siteBytes:increment(bytes.site),
+   imageCount:increment(images.length),
+  },{merge:true});
+ }
 }
 function prepareGameMedia(game:Game) {
  const next={...game};
@@ -179,4 +202,37 @@ export async function publishSiteConfig(banners:Record<string,unknown>,expectedR
   tx.set(target,{banners:next,revision:expectedRevision+1});
  });
  return next;
+}
+
+export function jsonBytes(value:unknown):number {
+ return new TextEncoder().encode(JSON.stringify(value)??'').length;
+}
+export type MediaUsage = {coverBytes:number;bannerBytes:number;setupBytes:number;siteBytes:number;imageCount:number};
+const ZERO_USAGE:MediaUsage={coverBytes:0,bannerBytes:0,setupBytes:0,siteBytes:0,imageCount:0};
+// Staff-only metadata counters. An absent document means no assets counted
+// since this feature shipped, not that the whole Firebase project is empty.
+export function useStaffStorageUsage(enabled:boolean){
+ const [media,setMedia]=useState<MediaUsage|null>(null);
+ const [siteBytes,setSiteBytes]=useState<number|null>(null);
+ const [error,setError]=useState('');
+ useEffect(()=>{
+  if(!enabled || !isProduction())return;
+  setMedia(null);setSiteBytes(null);setError('');
+  const a=onSnapshot(doc(db,'metadata','mediaUsage'),{includeMetadataChanges:true},snap=>{
+   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+   const data=snap.data();
+   const result={...ZERO_USAGE};
+   for(const key of Object.keys(result) as (keyof MediaUsage)[]){
+    const value=data?.[key];
+    if(typeof value==='number'&&Number.isSafeInteger(value)&&value>=0)result[key]=value;
+   }
+   setMedia(result);
+  },err=>setError(err.code));
+  const b=onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
+   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+   setSiteBytes(snap.exists()?jsonBytes(snap.data()):0);
+  },err=>setError(err.code));
+  return()=>{a();b();};
+ },[enabled]);
+ return {media,siteBytes,error};
 }
