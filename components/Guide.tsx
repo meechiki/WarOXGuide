@@ -1,4 +1,5 @@
 'use client';
+import FirestoreImage from './FirestoreImage';
 
 import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react';
 import {
@@ -268,19 +269,19 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {page === 'home' && (
           <section className="warox-home-screen" aria-label="หน้าแรก WAROX" style={{'--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`} as CSSProperties}>
             <div data-banner-frame="homeHero" className="warox-approved-hero" style={{ containerType: 'inline-size' } as CSSProperties}>
-              <img src={homeHeroSrc} alt="" aria-hidden="true" fetchPriority="high" width={982} height={662}/>
+              <FirestoreImage src={homeHeroSrc} alt="" aria-hidden="true" fetchPriority="high" width={982} height={662}/>
               {renderBannerBoxes(homeBoxes, false)}
               <div className="sr-only"><h1>ยินดีต้อนรับสู่ WAROX คู่มือบอร์ดเกมออนไลน์</h1><p>รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
             <div className="cozy-shortcuts">
-              <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}>{siteBanners.homeIconSearch ? <img src={siteBanners.homeIconSearch} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-dice"/>}<strong>ค้นหาเกม</strong></button>
-              <button type="button" onClick={()=>go('library')}>{siteBanners.homeIconLibrary ? <img src={siteBanners.homeIconLibrary} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-books"/>}<strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
-              <button type="button" onClick={()=>go('quiz')}>{siteBanners.homeIconQuiz ? <img src={siteBanners.homeIconQuiz} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-people"/>}<strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
-              <button type="button" onClick={()=>aboutDialog.current?.showModal()}>{siteBanners.homeIconAbout ? <img src={siteBanners.homeIconAbout} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-cafe"/>}<strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
+              <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}>{siteBanners.homeIconSearch ? <FirestoreImage src={siteBanners.homeIconSearch} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-dice"/>}<strong>ค้นหาเกม</strong></button>
+              <button type="button" onClick={()=>go('library')}>{siteBanners.homeIconLibrary ? <FirestoreImage src={siteBanners.homeIconLibrary} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-books"/>}<strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
+              <button type="button" onClick={()=>go('quiz')}>{siteBanners.homeIconQuiz ? <FirestoreImage src={siteBanners.homeIconQuiz} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-people"/>}<strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
+              <button type="button" onClick={()=>aboutDialog.current?.showModal()}>{siteBanners.homeIconAbout ? <FirestoreImage src={siteBanners.homeIconAbout} alt="" aria-hidden="true" className="home-shortcut-custom-img"/> : <span aria-hidden="true" className="home-shortcut-art home-art-cafe"/>}<strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
             </div>
             <section id="cozy-about" className="cozy-about">
               {siteBanners.homeStoreArt ? (
-                <img src={siteBanners.homeStoreArt} alt="ภาพร้าน WAROX Board Game Café" className="home-store-custom-img"/>
+                <FirestoreImage src={siteBanners.homeStoreArt} alt="ภาพร้าน WAROX Board Game Café" className="home-store-custom-img"/>
               ) : (
                 <div className="home-store-art" role="img" aria-label="ภาพวาดร้าน WAROX Board Game Café"/>
               )}
@@ -304,7 +305,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
             <header data-banner-frame="libraryBanner" className="warox-library-hero-banner" style={{ containerType: 'inline-size' } as CSSProperties}>
-              <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
+              <FirestoreImage src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
               {renderBannerBoxes(libraryBoxes, true)}
             </header>
 
