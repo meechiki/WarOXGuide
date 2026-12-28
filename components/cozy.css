@@ -384,7 +384,7 @@ body:has(.warox-home){overflow-y:auto!important;overscroll-behavior:auto!importa
 .warox-cozy .detail-stats .detail-stat:not(:first-child){border:0!important;border-left:1px solid #d3a975!important}
 .warox-cozy .detail-stats .detail-stat:first-child{border:0!important}
 
-html:has(.warox-cozy){scrollbar-gutter:auto}
+html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
 .warox-cozy.warox-home .cozy-about>.home-store-art{align-self:center!important;height:auto!important}
 .warox-fantasy.warox-cozy .warox-dock-button:before,.warox-fantasy.warox-cozy .warox-dock-button:after{display:none!important}
 .warox-fantasy.warox-cozy.warox-home .warox-dock{height:auto!important}
@@ -424,13 +424,13 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 /* Responsive finishing pass. Keep the three primary routes on one portrait
    frame; a fixed dock never disappears when content is taller than the viewport. */
 .warox-fantasy.warox-cozy{
- --cozy-frame:min(100vw,700px,56dvh);
+ --cozy-frame:min(100%,700px,56dvh);
  --cozy-unit:min(1vw,.56dvh,7px);
  --cozy-dock-btn:clamp(56px,calc(12.5 * var(--cozy-unit)),70px);
  --cozy-dock-space:calc(var(--cozy-dock-btn) + 26px + env(safe-area-inset-bottom,0px));
 }
-@media(max-width:600px){.warox-fantasy.warox-cozy{--cozy-frame:100vw;--cozy-unit:1vw}}
-@media(orientation:landscape) and (max-height:600px){.warox-fantasy.warox-cozy{--cozy-frame:min(100vw,680px);--cozy-unit:min(1vw,6.8px)}}
+@media(max-width:600px){.warox-fantasy.warox-cozy{--cozy-frame:100%;--cozy-unit:1vw}}
+@media(orientation:landscape) and (max-height:600px){.warox-fantasy.warox-cozy{--cozy-frame:min(100%,680px);--cozy-unit:min(1vw,6.8px)}}
 .warox-fantasy.warox-cozy #app,.warox-fantasy.warox-cozy.warox-library-view #app{
  padding-bottom:var(--cozy-dock-space)!important;
 }
