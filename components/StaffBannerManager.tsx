@@ -448,7 +448,11 @@ export default function StaffBannerManager({ gameCount }: { gameCount: number })
         </label>
         {isProduction() && <button type="button" disabled={!cloud.ready || publishing || busy || pendingFiles>0} onClick={()=>{if(window.confirm('นำรูปและการตั้งค่าจาก Local Storage ของเครื่องนี้มาเป็นฉบับร่าง?'))updateDraft({...banners,...loadSiteBanners()});}} className="rounded-xl border px-3 py-2 text-xs">นำค่าจากเครื่องเดิม</button>}
       </div>
-      {(!cloud.ready || cloud.error || publishNotice) && <p role="status" className="text-xs text-[#79532E]">{cloud.error || publishNotice || 'กำลังโหลดการตั้งค่า…'}</p>}
+      {(!cloud.ready || cloud.error || publishNotice) && <div role="status" className="text-xs text-[#79532E] space-y-1">
+        <p>{cloud.error || publishNotice || 'กำลังโหลดการตั้งค่า…'}</p>
+        {!cloud.ready && <p>แสดงรูปและการตั้งค่าที่มีในเครื่องเท่านั้น · ยังไม่สามารถเผยแพร่จนกว่าจะเชื่อมต่อฐานข้อมูลสำเร็จ</p>}
+        {cloud.error && isProduction() && <a href="https://console.firebase.google.com/project/warox-guide/firestore/usage" target="_blank" rel="noopener noreferrer" className="font-bold underline">ตรวจ Firebase Usage</a>}
+      </div>}
       <fieldset disabled={!cloud.ready || publishing || busy || pendingFiles>0} className="space-y-3 min-w-0">
       {/* Main Banner Editor */}
       <div className="rounded-2xl border border-[#E5D8C8] bg-[#FFFAF1] p-3.5 space-y-3">
