@@ -322,14 +322,6 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             >
               เปลี่ยนปก
             </button>
-            <button
-              type="button"
-              onClick={openNewGame}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              เพิ่มเกมใหม่
-            </button>
             <SectionNav current="staff" />
           </div>
         </div>
@@ -442,6 +434,15 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               Import CSV
             </button>
             <input ref={csvInputRef} type="file" accept=".csv" onChange={handleImportCsv} hidden />
+
+            <button
+              type="button"
+              onClick={openNewGame}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#503520] text-white text-xs font-bold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              เพิ่มเกมใหม่
+            </button>
 
             <button
               type="button"
