@@ -13,6 +13,12 @@ export type Game = {
   lo: number;
   hi: number;
   type?: string;
+  tags?: string[];
+  moods?: string[];
+  groups?: string[];
+  playMode?: string;
+  language?: string;
+  mechanics?: string[];
   level?: string;
   desc?: string;
   cover?: string;
