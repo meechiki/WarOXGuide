@@ -48,3 +48,102 @@
 .warox-cozy .warox-shelf-name,.warox-cozy .warox-shelf-thai-name,.warox-cozy .warox-shelf-meta span{color:#503520!important;overflow-wrap:anywhere}
 .warox-cozy .warox-shelf-meta{display:flex!important;flex-wrap:wrap!important;gap:5px 8px!important;font-size:11px!important}
 .warox-cozy .warox-shelf-meta svg{width:14px!important;height:14px!important}
+
+/* WAROX approved home: crop only the supplied illustration regions. All
+   navigation, dynamic counts and store actions are independent HTML controls. */
+.warox-fantasy.warox-cozy.warox-home{
+  width:min(100%,650px,66dvh);min-height:100dvh!important;height:auto!important;
+  margin:0 auto;display:flex!important;flex-direction:column;overflow:visible!important;
+  background:#fff8ec!important;--warox-home-gap:clamp(10px,1.75dvh,20px);
+}
+body:has(.warox-home){overflow-y:auto!important;overscroll-behavior:auto!important}
+@media(max-width:600px) and (orientation:portrait){.warox-fantasy.warox-cozy.warox-home{width:100%}}
+.warox-fantasy.warox-cozy.warox-home #app{
+  flex:1;display:flex;flex-direction:column;position:relative;width:100%;max-width:none!important;
+  margin:0!important;padding:0 0 12px!important;min-height:0!important;height:auto!important;
+}
+.warox-cozy.warox-home .warox-home-screen{
+  flex:1;display:flex!important;flex-direction:column;justify-content:space-between;
+  gap:var(--warox-home-gap);height:auto!important;min-height:0!important;
+  background:linear-gradient(180deg,#fff4e3,#fff8ec 66%,#fff9ed);
+}
+.warox-approved-hero{position:relative;width:100%;aspect-ratio:982/662;overflow:hidden;background:#f6e6cf;flex:none}
+.warox-approved-hero>img{display:block;position:absolute;inset:0 0 auto;width:100%;height:auto;max-width:none;pointer-events:none;user-select:none}
+.warox-cozy.warox-home .fantasy-header{
+  position:absolute!important;inset:0 0 auto!important;width:100%;height:auto!important;
+  aspect-ratio:982/662;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;background:none!important;pointer-events:none;z-index:30;
+  display:block!important;
+}
+.warox-cozy.warox-home .fantasy-header>.fantasy-banner{
+  position:absolute!important;left:3.5%;top:0;width:12%;height:25%!important;
+  min-width:44px;min-height:44px;background:transparent!important;border:0!important;box-shadow:none!important;
+  pointer-events:auto;
+}
+.warox-cozy.warox-home .fantasy-header>.fantasy-menu{
+  position:absolute!important;right:2.7%;top:4.2%;width:19.8%;height:14%!important;
+  min-width:44px;min-height:44px;margin:0;padding:0;pointer-events:auto;
+  background:linear-gradient(145deg,#935c32,#613a23)!important;color:#fff4da;
+  border:2px solid #f9d68e!important;border-radius:999px!important;
+  box-shadow:0 2px 4px #60361877,inset 0 0 0 1px #a56e3d!important;
+}
+.warox-cozy.warox-home .fantasy-header>.fantasy-menu svg{opacity:1!important;width:clamp(24px,5vw,31px);height:clamp(24px,5vw,31px);stroke-width:2.6}
+.warox-cozy.warox-home .fantasy-header .fantasy-menu-panel{top:20%;right:3%;pointer-events:auto}
+.warox-cozy.warox-home .cozy-shortcuts{
+  margin:0 3%;padding:clamp(10px,2.7vw,18px) 0;border:1px solid #f1e2cc;
+  border-radius:clamp(16px,4vw,26px);background:#fffaf1;box-shadow:0 3px 8px #a97c4b29;
+}
+.warox-cozy.warox-home .cozy-shortcuts button{
+  gap:2px;min-height:clamp(72px,17vw,112px);padding:0 2px;border-right:1px solid #e7d8bf;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#432719;
+  font-size:clamp(12px,3.4vw,20px);line-height:1.2;text-align:center;
+}
+.warox-cozy.warox-home .cozy-shortcuts button:last-child{border:0}
+.warox-cozy.warox-home .cozy-shortcuts small{font-size:clamp(10px,2.8vw,16px);font-weight:500;line-height:1.25}
+.home-shortcut-art{display:block;width:clamp(34px,10vw,59px);aspect-ratio:1;background-image:var(--home-art);background-size:982% 1602%;background-repeat:no-repeat;mix-blend-mode:multiply}
+.home-art-dice{background-position:11.9% 45.2%}
+.home-art-books{background-position:37.4% 45.2%}
+.home-art-people{background-position:63.1% 45.2%}
+.home-art-cafe{background-position:89.6% 45.2%}
+.warox-cozy.warox-home .cozy-about{
+  display:grid;grid-template-columns:54% minmax(0,1fr);align-items:stretch;
+  margin:0 3%;min-height:clamp(145px,38vw,250px);
+  background:#fff8ec;border:2px solid #fffdf7;border-radius:clamp(17px,4vw,27px);
+  overflow:hidden;box-shadow:0 3px 8px #a97c4b29;
+}
+.warox-cozy.warox-home .cozy-about>.home-store-art{
+  padding:0;min-height:0;background-image:var(--home-art);background-repeat:no-repeat;
+  background-size:189% auto;background-position:6.5% 72.8%;align-self:center;
+  width:100%;aspect-ratio:520/390;mix-blend-mode:multiply;
+}
+.warox-cozy.warox-home .cozy-about>.home-store-copy{
+  align-self:center;padding:8px 9px 8px 2px;min-width:0;
+}
+.home-store-copy h2{font-size:clamp(13px,3.5vw,23px);font-weight:850;line-height:1.25;margin:0;padding-bottom:6px;border-bottom:1px solid #d8bb87;white-space:normal}
+.home-store-copy h2 span{color:#ca9032}
+.warox-cozy.warox-home .home-store-copy p{font-size:clamp(11px,2.9vw,17px);line-height:1.48;margin:7px 0 10px;color:#4f3220}
+.warox-cozy.warox-home .home-store-copy button{min-height:36px;background:linear-gradient(140deg,#ffe9bf,#f4d498);color:#50311b;font-size:clamp(11px,2.9vw,17px);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.warox-cozy.warox-home .warox-home-contact-wrap{display:block;background:transparent;padding:0 3%;margin:0}
+.warox-cozy.warox-home .warox-store-contact{height:auto;min-height:clamp(52px,12vw,72px);max-height:none;container-type:normal;grid-template-columns:25% 37% 38%;padding:7px 2px;border:1px solid #eadcc5!important;border-radius:17px;background:#fffaf1!important;box-shadow:0 3px 8px #a97c4b29!important}
+.warox-cozy.warox-home .warox-contact-entry{height:auto;min-height:32px;gap:3px;padding:2px 4px;font-size:clamp(9px,2.3vw,14px);white-space:normal;text-align:center}
+.warox-cozy.warox-home .warox-contact-label{white-space:normal;flex:0 1 auto;min-width:0;line-height:1.35;overflow-wrap:normal}
+.warox-cozy.warox-home .warox-contact-entry>svg{width:clamp(15px,3.9vw,25px);height:clamp(15px,3.9vw,25px)}
+.warox-cozy.warox-home .warox-contact-facebook{width:clamp(16px,4vw,25px);height:clamp(16px,4vw,25px);font-size:clamp(14px,3.7vw,20px)}
+.warox-fantasy.warox-cozy.warox-home .warox-dock{
+  position:relative!important;inset:auto!important;transform:none!important;margin:0 auto 8px!important;
+  width:94%!important;max-width:none!important;height:auto!important;flex:none;padding:6px 7px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  border-radius:20px!important;background:linear-gradient(135deg,#865431,#603a25)!important;
+  border:2px solid #c99560!important;box-shadow:inset 0 0 0 2px #653b24,0 2px 4px #6e42252e!important;
+}
+.warox-cozy .warox-dock-grid{container-type:normal!important;grid-template-rows:auto!important}
+.warox-cozy .warox-dock-button{height:clamp(60px,13vw,84px)!important;font-size:clamp(13px,3.4vw,19px)!important}
+.warox-cozy .warox-dock-button[aria-current=page]{background:linear-gradient(#fff0ad,#f5cf80)!important;border:1px solid #fff0c3!important;box-shadow:0 2px 3px #3e231e44!important}
+.warox-cozy .warox-dock-button[aria-current=page]::before{display:none}
+.home-about-dialog{position:fixed;inset:0;margin:auto;width:min(90%,440px);max-height:85dvh;overflow:auto;padding:24px;border:1px solid #d9b16d;border-radius:20px;background:#fff8ec;color:#503520;box-shadow:0 12px 40px #3e231e55}
+.home-about-dialog::backdrop{background:#2b1c14a0}
+.home-about-dialog h2{font-size:21px;font-weight:800;padding-right:30px}
+.home-about-dialog p{margin:14px 0;line-height:1.65}
+.home-about-dialog a{display:block;background:#70462d;color:#fff8ec;padding:12px;border-radius:12px;text-align:center;font-weight:700}
+.home-about-close{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center}
+@media(max-width:360px){.warox-cozy.warox-home .fantasy-header>.fantasy-menu{top:3%;height:15%!important}.warox-cozy.warox-home .cozy-about{grid-template-columns:50% minmax(0,1fr)}.warox-cozy.warox-home .warox-contact-entry{flex-direction:column}}
+@media(min-width:601px) and (orientation:portrait){.warox-fantasy.warox-cozy.warox-home{width:min(100%,650px,64dvh)}}

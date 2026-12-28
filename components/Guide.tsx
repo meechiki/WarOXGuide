@@ -14,7 +14,6 @@ import {
   MapPin,
   ChevronLeft,
   Crown,
-  Dices,
   Eye,
   Handshake,
   Home,
@@ -81,6 +80,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [showFilters, setShowFilters] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const libraryScroll = useRef<number | null>(null);
+  const aboutDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (page === 'library' && libraryScroll.current !== null) {
       const y = libraryScroll.current; libraryScroll.current = null;
@@ -229,11 +229,25 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
           {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
         </header>
         {page === 'home' && (
-          <section className="warox-home-screen" aria-label="หน้าแรก WAROX">
-            <div className="cozy-brand"><Dices/><strong>WAROX</strong><span>BOARD GAME GUIDE</span></div>
-            <div className="cozy-hero"><div><h1>ยินดีต้อนรับสู่<br/><strong>WAROX</strong></h1><b>คู่มือบอร์ดเกมออนไลน์</b><p>รวมข้อมูลบอร์ดเกม<br/>สำหรับทุกสายการเล่น</p></div><img src={`${BASE_PATH}/images/cozy-ox.svg`} alt="มาสคอตวัว WAROX" fetchPriority="high"/></div>
-            <div className="cozy-shortcuts">{([[Search,'ค้นหาเกม',()=>go('library')],[LibraryBig,'คลังเกม',()=>go('library')],[Users,'แนะนำเกม',()=>go('quiz')],[BookOpen,'เกี่ยวกับร้าน',()=>document.getElementById('cozy-about')?.scrollIntoView({behavior:'smooth'})]] as const).map(([Icon,label,action])=><button key={label} onClick={action}><Icon/><span>{label}</span></button>)}</div>
-            <section id="cozy-about" className="cozy-about"><img src={`${BASE_PATH}/images/cozy-cafe.svg`} alt="ภาพประกอบร้าน WAROX"/><div><h2>เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><button onClick={()=>go('library')}>ดูคลังเกม {countsReady?visibleGames.length:'…'} เกม →</button></div></section>
+          <section className="warox-home-screen" aria-label="หน้าแรก WAROX" style={{'--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`} as CSSProperties}>
+            <div className="warox-approved-hero">
+              <img src={`${BASE_PATH}/images/warox-home-approved.webp`} alt="" aria-hidden="true" fetchPriority="high" width={982} height={1602}/>
+              <div className="sr-only"><h1>ยินดีต้อนรับสู่ WAROX คู่มือบอร์ดเกมออนไลน์</h1><p>รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
+            </div>
+            <div className="cozy-shortcuts">
+              <button type="button" onClick={()=>{go('library');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.warox-library-search input')?.focus());}}><span aria-hidden="true" className="home-shortcut-art home-art-dice"/><strong>ค้นหาเกม</strong></button>
+              <button type="button" onClick={()=>go('library')}><span aria-hidden="true" className="home-shortcut-art home-art-books"/><strong>คลังเกม</strong><small>{countsReady ? `${visibleGames.length} เกม` : 'กำลังโหลด…'}</small></button>
+              <button type="button" onClick={()=>go('quiz')}><span aria-hidden="true" className="home-shortcut-art home-art-people"/><strong>แนะนำเกม</strong><small>ตามจำนวนคน</small></button>
+              <button type="button" onClick={()=>aboutDialog.current?.showModal()}><span aria-hidden="true" className="home-shortcut-art home-art-cafe"/><strong>เกี่ยวกับร้าน</strong><small>WAROX</small></button>
+            </div>
+            <section id="cozy-about" className="cozy-about">
+              <div className="home-store-art" role="img" aria-label="ภาพวาดร้าน WAROX Board Game Café"/>
+              <div className="home-store-copy"><h2>เกี่ยวกับร้าน WAROX <span aria-hidden="true">✦</span></h2><p>พื้นที่สำหรับคนรักบอร์ดเกม<br/>เล่นกับเพื่อน ครอบครัว<br/>หรือกลุ่มใหญ่</p><button type="button" onClick={()=>aboutDialog.current?.showModal()}>ดูรายละเอียด <span aria-hidden="true">→</span></button></div>
+            </section>
+            <dialog ref={aboutDialog} className="home-about-dialog" aria-labelledby="home-about-title">
+              <button type="button" className="home-about-close" aria-label="ปิดรายละเอียดร้าน" onClick={()=>aboutDialog.current?.close()}><X size={22}/></button>
+              <h2 id="home-about-title">เกี่ยวกับร้าน WAROX</h2><p>พื้นที่สำหรับคนรักบอร์ดเกม เล่นกับเพื่อน ครอบครัว หรือกลุ่มใหญ่</p><p><strong>เวลาเปิดร้าน:</strong> ทุกวัน 10.00–23.00 น.</p><a href="https://www.facebook.com/search/pages/?q=WarOx%20Board%20Games" target="_blank" rel="noopener noreferrer">ดู WarOx Board Games บน Facebook ↗</a>
+            </dialog>
             <div className="warox-home-contact-wrap">
               <div className="warox-store-contact">
                 <div className="warox-contact-entry"><MapPin aria-hidden="true"/><strong className="warox-contact-label">ร้าน WAROX</strong></div>
