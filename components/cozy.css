@@ -27,3 +27,24 @@
 .warox-cozy .warox-dock-button[aria-current=page]{background:#f5cf80!important;color:#503520!important;border-color:#f8e3b0!important}
 .warox-cozy .warox-dock-button svg{width:23px!important;height:23px!important}
 @media(min-width:600px){.warox-cozy #app{padding-inline:24px!important}.cozy-hero>div{padding:30px}.cozy-shortcuts button{min-height:80px}.cozy-about>div{padding:24px}}
+
+.warox-cozy.warox-library-view,.warox-cozy .warox-library,.warox-cozy .warox-bookshelves,.warox-cozy .warox-shelf-row{background:#fff8ec!important;background-image:none!important;box-shadow:none!important;border:0!important}
+.warox-cozy .warox-library::before,.warox-cozy .warox-library::after,.warox-cozy .warox-bookshelves::before,.warox-cozy .warox-bookshelves::after,.warox-cozy .warox-shelf-row::before,.warox-cozy .warox-shelf-row::after{display:none!important}
+.warox-cozy .warox-library-title-row{background:none!important;padding:14px 0!important;min-height:0!important;height:auto!important}
+.warox-cozy .warox-library-title{background:#fffaf1!important;border:1px solid #e9d8bc!important;border-radius:18px!important;color:#503520!important;padding:12px!important;box-shadow:none!important}
+.warox-cozy .warox-library-controls{background:#fff8ec!important;background-image:none!important;border:0!important;box-shadow:none!important}
+.warox-cozy .warox-library-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+.warox-cozy .warox-library-search{background:white!important;border:1px solid #e9d8bc!important;border-radius:14px!important;color:#503520!important;min-width:0!important}
+.warox-cozy .warox-library-search input{min-width:0!important;width:100%!important;color:#503520!important}
+.warox-cozy .warox-library-filter{background:#70462d!important;border-radius:14px!important;color:white!important;border:0!important;box-shadow:none!important}
+.warox-cozy .warox-category-scroll{display:flex!important;overflow-x:auto!important;gap:8px!important;padding:8px 0!important}
+.warox-cozy .warox-category-plate{flex:0 0 70px!important;background:#fffaf1!important;background-image:none!important;clip-path:none!important;border:1px solid #e9d8bc!important;border-radius:14px!important;color:#503520!important;box-shadow:none!important}
+.warox-cozy .warox-category-plate[aria-pressed=true]{background:#f5cf80!important}
+.warox-cozy .warox-shelf-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0!important;margin:0 0 12px!important}
+.warox-cozy .warox-shelf-book{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;height:auto!important;background:#fffdf8!important;background-image:none!important;border:1px solid #e9d8bc!important;border-radius:16px!important;padding:9px!important;color:#503520!important;box-shadow:0 3px 9px #70462d12!important;overflow:hidden!important}
+.warox-cozy .warox-shelf-cover{width:100%!important;aspect-ratio:1!important;height:auto!important;background:white!important;border:0!important;border-radius:10px!important;overflow:hidden!important}
+.warox-cozy .warox-shelf-cover img{width:100%!important;height:100%!important;object-fit:contain!important}
+.warox-cozy .warox-shelf-caption,.warox-cozy .warox-shelf-meta{background:none!important;color:#503520!important;border-color:#e9d8bc!important;width:100%!important;text-align:left!important}
+.warox-cozy .warox-shelf-name,.warox-cozy .warox-shelf-thai-name,.warox-cozy .warox-shelf-meta span{color:#503520!important;overflow-wrap:anywhere}
+.warox-cozy .warox-shelf-meta{display:flex!important;flex-wrap:wrap!important;gap:5px 8px!important;font-size:11px!important}
+.warox-cozy .warox-shelf-meta svg{width:14px!important;height:14px!important}
