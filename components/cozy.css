@@ -1,0 +1,29 @@
+.warox-cozy.warox-fantasy{background:#fff8ec!important;color:#503520;min-height:100dvh;height:auto!important;overflow:visible!important}
+.warox-cozy #app{width:100%;max-width:850px!important;padding:12px 14px calc(94px + env(safe-area-inset-bottom))!important;height:auto!important;min-height:100dvh;overflow:visible!important}
+.warox-cozy .fantasy-header{position:relative!important;display:flex;justify-content:space-between;align-items:center;height:44px!important;z-index:20}
+.warox-cozy .fantasy-menu{background:#70462d!important;color:#fff8ec;border:1px solid #d9b16d!important;border-radius:14px!important;width:44px;height:44px}
+.warox-cozy .warox-home-screen{display:flex!important;flex-direction:column;gap:12px;height:auto!important;min-height:0!important;overflow:visible!important}
+.cozy-brand{display:flex;flex-direction:column;align-items:center;line-height:1.1;margin:-22px 50px 4px;color:#70462d}
+.cozy-brand svg{width:30px;height:30px;color:#b58446}
+.cozy-brand strong{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:.02em}
+.cozy-brand span{font-size:clamp(9px,2vw,13px);letter-spacing:.14em;font-weight:700}
+.cozy-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(135deg,#fffdf6,#f4e2c6);border-radius:24px;overflow:hidden;min-width:0}
+.cozy-hero>div{padding:14px 0 14px 14px;position:relative;z-index:1}
+.cozy-hero h1{font-size:clamp(18px,4.8vw,34px);font-weight:800;line-height:1.25;margin:0 0 10px}
+.cozy-hero h1 strong{font-size:1.35em}
+.cozy-hero b{display:inline-block;background:#f5cf80;border-radius:9px;padding:5px 7px;font-size:clamp(10px,2.7vw,16px)}
+.cozy-hero p,.cozy-about p{font-size:clamp(12px,3vw,17px);line-height:1.55;margin:9px 0}
+.cozy-hero img,.cozy-about img{width:100%;height:auto;display:block}
+.cozy-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 3px;background:#fffaf1;border:1px solid #e9d8bc;border-radius:18px;box-shadow:0 3px 9px #70462d12}
+.cozy-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:60px;font-size:clamp(10px,2.6vw,15px);font-weight:700;border-right:1px solid #e9d8bc}
+.cozy-shortcuts button:last-child{border:0}.cozy-shortcuts svg{width:26px;height:26px;color:#946334}
+.cozy-about{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:1px solid #e9d8bc;background:#fffaf1;border-radius:20px;overflow:hidden}
+.cozy-about>div{padding:12px}.cozy-about h2{font-size:clamp(15px,3.6vw,24px);font-weight:800}
+.cozy-about button{background:#f5d9a3;border-radius:20px;padding:7px 10px;font-size:clamp(10px,2.5vw,14px);font-weight:700}
+.warox-cozy .warox-store-contact{background:#fffaf1!important;border:1px solid #e9d8bc!important;color:#503520!important;box-shadow:none!important}
+.warox-cozy .warox-dock{position:fixed!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 20px)!important;max-width:830px!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;background:#70462d!important;border:1px solid #d9b16d!important;border-radius:18px!important;z-index:40}
+.warox-cozy .warox-dock-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%!important}
+.warox-cozy .warox-dock-button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px!important;width:100%!important;height:60px!important;min-width:0!important;min-height:60px!important;border-radius:12px!important;font-size:13px!important;line-height:1.2!important;color:#fff8ec!important;background:transparent!important;box-shadow:none!important;border:1px solid transparent!important}
+.warox-cozy .warox-dock-button[aria-current=page]{background:#f5cf80!important;color:#503520!important;border-color:#f8e3b0!important}
+.warox-cozy .warox-dock-button svg{width:23px!important;height:23px!important}
+@media(min-width:600px){.warox-cozy #app{padding-inline:24px!important}.cozy-hero>div{padding:30px}.cozy-shortcuts button{min-height:80px}.cozy-about>div{padding:24px}}
