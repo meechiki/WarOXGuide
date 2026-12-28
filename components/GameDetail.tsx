@@ -38,13 +38,18 @@ export default function GameDetail({game:g,requiredGame,onBack,backHref,relatedG
   document.addEventListener('keydown', closeOnEscape);
   return () => document.removeEventListener('keydown', closeOnEscape);
  }, [expandedImage]);
- return <article className="fantasy-detail space-y-4">
+  const hasBanner = Boolean(banner && failedBanner !== banner);
+  return <article className="fantasy-detail space-y-4">
   <div className="detail-inline-back flex justify-between items-center">{backHref?<a href={backHref} className={backClass}><ChevronLeft size={16}/>กลับคลังเกม</a>:<button type="button" onClick={onBack} className={backClass}><ChevronLeft size={16}/>กลับคลังเกม</button>}<span className="text-xs font-mono font-bold bg-[#FFE4A3]/70 px-2.5 py-1 rounded-lg">{g.id}</span></div>
-  <section className={`${card} fantasy-detail-cover detail-banner`}>
-    {banner && failedBanner !== banner ? <img className="detail-banner-art" src={banner} alt="" fetchPriority="high" onError={()=>setFailedBanner(banner)}/> : <div className="detail-cover-fallback"><div className="detail-cover-box"><GameCover cover={g.cover} name={g.name}/></div></div>}
-    <div className="detail-banner-title"><h1>{displayName}</h1>{subtitle&&<p>{subtitle}</p>}{g.edition&&<p className="text-xs">{g.edition}</p>}</div>
-  </section>
-  <div className="detail-stats grid grid-cols-4 gap-1">{[[<Users key="p"/>, 'จำนวนผู้เล่น', `${g.players} คน`],[<Clock key="t"/>, 'เวลาเล่น', duration],[<Layers key="c"/>, 'ประเภทเกม',g.type||'ยังไม่ระบุ'],[<BarChart2 key="l"/>, 'ระดับ',g.level||'ยังไม่ระบุ']].map(([icon,label,value])=><div key={String(label)} className="detail-stat"><div className="detail-stat-icon">{icon}</div><div className="detail-stat-label">{label}</div><strong>{value}</strong></div>)}</div>
+  <div className="detail-hero-group">
+   <section className={`${card} fantasy-detail-cover detail-banner${hasBanner ? ' has-banner-art' : ''}`}>
+     {hasBanner ? <img className="detail-banner-art" src={banner} alt={g.name} fetchPriority="high" onError={()=>setFailedBanner(banner!)}/> : <div className="detail-cover-fallback"><div className="detail-cover-box"><GameCover cover={g.cover} name={g.name}/></div></div>}
+     {!(hasBanner && g.hideBannerTitle) && (
+       <div className="detail-banner-title"><h1>{displayName}</h1>{subtitle&&<p>{subtitle}</p>}</div>
+     )}
+   </section>
+   <div className="detail-stats grid grid-cols-4 gap-1">{[[<Users key="p"/>, 'จำนวนผู้เล่น', `${g.players} คน`],[<Clock key="t"/>, 'เวลาเล่น', duration],[<Layers key="c"/>, 'ประเภทเกม',g.type||'ยังไม่ระบุ'],[<BarChart2 key="l"/>, 'ระดับ',g.level||'ยังไม่ระบุ']].map(([icon,label,value])=><div key={String(label)} className="detail-stat"><div className="detail-stat-icon">{icon}</div><div className="detail-stat-label">{label}</div><strong>{value}</strong></div>)}</div>
+  </div>
   {g.requiresGameId && <p className="detail-required">ต้องใช้เกมหลัก {requiredGame&&<a className="underline" href={`${base}/?game=${encodeURIComponent(requiredGame.id)}`}>{requiredGame.thaiName||requiredGame.name}</a>}</p>}
   <section className={card}><div className="detail-plaque-row"><h2><BookOpen size={18} className="text-[#FFDC7B]"/>รายละเอียดเกม</h2><PlaqueLeaf/></div><p className={`text-sm whitespace-pre-line ${g.desc?.trim() ? '' : 'detail-empty-copy'}`}>{g.desc?.trim() || 'กำลังจัดทำข้อมูลเกม'}</p></section>
   <section className={card}><div className="detail-plaque-row"><h2><Trophy size={18} className="text-[#FFDC7B]"/>วิธีเล่นและเงื่อนไขการชนะ</h2><PlaqueLeaf/></div><p className={`text-sm whitespace-pre-line ${[g.rules,g.win].filter(Boolean).length ? '' : 'detail-empty-copy'}`}>{[g.rules,g.win].filter(Boolean).join('\n\n')||'รอพนักงานเพิ่มข้อมูล'}</p></section>

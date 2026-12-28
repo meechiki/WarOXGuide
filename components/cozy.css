@@ -936,6 +936,72 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
  object-fit:contain;
  justify-self:center;
 }
+
+/* Full-bleed Game Detail Hero Banner with floating back & menu buttons */
+.warox-fantasy.warox-cozy.warox-detail-view #app{
+ padding:0 12px 24px!important;
+}
+.detail-floating-header{
+ position:relative;
+ height:0;
+ z-index:40;
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ pointer-events:none;
+}
+.detail-floating-btn{
+ margin-top:12px;
+ display:grid;place-items:center;
+ width:42px;height:42px;min-width:42px;min-height:42px;
+ border-radius:50%;
+ border:1.6px solid rgba(137,91,54,0.85);
+ background:rgba(255,248,236,0.92);
+ backdrop-filter:blur(4px);
+ color:#5a3319;
+ box-shadow:0 2px 8px rgba(40,20,10,0.22);
+ pointer-events:auto;
+ cursor:pointer;
+}
+.detail-floating-menu-wrap{position:relative;pointer-events:auto}
+.detail-floating-pill{
+ top:12px!important;
+ right:50px!important;
+}
+.detail-hero-group{
+ width:calc(100% + 24px);
+ margin:0 -12px 2px!important;
+ overflow:hidden;
+ box-shadow:0 4px 12px rgba(80,48,22,0.16);
+}
+.warox-cozy .detail-hero-group .detail-banner{
+ border-radius:0!important;
+ border:0!important;
+ box-shadow:none!important;
+ aspect-ratio:16/7.5;
+ min-height:175px;
+ margin:0!important;
+}
+.warox-cozy .detail-hero-group .detail-banner.has-banner-art{
+ aspect-ratio:16/7;
+ min-height:165px;
+ background:#2b1a0f!important;
+}
+.warox-cozy .detail-hero-group .detail-cover-fallback{
+ padding:62px 14px 14px!important;
+}
+.warox-cozy .detail-hero-group .detail-cover-fallback+.detail-banner-title{
+ padding:56px 12px 12px 0!important;
+}
+.warox-cozy .detail-hero-group .detail-stats{
+ border-radius:0!important;
+ border:0!important;
+ border-top:2px solid #d8aa68!important;
+ border-bottom:2px solid #d8aa68!important;
+ box-shadow:none!important;
+ margin:0!important;
+ padding:10px 6px!important;
+}
 /* Give Finder breathing room at top so locked 3-line menu never overlaps title */
 .warox-fantasy.warox-cozy.warox-finder-view #app{
  padding-top:16px!important;

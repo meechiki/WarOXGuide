@@ -641,6 +641,14 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                 <div className="space-y-4">
                   <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
 
+                  <div className="rounded-xl border border-[#E8D8BC] bg-[#FFFAF1] p-3 space-y-2">
+                    <StaffMediaField id={editing.id} kind="banner" value={editing.banner||''} onChange={banner=>setEditing({...editing,banner})} onError={setNotice} disabled={isNew}/>
+                    <label className="flex items-center gap-2 font-semibold text-[#5A371D] cursor-pointer">
+                      <input type="checkbox" checked={Boolean(editing.hideBannerTitle)} onChange={e=>setEditing({...editing,hideBannerTitle:e.target.checked})}/>
+                      ซ่อนชื่อเกมบน Banner (ติ๊กเมื่อรูป Banner มีโลโก้ชื่อเกมในตัวแล้ว)
+                    </label>
+                  </div>
+
                   <label className="block space-y-1">
                     <span className="font-bold">รายละเอียดเกม</span>
                     <textarea rows={3} value={editing.desc || ''} onChange={(e) => setEditing({ ...editing, desc: e.target.value })} placeholder="คำอธิบายสั้น ๆ เกี่ยวกับธีมและความสนุกของเกม" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>

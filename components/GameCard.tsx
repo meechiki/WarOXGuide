@@ -24,6 +24,7 @@ export type Game = {
   desc?: string;
   cover?: string;
   banner?: string;
+  hideBannerTitle?: boolean;
   time?: string | number;
   minutes?: number;
   age?: string;

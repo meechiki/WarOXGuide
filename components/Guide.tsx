@@ -284,14 +284,21 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
         {page === 'detail' && (
-          <header className="fantasy-header">
-            <button type="button" aria-label="กลับคลังเกม" onClick={returnToLibrary} className="fantasy-banner"><ChevronLeft size={26}/></button>
-            <div className="detail-header-brand" aria-hidden="true">
-              <strong>WAROX</strong>
-              <span>BOARD GAME GUIDE</span>
+          <header className="detail-floating-header">
+            <button type="button" aria-label="กลับคลังเกม" onClick={returnToLibrary} className="detail-floating-btn"><ChevronLeft size={24}/></button>
+            <div className="detail-floating-menu-wrap">
+              <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="detail-floating-btn">{menuOpen ? <X size={20}/> : <Menu size={22}/>}</button>
+              {menuOpen && (
+                <>
+                  <button type="button" className="fantasy-menu-dismiss warox-global-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)} />
+                  <nav id="warox-customer-menu" aria-label="เมนูนำทางด่วน" className="warox-minimal-menu-pill detail-floating-pill">
+                    <button type="button" onClick={() => go('home')}><Home size={16} aria-hidden="true"/><span>Home</span></button>
+                    <span className="warox-minimal-menu-divider" aria-hidden="true"/>
+                    <a href={`${BASE_PATH}/staff/`}><Users size={16} aria-hidden="true"/><span>Staff</span></a>
+                  </nav>
+                </>
+              )}
             </div>
-            <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
-            {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
           </header>
         )}
         {page === 'home' && (
