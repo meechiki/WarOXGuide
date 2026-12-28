@@ -640,6 +640,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
               {editTab === 'media' && (
                 <div className="space-y-4">
+                  <div className="font-extrabold text-[#503520]">รูปภาพเกม</div>
                   <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
 
                   <div className="rounded-xl border border-[#E8D8BC] bg-[#FFFAF1] p-3 space-y-2">
@@ -650,18 +651,8 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                     </label>
                   </div>
 
-                  <label className="block space-y-1">
-                    <span className="font-bold">รายละเอียดเกม</span>
-                    <textarea rows={3} value={editing.desc || ''} onChange={(e) => setEditing({ ...editing, desc: e.target.value })} placeholder="คำอธิบายสั้น ๆ เกี่ยวกับธีมและความสนุกของเกม" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
-                  </label>
-
-                  <label className="block space-y-1">
-                    <span className="font-bold">วิธีเล่นและเงื่อนไขการชนะ</span>
-                    <textarea rows={4} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} placeholder="สรุปวิธีเล่นและเงื่อนไขการชนะ" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
-                  </label>
-
                   <div className="space-y-2">
-                    <h4 className="font-bold">วิธีเตรียมเกม (รูปภาพ)</h4>
+                    <h4 className="font-bold">รูปวิธีเตรียมเกม (แนะนำ 1200 × 900 px) (URL หรือไฟล์)</h4>
                     {(editing.setupImages||[]).filter(Boolean).length > 0 && (
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
@@ -684,8 +675,20 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                       setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),url]}:prev);
                       setSetupImageInput('');
                     }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold cursor-pointer">เพิ่มรูปจากลิงก์</button>}
-                    <p className="text-[11px] text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
+                    <p className="text-[11px] text-[#79532E]">ควรใช้รูปแนวนอนที่เห็นการจัดเตรียมครบถ้วน หรือรูปแนวตั้งตามเนื้อหา · เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
                   </div>
+
+                  <div className="border-t border-[#E8D8BC] pt-3 font-extrabold text-[#503520]">ข้อมูลคู่มือและคลิปสอนเล่น</div>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold">รายละเอียดเกม</span>
+                    <textarea rows={3} value={editing.desc || ''} onChange={(e) => setEditing({ ...editing, desc: e.target.value })} placeholder="คำอธิบายสั้น ๆ เกี่ยวกับธีมและความสนุกของเกม" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold">วิธีเล่นและเงื่อนไขการชนะ</span>
+                    <textarea rows={4} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} placeholder="สรุปวิธีเล่นและเงื่อนไขการชนะ" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
 
                   <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
                 </div>
