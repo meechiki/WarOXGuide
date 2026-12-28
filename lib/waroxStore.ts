@@ -1,17 +1,19 @@
 import type { Game } from '../components/GameCard';
+import previewGames from '../data/preview-games.json';
 
 export const STAFF_STORAGE_KEY = 'warox-staff-games-v1';
 export const DEFAULT_PRODUCTION_URL = 'https://warox-guide.web.app';
 
 export function loadStaffGames(baseline: Game[]): Game[] {
-  if (typeof window === 'undefined') return baseline;
+  const fallback = previewGames.length ? previewGames as Game[] : baseline;
+  if (typeof window === 'undefined') return fallback;
   try {
     const raw = localStorage.getItem(STAFF_STORAGE_KEY);
-    if (!raw) return baseline;
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : baseline;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
   } catch {
-    return baseline;
+    return fallback;
   }
 }
 
@@ -93,3 +95,4 @@ export function parseCsvRows(text: string): string[][] {
   }
   return rows;
 }
+
