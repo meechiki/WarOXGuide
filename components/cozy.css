@@ -420,3 +420,149 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 .cozy-finder-action{min-height:clamp(148px,calc(41 * var(--cozy-unit)),240px)}
 .finder-action-copy strong{font-size:clamp(15px,calc(3.8 * var(--cozy-unit)),23px)}
 .finder-action-copy small{font-size:clamp(12px,calc(2.95 * var(--cozy-unit)),16px)}
+
+/* Responsive finishing pass. Keep the three primary routes on one portrait
+   frame; a fixed dock never disappears when content is taller than the viewport. */
+.warox-fantasy.warox-cozy{
+ --cozy-frame:min(100vw,700px,56dvh);
+ --cozy-unit:min(1vw,.56dvh,7px);
+ --cozy-dock-btn:clamp(56px,calc(12.5 * var(--cozy-unit)),70px);
+ --cozy-dock-space:calc(var(--cozy-dock-btn) + 26px + env(safe-area-inset-bottom,0px));
+}
+@media(max-width:600px){.warox-fantasy.warox-cozy{--cozy-frame:100vw;--cozy-unit:1vw}}
+@media(orientation:landscape) and (max-height:600px){.warox-fantasy.warox-cozy{--cozy-frame:min(100vw,680px);--cozy-unit:min(1vw,6.8px)}}
+.warox-fantasy.warox-cozy #app,.warox-fantasy.warox-cozy.warox-library-view #app{
+ padding-bottom:var(--cozy-dock-space)!important;
+}
+.warox-fantasy.warox-cozy.warox-home #app{
+ min-height:100dvh!important;flex:1!important;padding:0 0 var(--cozy-dock-space)!important;
+}
+.warox-cozy.warox-home .warox-home-screen{
+ flex:1!important;gap:clamp(8px,1.15dvh,12px)!important;justify-content:space-between!important;
+}
+.warox-fantasy.warox-cozy .warox-dock,.warox-fantasy.warox-cozy.warox-home .warox-dock{
+ position:fixed!important;inset:auto auto calc(5px + env(safe-area-inset-bottom,0px)) 50%!important;
+ transform:translateX(-50%)!important;width:calc(var(--cozy-frame) - 20px)!important;
+ padding:5px 6px!important;margin:0!important;height:auto!important;border-radius:18px!important;
+}
+.warox-fantasy.warox-cozy .warox-dock-button{
+ height:var(--cozy-dock-btn)!important;min-height:56px!important;
+ font-size:clamp(13px,calc(3.3 * var(--cozy-unit)),17px)!important;gap:3px!important;
+}
+.warox-fantasy.warox-cozy .warox-dock-button svg{
+ width:clamp(25px,calc(6 * var(--cozy-unit)),30px)!important;
+ height:clamp(25px,calc(6 * var(--cozy-unit)),30px)!important;
+}
+.warox-fantasy.warox-cozy.warox-home .fantasy-header>.fantasy-menu{
+ width:clamp(44px,calc(10 * var(--cozy-unit)),50px)!important;
+ height:clamp(44px,calc(10 * var(--cozy-unit)),50px)!important;right:3.8%!important;
+}
+.warox-fantasy.warox-cozy.warox-home .cozy-shortcuts{padding:8px 1px!important}
+.warox-fantasy.warox-cozy.warox-home .cozy-shortcuts button{
+ display:grid!important;grid-template-rows:clamp(38px,calc(9.2 * var(--cozy-unit)),49px) auto clamp(13px,calc(3.3 * var(--cozy-unit)),17px);
+ justify-items:center!important;align-items:center!important;align-content:center!important;gap:2px!important;
+ padding:3px 2px!important;min-height:0!important;font-size:clamp(12px,calc(3.35 * var(--cozy-unit)),18px)!important;
+}
+.warox-cozy.warox-home .cozy-shortcuts button:first-child::after{content:"";display:block}
+.warox-cozy.warox-home .home-shortcut-art{width:clamp(40px,calc(10.8 * var(--cozy-unit)),55px)!important}
+.warox-cozy.warox-home .cozy-shortcuts small{font-size:clamp(10px,calc(2.65 * var(--cozy-unit)),14px)!important;line-height:1.2}
+.warox-cozy.warox-home .cozy-about{
+ min-height:0!important;grid-template-columns:50% minmax(0,1fr)!important;
+}
+.warox-cozy.warox-home .cozy-about>.home-store-copy{padding:8px!important}
+.warox-cozy.warox-home .home-store-copy h2{font-size:clamp(13px,calc(3.5 * var(--cozy-unit)),19px)!important;padding-bottom:4px}
+.warox-cozy.warox-home .home-store-copy p{font-size:clamp(11px,calc(2.85 * var(--cozy-unit)),15px)!important;margin:4px 0 6px!important;line-height:1.45}
+.warox-cozy.warox-home .home-store-copy button{font-size:clamp(11px,calc(2.8 * var(--cozy-unit)),15px)!important;padding:3px 10px!important;min-height:36px!important}
+.warox-cozy.warox-home .warox-store-contact{min-height:48px!important;padding:4px 2px!important}
+.warox-cozy.warox-home .warox-contact-entry{
+ font-size:clamp(9px,calc(2.35 * var(--cozy-unit)),13px)!important;gap:4px!important;min-height:32px
+}
+.warox-cozy.warox-home .warox-contact-entry>svg{width:clamp(14px,calc(3.6 * var(--cozy-unit)),23px)!important;height:clamp(14px,calc(3.6 * var(--cozy-unit)),23px)!important}
+.warox-cozy.warox-home .warox-contact-facebook{width:clamp(15px,calc(3.8 * var(--cozy-unit)),24px)!important;height:clamp(15px,calc(3.8 * var(--cozy-unit)),24px)!important}
+
+/* Columns are selected by available card area, not the outer desktop viewport.
+   Two cards on small screens; three only when each can be at least 170px wide. */
+.warox-fantasy.warox-cozy .warox-bookshelves{
+ grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))!important;
+ gap:10px!important;align-items:stretch!important;
+}
+.warox-fantasy.warox-cozy .warox-library-title-row{padding:0 0 8px!important;margin-top:-7px}
+.warox-cozy .library-mascot-art{flex-basis:clamp(63px,calc(16 * var(--cozy-unit)),88px)!important}
+.warox-cozy .warox-library-title h1{font-size:clamp(17px,calc(4.35 * var(--cozy-unit)),24px)!important;line-height:1.22}
+.warox-cozy .warox-library-title p{font-size:clamp(10px,calc(2.65 * var(--cozy-unit)),14px)!important}
+.warox-cozy .warox-library-search input{font-size:clamp(11px,calc(2.8 * var(--cozy-unit)),14px)!important}
+.warox-cozy .warox-library-filter{font-size:clamp(11px,calc(2.7 * var(--cozy-unit)),14px)!important;padding:0 9px!important}
+.warox-cozy .warox-category-plate{flex-basis:clamp(61px,17.6%,83px)!important;min-height:64px!important}
+.warox-cozy .warox-shelf-book{padding:7px!important;border-radius:16px!important}
+.warox-cozy .warox-shelf-caption{flex:1 1 auto!important;padding:6px 1px 3px!important;gap:3px!important}
+.warox-cozy .warox-shelf-name{
+ font-size:clamp(14px,calc(3.4 * var(--cozy-unit)),17px)!important;line-height:1.25!important;
+ display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.warox-cozy .warox-shelf-thai-name{
+ font-size:clamp(11px,calc(2.7 * var(--cozy-unit)),14px)!important;line-height:1.35!important;
+ display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+.warox-cozy .warox-shelf-meta{font-size:clamp(10.5px,calc(2.45 * var(--cozy-unit)),12px)!important;gap:4px!important;padding:5px 1px 1px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)!important}
+.warox-cozy .warox-shelf-meta>span{gap:3px!important;align-items:center!important}
+.warox-cozy .warox-shelf-meta svg{width:13px!important;height:13px!important}
+.warox-cozy .warox-shelf-meta .warox-shelf-difficulty{font-size:clamp(10px,calc(2.4 * var(--cozy-unit)),12px)!important;padding:3px 6px!important;border-radius:7px!important}
+.warox-cozy .warox-shelf-difficulty[data-tone=easy]{background:#e3efd7!important;color:#426627!important}
+.warox-cozy .warox-shelf-difficulty[data-tone=medium]{background:#f7e9c0!important;color:#805b12!important}
+.warox-cozy .warox-shelf-difficulty[data-tone=hard]{background:#f7ddd1!important;color:#9b442d!important}
+.warox-cozy .warox-shelf-difficulty[data-tone=unknown]{background:#efe6d7!important;color:#715c49!important}
+.warox-cozy .warox-shelf-difficulty svg{color:currentColor!important}
+
+/* Recommendation landing: compact enough for the random action above the dock. */
+.cozy-finder-home{gap:clamp(9px,1.3dvh,14px)!important;padding:0 0 3px!important}
+.cozy-finder-heading{padding:0 0 7px!important}
+.finder-title-art{width:clamp(44px,calc(11 * var(--cozy-unit)),62px)!important;margin-bottom:0!important}
+.cozy-finder-heading h1{font-size:clamp(24px,calc(6.4 * var(--cozy-unit)),36px)!important;margin:0!important}
+.cozy-finder-heading p{font-size:clamp(12px,calc(3.1 * var(--cozy-unit)),16px)!important;margin:5px 0 0!important;line-height:1.4}
+.cozy-finder-heading::before,.cozy-finder-heading::after{
+ width:clamp(41px,calc(13 * var(--cozy-unit)),73px)!important;
+ height:clamp(66px,calc(21 * var(--cozy-unit)),108px)!important;
+ opacity:.38!important;
+ mask-image:linear-gradient(to right,transparent,black 18%,black 82%,transparent),linear-gradient(to bottom,transparent,black 16%,black 80%,transparent);
+ mask-composite:intersect;
+}
+.cozy-finder-actions{gap:10px!important}
+.cozy-finder-action{min-height:clamp(128px,calc(36 * var(--cozy-unit)),208px)!important;padding:6px 8px 6px 2px!important;grid-template-columns:42% minmax(0,1fr)!important;border-radius:20px!important}
+.finder-mascot-art{width:min(100%,calc(39 * var(--cozy-unit)))!important;justify-self:center;align-self:center}
+.finder-action-copy{gap:5px!important}
+.finder-action-copy strong{font-size:clamp(13px,calc(3.5 * var(--cozy-unit)),20px)!important;min-height:34px!important;padding:5px 3px!important}
+.finder-action-copy small{font-size:clamp(11px,calc(2.65 * var(--cozy-unit)),15px)!important;line-height:1.4!important}
+.finder-cta{min-height:34px!important;font-size:clamp(12px,calc(3.1 * var(--cozy-unit)),17px)!important}
+.cozy-random-action{grid-template-columns:20% minmax(0,1fr) 32px!important;padding:5px 7px!important;border-radius:17px!important;gap:5px!important}
+.finder-random-art{width:min(100%,calc(15 * var(--cozy-unit)))!important;justify-self:center;mask-image:linear-gradient(to right,transparent,black 12%,black 85%,transparent),linear-gradient(to bottom,transparent,black 10%,black 85%,transparent);mask-composite:intersect}
+.cozy-random-action strong{font-size:clamp(14px,calc(3.5 * var(--cozy-unit)),20px)!important;line-height:1.22!important}
+.cozy-random-action small{font-size:clamp(10px,calc(2.6 * var(--cozy-unit)),14px)!important;margin-top:3px}
+.finder-random-arrow{width:32px!important;height:32px!important}
+.finder-random-arrow svg{width:20px!important;height:20px!important}
+
+/* Details: readable, deduplicated titles; blend the cover fallback into the
+   banner, and add the approved tiny leaf illustration to the section labels. */
+.warox-cozy .fantasy-detail{display:flex!important;flex-direction:column;gap:10px!important}
+.warox-cozy .fantasy-detail>*{margin-block:0!important}
+.warox-cozy .fantasy-detail>section:not(.detail-banner){padding:10px!important;border-color:#e7d6bb!important;box-shadow:0 2px 4px #8051261d!important}
+.fantasy-detail .detail-banner:has(.detail-cover-fallback){aspect-ratio:16/7;min-height:142px}
+.detail-cover-fallback{
+ background:linear-gradient(115deg,#f8e4c0,#dfc398)!important;padding:10px!important;
+}
+.detail-cover-box{width:32%!important}
+.detail-cover-box img{border-radius:8px!important;mix-blend-mode:multiply}
+.detail-cover-fallback+.detail-banner-title{margin-left:34%!important;padding:8px 9px 8px 0!important}
+.detail-banner-title h1{font-size:clamp(17px,calc(4.6 * var(--cozy-unit, 4px)),27px)!important;line-height:1.2!important;letter-spacing:-.02em}
+.detail-banner-title p{font-size:clamp(11px,calc(3 * var(--cozy-unit, 4px)),16px)!important;line-height:1.4!important}
+.warox-cozy .fantasy-detail>section:not(.detail-banner)>h2{
+ font-size:clamp(14px,calc(3.7 * var(--cozy-unit)),19px)!important;
+ line-height:1.3!important;padding:6px 9px!important;margin-bottom:9px!important;
+}
+.warox-cozy .fantasy-detail>section:not(.detail-banner)>h2::after{
+ content:"";display:block;flex:0 0 23px;height:15px;margin-left:2px;
+ background:radial-gradient(ellipse at 25% 68%,#9ca157 0 27%,transparent 29%),radial-gradient(ellipse at 72% 30%,#b4b96f 0 29%,transparent 31%);opacity:.95;transform:rotate(-18deg);
+}
+.warox-cozy .fantasy-detail>section:not(.detail-banner)>p{font-size:clamp(13px,calc(3.2 * var(--cozy-unit)),16px)!important;line-height:1.65!important}
+.warox-fantasy.warox-cozy.warox-detail-view #app{padding-bottom:24px!important}
+@media(max-width:350px){.warox-cozy .warox-shelf-meta{grid-template-columns:1fr!important}.warox-cozy .warox-shelf-name{font-size:13px!important}}

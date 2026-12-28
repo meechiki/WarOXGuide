@@ -2,6 +2,7 @@
 
 import GameCover from './GameCover';
 import { BarChart2, Clock, Users } from 'lucide-react';
+import { gameDisplayNames } from '../lib/gamePresentation';
 
 export type Game = {
   id: string;
@@ -50,6 +51,7 @@ export default function GameCard({
   onOpen: () => void;
 }) {
 
+  const { displayName, subtitle } = gameDisplayNames(g.name, g.thaiName);
   return (
     <button
       type="button"
@@ -61,11 +63,11 @@ export default function GameCard({
       </div>
 
       <strong className="text-[14px] sm:text-[15px] font-bold text-[#503520] leading-snug line-clamp-2 break-words mb-1">
-        {g.name}
+        {displayName}
       </strong>
-      {g.thaiName && (
+      {subtitle && (
         <span className="text-[11px] text-[#8C6D4F] line-clamp-1 mb-1">
-          {g.thaiName}
+          {subtitle}
         </span>
       )}
 

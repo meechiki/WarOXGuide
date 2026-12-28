@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { BarChart2, Box, ChevronLeft, Clock, PlayCircle, Users, BookOpen, X, Trophy, ArrowUp, Maximize } from 'lucide-react';
 import GameCard, { type Game } from './GameCard';
 import { videoSource } from '../lib/videoUrl';
+import { gameDisplayNames } from '../lib/gamePresentation';
 
 type Props = { game: Game; requiredGame?: Game; relatedGames?: Game[]; onRelatedOpen?: (g: Game) => void } & (
  | { onBack: () => void; backHref?: never }
@@ -17,6 +18,8 @@ export default function GameDetail({game:g,requiredGame,onBack,backHref,relatedG
  const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
  const banner = g.banner?.startsWith('/images/') ? base + g.banner : g.banner;
  const duration = g.time ? String(g.time).replace(/\s*(นาที|min\.?|m)$/i,'').trim()+' นาที' : 'ยังไม่ระบุ';
+ const { displayName, subtitle } = gameDisplayNames(g.name, g.thaiName);
+ const [failedBanner, setFailedBanner] = useState<string | null>(null);
  const [expandedImage, setExpandedImage] = useState<string | null>(null);
  useEffect(() => {
   if (!expandedImage) return;
@@ -29,8 +32,8 @@ export default function GameDetail({game:g,requiredGame,onBack,backHref,relatedG
  return <article className="fantasy-detail space-y-4">
   <div className="detail-inline-back flex justify-between items-center">{backHref?<a href={backHref} className={backClass}><ChevronLeft size={16}/>กลับคลังเกม</a>:<button type="button" onClick={onBack} className={backClass}><ChevronLeft size={16}/>กลับคลังเกม</button>}<span className="text-xs font-mono font-bold bg-[#FFE4A3]/70 px-2.5 py-1 rounded-lg">{g.id}</span></div>
   <section className={`${card} fantasy-detail-cover detail-banner`}>
-    {banner ? <img className="detail-banner-art" src={banner} alt="" fetchPriority="high"/> : <div className="detail-cover-fallback"><div className="detail-cover-box"><GameCover cover={g.cover} name={g.name}/></div></div>}
-    <div className="detail-banner-title"><h1>{g.name}</h1>{g.thaiName&&<p>{g.thaiName}</p>}{g.edition&&<p className="text-xs">{g.edition}</p>}</div>
+    {banner && failedBanner !== banner ? <img className="detail-banner-art" src={banner} alt="" fetchPriority="high" onError={()=>setFailedBanner(banner)}/> : <div className="detail-cover-fallback"><div className="detail-cover-box"><GameCover cover={g.cover} name={g.name}/></div></div>}
+    <div className="detail-banner-title"><h1>{displayName}</h1>{subtitle&&<p>{subtitle}</p>}{g.edition&&<p className="text-xs">{g.edition}</p>}</div>
   </section>
   <div className="detail-stats grid grid-cols-4 gap-1">{[[<Users key="p"/>, 'จำนวนผู้เล่น', `${g.players} คน`],[<Clock key="t"/>, 'เวลาเล่น', duration],[<Box key="c"/>, 'ประเภทเกม',g.type||'ยังไม่ระบุ'],[<BarChart2 key="l"/>, 'ระดับ',g.level||'ยังไม่ระบุ']].map(([icon,label,value])=><div key={String(label)} className="detail-stat"><div className="detail-stat-icon">{icon}</div><div className="detail-stat-label">{label}</div><strong>{value}</strong></div>)}</div>
   {g.requiresGameId && <p className="detail-required">ต้องใช้เกมหลัก {requiredGame&&<a className="underline" href={`${base}/?game=${encodeURIComponent(requiredGame.id)}`}>{requiredGame.thaiName||requiredGame.name}</a>}</p>}

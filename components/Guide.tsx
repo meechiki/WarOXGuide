@@ -210,7 +210,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   }, [selectedGame, visibleGames]);
 
   return (
-    <div className={`warox-fantasy warox-cozy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : page === "quiz" ? "warox-finder-view" : "warox-detail-view"}`} style={{
+    <div data-layout-version="responsive-v3" className={`warox-fantasy warox-cozy relative min-h-dvh text-[#503520] ${page === "home" ? "warox-home" : page === "library" ? "warox-library-view" : page === "quiz" ? "warox-finder-view" : "warox-detail-view"}`} style={{
       '--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`,
       '--library-art': `url("${BASE_PATH}/images/warox-library-approved.webp")`,
       '--finder-art': `url("${BASE_PATH}/images/warox-finder-approved.webp")`,
