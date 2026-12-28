@@ -1,33 +1,30 @@
-// Store small, resized images with the game document in Firestore. This works
-// on the no-cost plan and persists across devices without a Storage bucket.
-export async function prepareGameImage(file: File): Promise<string> {
+// Keep uploaded image drafts in memory until staff saves the game.
+export async function prepareGameImage(file: File, kind: 'cover'|'banner'|'setup' = 'cover', production = false): Promise<string> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw Error('รองรับเฉพาะ JPG, PNG และ WebP');
   if (file.size > 8 * 1024 * 1024) throw Error('รูปใหญ่เกิน 8 MB');
-
-  const objectUrl = URL.createObjectURL(file);
+  const url=URL.createObjectURL(file);
   try {
-    const image = new Image();
-    image.src = objectUrl;
+    const image=new Image();
+    image.src=url;
     await image.decode();
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('2d');
     if (!context) throw Error('เบราว์เซอร์นี้แปลงรูปไม่ได้');
-    // Keep each image below ~100 KiB so a game with several setup images
-    // remains safely under Firestore's 1 MiB document limit.
-    for (const side of [1200, 960, 720, 540, 400]) {
-      const scale = Math.min(1, side / Math.max(image.naturalWidth, image.naturalHeight));
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      context.fillStyle = '#fff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      for (const quality of [0.8, 0.65, 0.5]) {
-        const dataUrl = canvas.toDataURL('image/jpeg', quality);
-        if (dataUrl.length <= 120_000) return dataUrl;
+    const width=kind==='cover'?900:kind==='banner'?1280:1200;
+    const height=kind==='cover'?900:kind==='banner'?560:1200;
+    const initialScale=Math.min(1,width/image.naturalWidth,height/image.naturalHeight);
+    const maxLength=production?400_000:120_000;
+    for(const reduction of [1,0.85,0.7,0.55,0.4]){
+      const scale=initialScale*reduction;
+      canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+      context.clearRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+      for(const quality of [0.86,0.75,0.62,0.5]){
+        const dataUrl=canvas.toDataURL('image/webp',quality);
+        if(dataUrl.startsWith('data:image/webp;') && dataUrl.length<=maxLength)return dataUrl;
       }
     }
-    throw Error('รูปมีรายละเอียดมากเกินไป กรุณาใช้รูปที่เล็กลงหรือวาง URL');
-  } finally {
-    URL.revokeObjectURL(objectUrl);
-  }
+    throw Error('รูปมีรายละเอียดมากเกินไป กรุณาใช้ไฟล์เล็กลงหรือวาง URL');
+  } finally {URL.revokeObjectURL(url);}
 }
