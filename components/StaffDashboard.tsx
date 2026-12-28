@@ -498,8 +498,9 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
                 {([
                   ['รูปปก', Boolean(editing.cover?.trim())],
-                  ['วิธีเตรียม', Boolean(editing.setup?.trim() || editing.setupImages?.some(Boolean))],
-                  ['วิธีเล่น', Boolean(editing.rules?.trim())],
+                  ['รายละเอียด', Boolean(editing.desc?.trim())],
+                  ['วิธีเล่น', Boolean(editing.rules?.trim() || editing.win?.trim())],
+                  ['วิธีเตรียม', Boolean(editing.setupImages?.some(Boolean))],
                   ['คลิป', Boolean(editing.videoUrl?.trim())],
                 ] as const).map(([label, ok]) => (
                   <span
@@ -637,22 +638,27 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               )}
 
               {editTab === 'media' && (
-                <div className="grid grid-cols-1 gap-3">
+                <div className="space-y-4">
                   <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
-                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
-                  <label className="space-y-1"><span className="font-bold">รุ่นและภาคของเกม</span><input value={editing.edition||''} onChange={e=>setEditing({...editing,edition:e.target.value})} className="w-full h-9 px-3 rounded-lg border border-[#E5D8C8]"/></label>
-                  <label className="space-y-1">
-                    <span className="font-bold">วิธีเตรียมเกม (Setup)</span>
-                    <textarea rows={2} value={editing.setup || ''} onChange={(e) => setEditing({ ...editing, setup: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold">รายละเอียดเกม</span>
+                    <textarea rows={3} value={editing.desc || ''} onChange={(e) => setEditing({ ...editing, desc: e.target.value })} placeholder="คำอธิบายสั้น ๆ เกี่ยวกับธีมและความสนุกของเกม" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
                   </label>
+
+                  <label className="block space-y-1">
+                    <span className="font-bold">วิธีเล่นและเงื่อนไขการชนะ</span>
+                    <textarea rows={4} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} placeholder="สรุปวิธีเล่นและเงื่อนไขการชนะ" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
+                  </label>
+
                   <div className="space-y-2">
-                    <h4 className="font-bold">รูปประกอบวิธีเตรียมเกม</h4>
+                    <h4 className="font-bold">วิธีเตรียมเกม (รูปภาพ)</h4>
                     {(editing.setupImages||[]).filter(Boolean).length > 0 && (
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
-                          <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2">
+                          <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2 bg-[#FFFAF1]">
                             <img src={url.startsWith('/images/') ? `${BASE_PATH}${url}` : url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
-                            <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline">ลบรูปนี้</button>
+                            <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline cursor-pointer">ลบรูปนี้</button>
                           </div>
                         ))}
                       </div>
@@ -668,17 +674,11 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                       if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
                       setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),url]}:prev);
                       setSetupImageInput('');
-                    }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold">เพิ่มรูปจากลิงก์</button>}
-                    <p className="text-xs text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
+                    }} className="rounded-lg border border-[#E5D8C8] px-3 py-1.5 text-xs font-semibold cursor-pointer">เพิ่มรูปจากลิงก์</button>}
+                    <p className="text-[11px] text-[#79532E]">เลือกไฟล์แล้วรูปจะอยู่ในรายการด้านบน กดบันทึกข้อมูลเพื่อให้ลูกค้าเห็น</p>
                   </div>
-                  <label className="space-y-1">
-                    <span className="font-bold">วิธีเล่นโดยย่อ (How to Play)</span>
-                    <textarea rows={3} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
-                  </label>
-                  <label className="space-y-1">
-                    <span className="font-bold">เงื่อนไขการชนะ</span>
-                    <textarea rows={2} value={editing.win || ''} onChange={(e) => setEditing({ ...editing, win: e.target.value })} className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
-                  </label>
+
+                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
                 </div>
               )}
 

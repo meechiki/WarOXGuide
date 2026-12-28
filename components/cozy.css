@@ -559,9 +559,35 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
  font-size:clamp(14px,calc(3.7 * var(--cozy-unit)),19px)!important;
  line-height:1.3!important;padding:6px 9px!important;margin-bottom:9px!important;
 }
-.warox-cozy .fantasy-detail>section:not(.detail-banner)>h2::after{
- content:"";display:block;flex:0 0 23px;height:15px;margin-left:2px;
- background:radial-gradient(ellipse at 25% 68%,#9ca157 0 27%,transparent 29%),radial-gradient(ellipse at 72% 30%,#b4b96f 0 29%,transparent 31%);opacity:.95;transform:rotate(-18deg);
+/* Remove old fake radial-gradient bean dots; use real SVG leaf sprigs outside wood plaque */
+.warox-cozy .fantasy-detail>section:not(.detail-banner)>h2::after{display:none!important}
+.detail-plaque-row{
+ display:flex;align-items:center;gap:4px;margin-bottom:10px;
+}
+.detail-plaque-row>h2{
+ display:inline-flex!important;align-items:center;gap:7px;width:fit-content;max-width:100%;
+ padding:6px 13px;margin:0;
+ background:linear-gradient(#a76330,#79451f);
+ color:#fff5d9;border:1px solid #c49250;border-radius:11px;
+ font-size:clamp(14px,calc(3.6 * var(--cozy-unit,4px)),18px);font-weight:850;line-height:1.25;
+ box-shadow:0 2px 4px #5c331826;
+}
+.detail-plaque-leaf{flex:none;margin-left:-6px;margin-top:-12px;pointer-events:none}
+.detail-empty-copy{color:#9a7b5c!important;font-style:italic}
+.warox-cozy .detail-cover-fallback{
+ background:radial-gradient(ellipse at 25% 50%,#fff7e4 0%,#f5dfb9 55%,#e5c290 100%)!important;
+ padding:14px!important;
+}
+.warox-cozy .detail-cover-box img{
+ border-radius:10px!important;
+ filter:drop-shadow(0 6px 10px rgba(72,40,18,0.28));
+ mix-blend-mode:normal!important;
+}
+.detail-related-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;align-items:stretch;
+}
+@media(max-width:420px){
+ .detail-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .warox-cozy .fantasy-detail>section:not(.detail-banner)>p{font-size:clamp(13px,calc(3.2 * var(--cozy-unit)),16px)!important;line-height:1.65!important}
 .warox-fantasy.warox-cozy.warox-detail-view #app{padding-bottom:24px!important}
