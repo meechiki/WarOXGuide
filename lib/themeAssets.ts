@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { isProduction, subscribeSiteConfig, publishSiteConfig, CONNECT_TIMEOUT_MS, firebaseConnectionMessage } from './firebaseCatalog';
 import { prepareSmartImage, type ImageKind } from './prepareGameImage';
+import previewBanners from '../data/preview-banners.json';
 
 export type BannerKey = 'homeHero' | 'libraryBanner' | 'finderBanner';
 
@@ -356,17 +357,22 @@ function previewDb(): Promise<IDBDatabase> {
     req.onerror = () => reject(req.error);
   });
 }
+function previewDefaults():SiteBanners {
+  // Device-local draft overrides remain available; the published snapshot is preview-only.
+  const local=loadSiteBanners();
+  return Object.keys(local).length?local:previewBanners as SiteBanners;
+}
 async function loadPreviewBanners(): Promise<SiteBanners> {
   try {
     const db = await previewDb();
     try {
       return await new Promise<SiteBanners>((resolve,reject)=>{
         const req = db.transaction('settings','readonly').objectStore('settings').get('banners');
-        req.onsuccess = () => resolve(req.result ?? loadSiteBanners());
+        req.onsuccess = () => resolve(req.result ?? previewDefaults());
         req.onerror = () => reject(req.error);
       });
     } finally { db.close(); }
-  } catch { return loadSiteBanners(); }
+  } catch { return previewDefaults(); }
 }
 export async function saveSiteBanners(banners: SiteBanners, revision = 0) {
   if (isProduction()) return publishSiteConfig(banners,revision);
@@ -457,3 +463,4 @@ export async function exportPreviewBanners(): Promise<SiteBanners> {
 export function prepareBannerImage(file:File,kind:ImageKind):Promise<string>{
  return prepareSmartImage(file,kind);
 }
+

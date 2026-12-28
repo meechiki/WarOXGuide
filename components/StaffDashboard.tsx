@@ -189,13 +189,15 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
   async function exportJson() {
     if(busy)return;
-    let backup=games;
-    if(production && games.some(g=>[g.cover,g.banner,...(g.setupImages||[])].some(isImageReference))){
+    if(production&&catalog.status!=='ready'){setNotice('ยังสำรองข้อมูลล่าสุดไม่ได้ กรุณารอให้ Firebase ซิงก์สำเร็จก่อน');return;}
+    const source=production?catalog.games:games;
+    let backup=source;
+    if(production && source.some(g=>[g.cover,g.banner,...(g.setupImages||[])].some(isImageReference))){
       if(!window.confirm('สำรอง JSON พร้อมไฟล์รูปทั้งหมด? จะใช้โควตาการอ่าน Firestore เพิ่มขึ้น'))return;
       setBusy(true);
       try{
         backup=[];
-        for(const game of games){
+        for(const game of source){
           const copy={...game};
           if(copy.cover && isImageReference(copy.cover))copy.cover=await getImageSource(copy.cover);
           if(copy.banner && isImageReference(copy.banner))copy.banner=await getImageSource(copy.banner);
@@ -304,8 +306,8 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   function resetBaseline() {
     if(production){setNotice('ปิดการรีเซ็ตฐานข้อมูลจริงเพื่อป้องกันข้อมูลสูญหาย');return;}
     clearStaffGames();
-    setGames(baselineGames);
-    setNotice('รีเซ็ตข้อมูลกลับเป็น data/games.json ต้นฉบับแล้ว');
+    setGames(loadStaffGames(baselineGames));
+    setNotice('รีเซ็ตเป็นข้อมูลตัวอย่างล่าสุดแล้ว');
   }
 
   if (production === null) {
@@ -781,4 +783,5 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     </div>
   );
 }
+
 
