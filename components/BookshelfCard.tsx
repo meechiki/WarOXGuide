@@ -2,13 +2,15 @@
 
 import { BarChart2, Clock, Dices, Users } from 'lucide-react';
 import { useState } from 'react';
+import { useImageSource } from './FirestoreImage';
 import type { Game } from './GameCard';
 import { gameDisplayNames, difficultyTone } from '../lib/gamePresentation';
 
 export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
   const [failed, setFailed] = useState<string>();
   const [unusualRatio, setUnusualRatio] = useState<string>();
-  const src = game.cover?.startsWith('/images/') ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${game.cover}` : game.cover;
+  const image = useImageSource(game.cover,true);
+  const src=image.src;
   const time = game.time ? String(game.time).replace(/\s*(นาที|min\.?|m)$/i, '').trim() : '';
   const level = game.level?.trim() || 'ไม่ระบุ';
   const { displayName, subtitle: thaiName } = gameDisplayNames(game.name, game.thaiName);
@@ -19,13 +21,13 @@ export default function BookshelfCard({ game, onOpen }: { game: Game; onOpen: ()
     <button type="button" className="warox-shelf-book" onClick={onOpen}
       aria-label={`${displayName}${showThaiName ? ' ' + thaiName : ''}, ${players ? players + ' คน' : 'ไม่ระบุผู้เล่น'}, ${duration}, ความยาก ${level}`}
       data-game-id={game.id}>
-      <div className="warox-shelf-cover">
+      <div className="warox-shelf-cover" ref={image.ref}>
         {src && failed !== src ? (
           <img src={src} alt={`ปก ${game.name}`} loading="lazy" decoding="async" data-wide={unusualRatio === src} onLoad={event => { const img = event.currentTarget; const ratio = img.naturalWidth / img.naturalHeight; if (ratio > 1.5 || ratio < .66) setUnusualRatio(src); }} onError={() => setFailed(src)} />
         ) : (
           <div className="warox-shelf-missing">
             <Dices aria-hidden="true" />
-            <span>รอรูปหน้ากล่อง</span>
+            <span>{image.pending?'กำลังโหลดรูป…':'รอรูปหน้ากล่อง'}</span>
           </div>
         )}
       </div>
