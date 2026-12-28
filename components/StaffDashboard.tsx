@@ -330,17 +330,6 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             {notice}
           </div>
         )}
-        {production === false && (
-          <p className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800" role="status">
-            หน้านี้เป็นพรีวิว ข้อมูลและรูปที่บันทึกจะอยู่เฉพาะเครื่องนี้ · ใช้ <a className="underline" href="https://warox-guide.web.app/staff/">Staff บนเว็บจริง</a> เพื่อให้ลูกค้าเห็นข้อมูล
-          </p>
-        )}
-
-        <div className="staff-shortcuts grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <button type="button" onClick={openNewGame}><Plus size={24}/>เพิ่มเกมใหม่</button>
-          <a href="#staff-games"><Edit3 size={24}/>จัดการเกม</a>
-          <a href={`${BASE_PATH}/qr/`}><QrCode size={24}/>จัดการ / พิมพ์ QR Code</a>
-        </div>
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {[
