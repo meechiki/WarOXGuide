@@ -693,3 +693,108 @@ html:has(.warox-cozy){scrollbar-gutter:auto}
 .warox-fantasy.warox-cozy .warox-bookshelves{
  padding-top:4px!important;
 }
+
+/* === Polish pass: fix all cross-page inconsistencies found in live screenshot audit === */
+
+/* 1. Identical floating Bottom Nav position & rounded corners on all 3 primary tabs */
+.warox-fantasy.warox-cozy .warox-dock,
+.warox-fantasy.warox-cozy.warox-home .warox-dock{
+ position:fixed!important;
+ inset:auto auto calc(10px + env(safe-area-inset-bottom,0px)) 50%!important;
+ transform:translateX(-50%)!important;
+ width:calc(var(--cozy-frame) - 20px)!important;
+ margin:0!important;
+ padding:6px!important;
+ border-radius:20px!important;
+ border:2px solid #c99b68!important;
+ box-shadow:inset 0 0 0 1px #57341e,0 4px 12px #3b201033!important;
+}
+.warox-fantasy.warox-cozy{
+ --cozy-dock-space:calc(var(--cozy-dock-btn) + 38px + env(safe-area-inset-bottom,0px));
+}
+
+/* 2. Home: uniform 4-shortcut alignment, feathered storefront edge, breathable contact bar */
+.warox-fantasy.warox-cozy.warox-home .cozy-shortcuts button{
+ grid-template-rows:clamp(40px,calc(9.8 * var(--cozy-unit)),52px) 1.35em 1.25em!important;
+ align-items:center!important;
+ justify-items:center!important;
+ gap:2px!important;
+ padding:4px 2px!important;
+}
+.warox-fantasy.warox-cozy.warox-home .cozy-shortcuts button>strong{
+ line-height:1.25!important;align-self:end!important;
+}
+.warox-fantasy.warox-cozy.warox-home .cozy-shortcuts button>small{
+ line-height:1.2!important;align-self:start!important;
+}
+.warox-cozy.warox-home .cozy-about>.home-store-art{
+ mask-image:linear-gradient(to right,black 0%,black 84%,transparent 100%)!important;
+}
+.warox-cozy.warox-home .warox-store-contact{
+ grid-template-columns:23% 43% 34%!important;
+ padding:6px 4px!important;
+}
+.warox-cozy.warox-home .warox-contact-entry{
+ padding:4px 6px!important;
+}
+.warox-cozy.warox-home a.warox-contact-entry{
+ border-radius:10px;
+ transition:background-color .15s,color .15s;
+}
+.warox-cozy.warox-home a.warox-contact-entry:hover{
+ background:#fae9c2;text-decoration:underline;text-underline-offset:2px;
+}
+
+/* 3. Library: lighter placeholder card & extra card breathing room */
+.warox-cozy .warox-shelf-book{
+ padding:8px 8px 10px!important;
+}
+.warox-cozy .warox-shelf-missing{
+ background:#faf2e4!important;
+ border:1px dashed #dfc8a0!important;
+ border-radius:12px!important;
+}
+.warox-cozy .warox-shelf-missing svg,
+.warox-cozy .warox-shelf-missing span{
+ color:#a88255!important;
+}
+
+/* 4. Recommendation (Finder): clean symmetrical header, remove cut-off side rectangles, better card spacing */
+.warox-fantasy.warox-cozy.warox-finder-view .fantasy-header{
+ padding:4px 4px 0!important;
+ height:56px!important;min-height:56px!important;
+ align-items:center!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .fantasy-header>.fantasy-banner{
+ width:44px!important;height:48px!important;
+ background-size:900% 1060%!important;
+ background-position:3.5% 0%!important;
+ margin-left:2px!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading{
+ position:relative;padding:2px 8px 10px!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading::before,
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading::after{
+ display:none!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-action{
+ padding:10px 12px 10px 8px!important;
+ gap:8px!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-random-action{
+ padding:8px 12px!important;
+ grid-template-columns:20% minmax(0,1fr) 40px!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .finder-random-arrow{
+ width:38px!important;height:38px!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .finder-random-arrow svg{
+ width:22px!important;height:22px!important;
+}
+.finder-leaf{
+ position:absolute;top:-32px;width:clamp(54px,calc(14 * var(--cozy-unit,4px)),74px);height:auto;
+ pointer-events:none;opacity:.88;
+}
+.finder-leaf-left{left:48px}
+.finder-leaf-right{right:48px;transform:scaleX(-1)}

@@ -35,6 +35,8 @@ export default function SmartFinder({games,onOpen}:{games:Game[];onOpen:(g:Game)
  {view!=='home'&&<button type="button" className="cozy-finder-back" onClick={()=>setView(view==='compare'?'results':'home')}><ArrowLeft size={18}/>ย้อนกลับ</button>}
  {view==='home'&&<div className="cozy-finder-home">
   <header className="cozy-finder-heading">
+   <svg className="finder-leaf finder-leaf-left" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34C18 30 32 18 46 6" fill="none" stroke="#8ea15a" strokeWidth="2.5" strokeLinecap="round"/><ellipse cx="18" cy="24" rx="9" ry="5" transform="rotate(-38 18 24)" fill="#b9c67a"/><ellipse cx="32" cy="14" rx="8" ry="4.5" transform="rotate(-24 32 14)" fill="#a4b468"/><ellipse cx="44" cy="8" rx="6.5" ry="3.8" transform="rotate(-48 44 8)" fill="#c7d18f"/></svg>
+   <svg className="finder-leaf finder-leaf-right" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34C18 30 32 18 46 6" fill="none" stroke="#8ea15a" strokeWidth="2.5" strokeLinecap="round"/><ellipse cx="18" cy="24" rx="9" ry="5" transform="rotate(-38 18 24)" fill="#b9c67a"/><ellipse cx="32" cy="14" rx="8" ry="4.5" transform="rotate(-24 32 14)" fill="#a4b468"/><ellipse cx="44" cy="8" rx="6.5" ry="3.8" transform="rotate(-48 44 8)" fill="#c7d18f"/></svg>
    <span className="finder-title-art" aria-hidden="true"/><h1>วันนี้เล่นอะไรดี?</h1>
    <p>ให้ WAROX ช่วยแนะนำบอร์ดเกม<br/>ที่เหมาะกับคุณในวันนี้!</p>
   </header>
