@@ -26,9 +26,10 @@ import {
   saveStaffGames,
 } from '../lib/waroxStore';
 
-import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame} from '../lib/firebaseCatalog';
+import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame,getImageSource,isImageReference} from '../lib/firebaseCatalog';
 import {sortCatalog,duplicateCandidates,type GameSortMode} from '../lib/gameCatalog';
 import StaffMediaField from './StaffMediaField';
+import FirestoreImage from './FirestoreImage';
 import StaffBannerManager from './StaffBannerManager';
 import SectionNav from './SectionNav';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
@@ -55,6 +56,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [busy,setBusy]=useState(false);
+  const [mediaPending,setMediaPending]=useState(0);
   useEffect(() => {
     const productionHost = isProduction();
     setProduction(productionHost);
@@ -73,12 +75,13 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
       writeChanges(games,next).then(()=>setNotice(msg||'บันทึกแล้ว')).catch((error: Error)=>setNotice(error.message || 'บันทึกไม่สำเร็จ')).finally(()=>setBusy(false));
       return;
     }
+    try { saveStaffGames(next); } catch {setNotice('พื้นที่พรีวิวเต็ม กรุณาสำรองข้อมูลหรือลดจำนวนรูปก่อนบันทึก');return false;}
     setGames(next);
-    saveStaffGames(next);
     if (msg) {
       setNotice(`${msg} (พรีวิวในเครื่องนี้เท่านั้น ไม่ขึ้นเว็บลูกค้า)`);
       setTimeout(() => setNotice(''), 3500);
     }
+    return true;
   }
 
   const stats = useMemo(() => {
@@ -137,7 +140,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
 
   async function saveEdit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editing || !displayName.trim() || busy) return;
+    if (!editing || !displayName.trim() || busy || mediaPending > 0) return;
     const nameChanged = displayName.trim() !== combinedName(editing).trim();
     const pendingUrl = setupImageInput.trim();
     if (pendingUrl && !/^https:\/\//i.test(pendingUrl)) {
@@ -146,7 +149,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     }
     const withSetup = pendingUrl ? {...editing,setupImages:[...(editing.setupImages||[]).filter(Boolean),pendingUrl]} : editing;
     const game = nameChanged ? {...withSetup,name:displayName.trim(),thaiName:''} : withSetup;
-    if (new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
+    if (!production && new TextEncoder().encode(JSON.stringify(game)).length > 800_000) {
       setNotice('รูปประกอบในเกมนี้มากเกินขนาดฐานข้อมูล กรุณาลดจำนวนรูปหรือใช้ลิงก์รูป');
       return;
     }
@@ -160,15 +163,14 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           const id = await createGame(game,games);
           setNotice(`เพิ่มเกม ${id} แล้ว · QR Code สร้างอัตโนมัติ`);
         } else {
-          await writeChanges(games,games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g));
+          await writeChanges(games,games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g),editing.id);
           setNotice(`บันทึกข้อมูล ${editing.id} แล้ว`);
         }
         setEditing(null); setIsNew(false);
       } catch(error) { setNotice(error instanceof Error ? error.message : 'บันทึกไม่สำเร็จ'); }
       finally { setBusy(false); }
     } else {
-      persist(isNew ? [...games,{...game,reviewed:false,guideRevision:1}] : games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g), 'บันทึกข้อมูลตัวอย่างแล้ว');
-      setEditing(null); setIsNew(false);
+      if(persist(isNew ? [...games,{...game,reviewed:false,guideRevision:1}] : games.map(g => g.id === editing.id ? {...game,guideRevision:1} : g), 'บันทึกข้อมูลตัวอย่างแล้ว')){setEditing(null);setIsNew(false);}
     }
   }
 
@@ -184,8 +186,25 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
     persist(games.map(x=>x.id===g.id ? {...x,reviewed:true} : x),`ตรวจสอบ ${g.id} แล้ว`);
   }
 
-  function exportJson() {
-    const blob = new Blob([JSON.stringify(games, null, 2)], { type: 'application/json' });
+  async function exportJson() {
+    if(busy)return;
+    let backup=games;
+    if(production && games.some(g=>[g.cover,g.banner,...(g.setupImages||[])].some(isImageReference))){
+      if(!window.confirm('สำรอง JSON พร้อมไฟล์รูปทั้งหมด? จะใช้โควตาการอ่าน Firestore เพิ่มขึ้น'))return;
+      setBusy(true);
+      try{
+        backup=[];
+        for(const game of games){
+          const copy={...game};
+          if(copy.cover && isImageReference(copy.cover))copy.cover=await getImageSource(copy.cover);
+          if(copy.banner && isImageReference(copy.banner))copy.banner=await getImageSource(copy.banner);
+          if(copy.setupImages)copy.setupImages=await Promise.all(copy.setupImages.map(src=>isImageReference(src)?getImageSource(src):src));
+          backup.push(copy);
+        }
+      }catch{setNotice('สำรองรูปไม่สำเร็จ กรุณาลองอีกครั้ง');return;}
+      finally{setBusy(false);}
+    }
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -490,7 +509,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                 </h2>
                 <button
                   type="button"
-                  onClick={() => setEditing(null)}
+                  disabled={busy || mediaPending > 0} onClick={() => setEditing(null)}
                   className="p-1.5 rounded-lg hover:bg-[#FAF6EE] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
@@ -641,10 +660,10 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               {editTab === 'media' && (
                 <div className="space-y-4">
                   <div className="font-extrabold text-[#503520]">รูปภาพเกม</div>
-                  <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing({...editing,cover})} onError={setNotice} disabled={isNew}/>
+                  <StaffMediaField id={editing.id} kind="cover" value={editing.cover||''} onChange={cover=>setEditing(prev=>prev?{...prev,cover}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
 
                   <div className="rounded-xl border border-[#E8D8BC] bg-[#FFFAF1] p-3 space-y-2">
-                    <StaffMediaField id={editing.id} kind="banner" value={editing.banner||''} onChange={banner=>setEditing({...editing,banner})} onError={setNotice} disabled={isNew}/>
+                    <StaffMediaField id={editing.id} kind="banner" value={editing.banner||''} onChange={banner=>setEditing(prev=>prev?{...prev,banner}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                     <label className="flex items-center gap-2 font-semibold text-[#5A371D] cursor-pointer">
                       <input type="checkbox" checked={Boolean(editing.hideBannerTitle)} onChange={e=>setEditing({...editing,hideBannerTitle:e.target.checked})}/>
                       ซ่อนชื่อเกมบน Banner (ติ๊กเมื่อรูป Banner มีโลโก้ชื่อเกมในตัวแล้ว)
@@ -657,7 +676,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {(editing.setupImages||[]).filter(Boolean).map((url,i)=>(
                           <div key={i} className="rounded-lg border border-[#E5D8C8] p-2 space-y-2 bg-[#FFFAF1]">
-                            <img src={url.startsWith('/images/') ? `${BASE_PATH}${url}` : url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
+                            <FirestoreImage src={url} alt={`รูปวิธีเตรียมเกม ${i+1}`} className="w-full h-32 object-contain rounded"/>
                             <button type="button" onClick={()=>setEditing(prev=>prev?{...prev,setupImages:(prev.setupImages||[]).filter(Boolean).filter((_,index)=>index!==i)}:prev)} className="text-xs text-red-700 underline cursor-pointer">ลบรูปนี้</button>
                           </div>
                         ))}
@@ -668,7 +687,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                         setEditing(prev=>prev?{...prev,setupImages:[...(prev.setupImages||[]).filter(Boolean),value]}:prev);
                         setSetupImageInput('');
                       } else setSetupImageInput(value);
-                    }} onError={setNotice} disabled={isNew}/>
+                    }} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                     {setupImageInput.trim() && <button type="button" onClick={()=>{
                       const url=setupImageInput.trim();
                       if (!/^https:\/\//i.test(url)) {setNotice('ลิงก์รูปต้องขึ้นต้นด้วย https://');return;}
@@ -690,7 +709,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
                     <textarea rows={4} value={editing.rules || ''} onChange={(e) => setEditing({ ...editing, rules: e.target.value })} placeholder="สรุปวิธีเล่นและเงื่อนไขการชนะ" className="w-full p-2.5 rounded-lg border border-[#E5D8C8]"/>
                   </label>
 
-                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing({...editing,videoUrl})} onError={setNotice} disabled={isNew}/>
+                  <StaffMediaField id={editing.id} kind="video" value={editing.videoUrl||''} onChange={videoUrl=>setEditing(prev=>prev?{...prev,videoUrl}:prev)} onError={setNotice} onPending={delta=>setMediaPending(n=>n+delta)} disabled={isNew}/>
                 </div>
               )}
 
@@ -741,14 +760,14 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             <div className="bg-white flex justify-end gap-2 px-4 py-3 border-t border-[#F3EBDC]">
               <button
                 type="button"
-                onClick={() => setEditing(null)}
+                disabled={busy || mediaPending > 0} onClick={() => setEditing(null)}
                 className="px-4 py-2 rounded-xl bg-[#FAF6EE] border border-[#E5D8C8] text-xs font-bold cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                disabled={busy} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                disabled={busy || mediaPending > 0} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 บันทึกข้อมูล
