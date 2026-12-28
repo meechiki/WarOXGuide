@@ -26,7 +26,7 @@ import {
   saveStaffGames,
 } from '../lib/waroxStore';
 
-import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame,getImageSource,isImageReference} from '../lib/firebaseCatalog';
+import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame,getImageSource,isImageReference,firebaseConnectionMessage} from '../lib/firebaseCatalog';
 import {sortCatalog,duplicateCandidates,type GameSortMode} from '../lib/gameCatalog';
 import StaffMediaField from './StaffMediaField';
 import FirestoreImage from './FirestoreImage';
@@ -319,7 +319,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
         <div className="bg-[#FFF4DF] border border-[#E6B35A] rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-[#503520]">
           <ShieldAlert className="w-4 h-4 text-[#C49A50] shrink-0 mt-0.5" />
           <div>
-            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว':catalog.status==='error'?`เชื่อมฐานข้อมูลไม่ได้ (${catalog.connectionError || 'error'})`:'กำลังซิงก์ฐานข้อมูล…'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
+            <strong>{production?'Firebase Production':'Preview — Local Storage'}</strong>{' '}{production?(catalog.status==='ready'?'เชื่อมฐานข้อมูลแล้ว':catalog.status==='error'?firebaseConnectionMessage(catalog.connectionError):'กำลังซิงก์ฐานข้อมูล…'):'ข้อมูลทดสอบไม่กระทบเว็บไซต์จริง'} {production&&catalog.status==='error'&&<a href="https://console.firebase.google.com/project/warox-guide/firestore/usage" target="_blank" rel="noopener noreferrer" className="underline ml-2 font-bold">ตรวจ Firebase Usage</a>} {production&&<button onClick={()=>signOut(auth)} className="underline ml-2">ออกจากระบบ</button>}
           </div>
         </div>
 
@@ -382,7 +382,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               <div className="text-lg font-extrabold text-[#503520]">{val}</div>
             </div>
           ))}
-          <StorageUsageCard production={production} gameBytes={catalog.cloudPayloadBytes} />
+          <StorageUsageCard production={production} gameBytes={catalog.cloudPayloadBytes} catalogStatus={catalog.status} />
         </div>
 
         {/* Toolbar: Search, Filter, Import/Export */}

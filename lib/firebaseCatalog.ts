@@ -1,7 +1,7 @@
 'use client';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, collection, onSnapshot, doc, runTransaction, getDoc, increment, type Transaction } from 'firebase/firestore';
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot, doc, runTransaction, getDoc, getDocFromCache, increment, type Transaction } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useEffect, useState } from 'react';
 import { cleanLegacyGuide, duplicateCandidates, sortGames } from './gameCatalog';
@@ -12,7 +12,23 @@ export const staffUid = '87iEjFYtHnZlNAczcJvwqBYqWaF3';
 export function isProduction() { return typeof window !== 'undefined' && ['warox-guide.web.app', 'warox-guide.firebaseapp.com'].includes(location.hostname); }
 const app = getApps().length ? getApp() : initializeApp({ apiKey:'AIzaSyDzGbyCWfmJCvqxCxo50krrW-GQvB3fER4', authDomain:'warox-guide.firebaseapp.com', projectId:'warox-guide', storageBucket:'warox-guide.firebasestorage.app', appId:'1:1082608590385:web:0dab31fa3ecf5558f47f10' });
 export const auth = getAuth(app);
-const db = getFirestore(app);
+// Public catalogue and immutable image documents can be cached across tabs.
+function createFirestore(){
+ if(typeof window==='undefined')return getFirestore(app);
+ try{
+  return initializeFirestore(app,{localCache:persistentLocalCache({
+   tabManager:persistentMultipleTabManager(),cacheSizeBytes:40*1024*1024
+  })});
+ }catch{return getFirestore(app);}
+}
+const db=createFirestore();
+export const CONNECT_TIMEOUT_MS=12_000;
+export function firebaseConnectionMessage(code:string){
+ if(code==='resource-exhausted')return 'Firestore ใช้โควตาเกินกำหนด กรุณาตรวจ Firebase Usage ก่อนลองใหม่';
+ if(code==='permission-denied')return 'Firestore ปฏิเสธสิทธิ์เข้าถึง กรุณาตรวจสอบบัญชีและ Firestore Rules';
+ if(code==='timeout'||code==='unavailable')return 'ยังติดต่อ Firestore ไม่สำเร็จ อาจติดข้อจำกัดโควตาหรือเครือข่าย กำลังแสดงข้อมูลสำรอง';
+ return code ? `เชื่อมต่อ Firestore ไม่สำเร็จ (${code})` : 'กำลังซิงก์ฐานข้อมูล…';
+}
 
 export function useCatalog(baseline: Game[], measurePayload = false) {
  const [games, setGames] = useState(() => sortGames(baseline));
@@ -30,20 +46,45 @@ export function useCatalog(baseline: Game[], measurePayload = false) {
    window.addEventListener('storage', onStorage);
    return () => window.removeEventListener('storage', onStorage);
   }
-  const ids = new Set(baseline.map(g => g.id));
-  return onSnapshot(collection(db,'games'), { includeMetadataChanges:true }, snap => {
-   const merged = new Map(baseline.map(g => [g.id,g]));
-let payloadBytes=0;
-   snap.forEach(d => {
+  const ids=new Set(baseline.map(g=>g.id));
+  let timer:ReturnType<typeof setTimeout>|undefined;
+  let waiting=false;
+  let hasData=false;
+  function startWaiting(){
+   if(waiting)return;
+   waiting=true;
+   setStatus('loading');
+   setConnectionError('');
+   timer=setTimeout(()=>{setStatus('error');setConnectionError('timeout');},CONNECT_TIMEOUT_MS);
+  }
+  function finishWaiting(){clearTimeout(timer);waiting=false;}
+  startWaiting();
+  const unsubscribe=onSnapshot(collection(db,'games'),{includeMetadataChanges:true},snap=>{
+   const merged=new Map(baseline.map(g=>[g.id,g]));
+   let payloadBytes=0;
+   snap.forEach(d=>{
     const g=d.data() as Game;
     if(measurePayload)payloadBytes+=jsonBytes(g);
     if(g.id===d.id)merged.set(g.id,cleanLegacyGuide(g,ids));
    });
-   if(measurePayload && !snap.metadata.fromCache && !snap.metadata.hasPendingWrites)setCloudPayloadBytes(payloadBytes);
-   setGames(sortGames([...merged.values()]));
-   setStatus(snap.metadata.fromCache ? 'loading' : 'ready');
-   setConnectionError('');
-  }, error=>{setStatus('error');setConnectionError(error.code);});
+   if(!snap.metadata.fromCache && !snap.metadata.hasPendingWrites){
+    hasData=true;
+    setGames(sortGames([...merged.values()]));
+    if(measurePayload)setCloudPayloadBytes(payloadBytes);
+    finishWaiting();
+    setStatus('ready');
+    setConnectionError('');
+   }else{
+    // Do not replace a previously confirmed catalogue with an empty cache.
+    if(!snap.empty && !hasData)setGames(sortGames([...merged.values()]));
+    startWaiting();
+   }
+  },error=>{
+   finishWaiting();
+   setStatus('error');
+   setConnectionError(error.code);
+  });
+  return()=>{finishWaiting();unsubscribe();};
  }, [baseline,measurePayload]);
  return { games, status, cloudPayloadBytes, connectionError };
 }
@@ -161,7 +202,8 @@ export function getImageSource(value:string):Promise<string> {
  if(!isProduction() || !IMAGE_ID.test(id))return Promise.reject(Error('ไม่พบรูป'));
  const cached=imageCache.get(id);
  if(cached){imageCache.delete(id);imageCache.set(id,cached);return cached;}
- const pending=getDoc(doc(db,'imageAssets',id)).then(snap=>{
+ const target=doc(db,'imageAssets',id);
+ const pending=getDocFromCache(target).then(snap=>snap.exists()?snap:getDoc(target),()=>getDoc(target)).then(snap=>{
   const data=snap.data()?.data;
   if(typeof data!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(data)||data.length>MAX_IMAGE_DATA_LENGTH)throw Error('ไม่พบรูป');
   return data;
@@ -170,10 +212,17 @@ export function getImageSource(value:string):Promise<string> {
  while(imageCache.size>60){const first=imageCache.keys().next().value;if(first)imageCache.delete(first);else break;}
  return pending;
 }
-export function subscribeSiteConfig(onValue:(value:Record<string,unknown>|null, revision:number)=>void, onError:(error:Error)=>void) {
+export function subscribeSiteConfig(
+ onValue:(value:Record<string,unknown>|null,revision:number)=>void,
+ onError:(error:Error)=>void,
+ onCache?:(value:Record<string,unknown>|null)=>void
+){
  return onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
-  if (snap.metadata.fromCache) return;
   const value=snap.data();
+  if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){
+   onCache?.(value?.banners??null);
+   return;
+  }
   onValue(value?.banners??null,value?.revision??0);
  },onError);
 }
@@ -218,6 +267,9 @@ export function useStaffStorageUsage(enabled:boolean){
  useEffect(()=>{
   if(!enabled || !isProduction())return;
   setMedia(null);setSiteBytes(null);setError('');
+  let mediaReady=false,siteReady=false;
+  const timeout=setTimeout(()=>{if(!mediaReady||!siteReady)setError('timeout');},CONNECT_TIMEOUT_MS);
+  const done=()=>{if(mediaReady&&siteReady){clearTimeout(timeout);setError('');}};
   const a=onSnapshot(doc(db,'metadata','mediaUsage'),{includeMetadataChanges:true},snap=>{
    if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
    const data=snap.data();
@@ -226,13 +278,13 @@ export function useStaffStorageUsage(enabled:boolean){
     const value=data?.[key];
     if(typeof value==='number'&&Number.isSafeInteger(value)&&value>=0)result[key]=value;
    }
-   setMedia(result);
+   setMedia(result);mediaReady=true;done();
   },err=>setError(err.code));
   const b=onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
    if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-   setSiteBytes(snap.exists()?jsonBytes(snap.data()):0);
+   setSiteBytes(snap.exists()?jsonBytes(snap.data()):0);siteReady=true;done();
   },err=>setError(err.code));
-  return()=>{a();b();};
+  return()=>{clearTimeout(timeout);a();b();};
  },[enabled]);
  return {media,siteBytes,error};
 }

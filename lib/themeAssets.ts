@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { isProduction, subscribeSiteConfig, publishSiteConfig } from './firebaseCatalog';
+import { isProduction, subscribeSiteConfig, publishSiteConfig, CONNECT_TIMEOUT_MS, firebaseConnectionMessage } from './firebaseCatalog';
 import { prepareSmartImage, type ImageKind } from './prepareGameImage';
 
 export type BannerKey = 'homeHero' | 'libraryBanner' | 'finderBanner';
@@ -395,14 +395,37 @@ export function useSiteBannersState() {
   const [error,setError] = useState('');
   useEffect(() => {
     if (isProduction()) {
-      // Preserve this browser's legacy settings until a cloud config exists.
+      // An offline/cache snapshot is a preview only and never grants permission
+      // to publish. Keep the last known cloud configuration if available.
       setBanners(loadSiteBanners());
-      return subscribeSiteConfig((value,version)=>{
+      let timer:ReturnType<typeof setTimeout>|undefined;
+      let waiting=false;
+      let confirmed=false;
+      function startWaiting(){
+        if(waiting)return;
+        waiting=true;
+        setReady(false);
+        setError('');
+        timer=setTimeout(()=>setError(firebaseConnectionMessage('timeout')),CONNECT_TIMEOUT_MS);
+      }
+      function finishWaiting(){clearTimeout(timer);waiting=false;}
+      startWaiting();
+      const unsubscribe=subscribeSiteConfig((value,version)=>{
+        finishWaiting();
+        confirmed=true;
         setBanners(value ? value as SiteBanners : loadSiteBanners());
         setRevision(version);
         setReady(true);
         setError('');
-      },err=>{setReady(false);setError(err.message);});
+      },err=>{
+        finishWaiting();
+        setReady(false);
+        setError(firebaseConnectionMessage((err as Error & {code?:string}).code||'unavailable'));
+      },cached=>{
+        if(cached&&!confirmed)setBanners(cached as SiteBanners);
+        startWaiting();
+      });
+      return()=>{finishWaiting();unsubscribe();};
     }
     let active = true;
     const refresh = () => {void loadPreviewBanners().then(value=>{
