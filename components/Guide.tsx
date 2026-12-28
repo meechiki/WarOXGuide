@@ -33,7 +33,7 @@ import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
-import { useSiteBanners } from '../lib/themeAssets';
+import { getBannerTextConfig, useSiteBanners } from '../lib/themeAssets';
 import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -85,6 +85,14 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const siteBanners = useSiteBanners();
   const homeHeroSrc = siteBanners.homeHero || `${BASE_PATH}/images/home-hero-clean.webp`;
   const libraryBannerSrc = siteBanners.libraryBanner || `${BASE_PATH}/images/library-header-bg.webp`;
+  const libraryText = getBannerTextConfig(siteBanners, 'libraryBanner');
+  const finderText = getBannerTextConfig(siteBanners, 'finderBanner');
+  const renderLibrarySubtitle = (text: string) => {
+    const countText = countsReady ? String(visibleGames.length) : '…';
+    if (!text.includes('{count}')) return text;
+    const [before, ...rest] = text.split('{count}');
+    return <>{before}<strong>{countText}</strong>{rest.join(countText)}</>;
+  };
   useEffect(() => {
     if (page === 'library' && libraryScroll.current !== null) {
       const y = libraryScroll.current; libraryScroll.current = null;
@@ -229,29 +237,6 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         id="app"
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
-        {/* Locked 3-line menu button: identical position & size on Home, Library, and Recommendation */}
-        {page !== 'detail' && (
-          <>
-            <button
-              type="button"
-              aria-label="เมนู"
-              aria-expanded={menuOpen}
-              aria-controls="warox-customer-menu"
-              onClick={() => setMenuOpen(v => !v)}
-              className="warox-global-menu-btn"
-            >
-              <Menu size={24} aria-hidden="true" />
-            </button>
-            {menuOpen && (
-              <>
-                <button className="fantasy-menu-dismiss warox-global-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)} />
-                <div id="warox-customer-menu" className="fantasy-menu-panel warox-global-menu-panel">
-                  <SectionNav current="customer" variant="fantasy" />
-                </div>
-              </>
-            )}
-          </>
-        )}
         {page === 'detail' && (
           <header className="fantasy-header">
             <button type="button" aria-label="กลับคลังเกม" onClick={returnToLibrary} className="fantasy-banner"><ChevronLeft size={26}/></button>
@@ -296,12 +281,38 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {/* Fantasy bookstore: real catalog records on reusable three-book shelves. */}
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
-            <header className={`warox-library-hero-banner${siteBanners.libraryBanner ? ' has-custom-banner' : ''}`}>
+            <header className="warox-library-hero-banner" style={{ containerType: 'inline-size' } as CSSProperties}>
               <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
-              <div className="library-hero-title-overlay">
-                <h1>คลังเกมของร้าน WAROX</h1>
-                <p>✦ รวมบอร์ดเกมทั้งหมด <strong>{countsReady ? visibleGames.length : '…'}</strong> เกม ✦</p>
-              </div>
+              {libraryText.enabled && (libraryText.title || libraryText.subtitle) && (
+                <div
+                  className="library-hero-title-overlay"
+                  style={{
+                    left: `${libraryText.x}%`,
+                    top: `${libraryText.y}%`,
+                    right: 'auto',
+                    bottom: 'auto',
+                    transform: 'translate(-50%, -50%)',
+                    textAlign: libraryText.align,
+                    maxWidth: '82%',
+                    ...(libraryText.backdrop === 'soft'
+                      ? { background: 'rgba(255,248,236,0.78)', backdropFilter: 'blur(2px)', borderRadius: 12, padding: '4px 10px' }
+                      : libraryText.backdrop === 'shadow'
+                        ? { textShadow: '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)' }
+                        : {}),
+                  }}
+                >
+                  {libraryText.title && (
+                    <h1 style={{ color: libraryText.titleColor, fontSize: `clamp(12px, ${(libraryText.titleSize / 414) * 100}cqw, 36px)` }}>
+                      {libraryText.title}
+                    </h1>
+                  )}
+                  {libraryText.subtitle && (
+                    <p style={{ color: libraryText.subtitleColor, fontSize: `clamp(8px, ${(libraryText.subtitleSize / 414) * 100}cqw, 20px)` }}>
+                      {renderLibrarySubtitle(libraryText.subtitle)}
+                    </p>
+                  )}
+                </div>
+              )}
             </header>
 
             <div className="warox-library-controls">
@@ -400,8 +411,37 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
           ))}
 
-        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} bannerUrl={siteBanners.finderBanner} />}
+        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} bannerUrl={siteBanners.finderBanner} textConfig={finderText} />}
       </main>
+
+      {/* Locked 3-line menu button: rendered outside <main> so no page layer can ever block clicks */}
+      {page !== 'detail' && (
+        <>
+          <button
+            type="button"
+            aria-label="เมนู"
+            aria-expanded={menuOpen}
+            aria-controls="warox-customer-menu"
+            onClick={() => setMenuOpen(v => !v)}
+            className="warox-global-menu-btn"
+          >
+            <Menu size={24} aria-hidden="true" />
+          </button>
+          {menuOpen && (
+            <>
+              <button
+                type="button"
+                className="fantasy-menu-dismiss warox-global-menu-dismiss"
+                aria-label="ปิดเมนู"
+                onClick={() => setMenuOpen(false)}
+              />
+              <div id="warox-customer-menu" className="fantasy-menu-panel warox-global-menu-panel">
+                <SectionNav current="customer" variant="fantasy" />
+              </div>
+            </>
+          )}
+        </>
+      )}
 
       {/* Fixed 3-item Bottom Navigation */}
       {page !== 'detail' && <nav

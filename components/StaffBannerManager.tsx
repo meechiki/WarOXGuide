@@ -1,30 +1,99 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Image as ImageIcon, RotateCcw, Upload, Menu } from 'lucide-react';
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+  Menu,
+  Move,
+  Pipette,
+  RotateCcw,
+  Upload,
+} from 'lucide-react';
 import {
   BANNER_SPECS,
+  type BannerAlign,
+  type BannerBackdrop,
   type BannerKey,
   type BannerSpec,
+  type BannerTextConfig,
+  getBannerTextConfig,
   prepareBannerImage,
   saveSiteBanners,
   useSiteBanners,
 } from '../lib/themeAssets';
 
+type EyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> };
+
+function pickColorWithEyeDropper(onPick: (hex: string) => void) {
+  const Ctor = (window as unknown as { EyeDropper?: EyeDropperConstructor }).EyeDropper;
+  if (!Ctor) return;
+  const dropper = new Ctor();
+  dropper
+    .open()
+    .then((result) => {
+      if (result?.sRGBHex) onPick(result.sRGBHex);
+    })
+    .catch(() => {});
+}
+
+function backdropStyle(backdrop: BannerBackdrop): React.CSSProperties {
+  if (backdrop === 'soft') {
+    return {
+      background: 'rgba(255, 248, 236, 0.78)',
+      backdropFilter: 'blur(2px)',
+      padding: '4px 10px',
+      borderRadius: 12,
+    };
+  }
+  if (backdrop === 'shadow') {
+    return {
+      textShadow: '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)',
+    };
+  }
+  return {};
+}
+
 function BannerEditorCard({
   spec,
-  value,
-  onSave,
+  imageValue,
+  textConfig,
+  onSaveImage,
+  onSaveText,
+  onResetAll,
 }: {
   spec: BannerSpec;
-  value: string;
-  onSave: (key: BannerKey, next: string) => void;
+  imageValue: string;
+  textConfig: BannerTextConfig;
+  onSaveImage: (key: BannerKey, next: string) => void;
+  onSaveText: (key: BannerKey, next: BannerTextConfig) => void;
+  onResetAll: (key: BannerKey) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [urlDraft, setUrlDraft] = useState(value.startsWith('data:') ? '' : value);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
+  const [urlDraft, setUrlDraft] = useState(imageValue.startsWith('data:') ? '' : imageValue);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const previewSrc = value || spec.defaultPath;
+  const supportsEyeDropper = typeof window !== 'undefined' && 'EyeDropper' in window;
+  const previewSrc = imageValue || spec.defaultPath;
+
+  function patchText(partial: Partial<BannerTextConfig>) {
+    onSaveText(spec.key, { ...textConfig, ...partial });
+  }
+
+  function updatePositionFromPointer(clientX: number, clientY: number) {
+    const el = previewRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = Math.max(8, Math.min(92, Math.round(((clientX - rect.left) / rect.width) * 100)));
+    const y = Math.max(12, Math.min(88, Math.round(((clientY - rect.top) / rect.height) * 100)));
+    patchText({ x, y });
+  }
 
   async function handleFile(file?: File) {
     if (!file) return;
@@ -32,7 +101,7 @@ function BannerEditorCard({
     setMessage('');
     try {
       const prepared = await prepareBannerImage(file, spec.width * 2);
-      onSave(spec.key, prepared);
+      onSaveImage(spec.key, prepared);
       setUrlDraft('');
       setMessage('บันทึกรูปใหม่เรียบร้อยแล้ว (แสดงผลทันทีในเบราว์เซอร์นี้)');
     } catch (error) {
@@ -42,6 +111,10 @@ function BannerEditorCard({
     }
   }
 
+  const renderedSubtitle = spec.supportsDynamicCount
+    ? textConfig.subtitle.replace('{count}', '204')
+    : textConfig.subtitle;
+
   return (
     <div className="rounded-2xl border border-[#E5D8C8] bg-[#FFFAF1] p-4 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -50,68 +123,102 @@ function BannerEditorCard({
           <p className="text-xs text-[#79532E]">{spec.description}</p>
         </div>
         <div className="rounded-xl bg-[#FFE4A3]/70 border border-[#DFC07D] px-2.5 py-1 text-[11px] font-bold text-[#503520]">
-          ขนาดแนะนำ: {spec.recommendedText} · อัตราส่วน {spec.ratioText}
+          ขนาดแนะนำ: {spec.recommendedText} · {spec.ratioText}
         </div>
       </div>
 
-      {/* Live Preview with locked 3-line menu safe-zone indicator */}
+      {/* Interactive Live Preview with draggable text overlay */}
       <div
-        className="relative w-full overflow-hidden rounded-xl border border-[#DFCCA9] bg-[#FFF6E9]"
-        style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
+        ref={previewRef}
+        className="relative w-full overflow-hidden rounded-xl border border-[#DFCCA9] bg-[#FFF6E9] select-none touch-none"
+        style={{ aspectRatio: `${spec.width} / ${spec.height}`, containerType: 'inline-size' }}
+        onPointerMove={(e) => {
+          if (!draggingRef.current) return;
+          updatePositionFromPointer(e.clientX, e.clientY);
+        }}
+        onPointerUp={() => {
+          draggingRef.current = false;
+        }}
+        onPointerLeave={() => {
+          draggingRef.current = false;
+        }}
       >
         {previewSrc ? (
           <img
             src={previewSrc}
             alt={`ตัวอย่าง ${spec.title}`}
-            className="block h-full w-full object-cover"
+            className="pointer-events-none block h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#9A7A58]">
             ใช้หัวข้อมาตรฐานพร้อมกิ่งใบไม้ (ยังไม่ได้ใส่รูป Banner)
           </div>
         )}
-        {/* Locked text overlays so Staff sees EXACTLY where live HTML text sits over their image */}
-        {spec.key === 'libraryBanner' && (
+
+        {/* Draggable text overlay */}
+        {textConfig.enabled && (textConfig.title || textConfig.subtitle) && (
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute flex flex-col items-center justify-center text-center"
-            style={{ left: '39%', right: '2%', top: '40%', bottom: '16%' }}
+            role="button"
+            tabIndex={0}
+            aria-label="ลากเพื่อย้ายตำแหน่งข้อความ"
+            title="ลากเพื่อย้ายตำแหน่งข้อความบนรูปปก"
+            onPointerDown={(e) => {
+              draggingRef.current = true;
+              (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+              updatePositionFromPointer(e.clientX, e.clientY);
+            }}
+            style={{
+              position: 'absolute',
+              left: `${textConfig.x}%`,
+              top: `${textConfig.y}%`,
+              transform: 'translate(-50%, -50%)',
+              textAlign: textConfig.align,
+              maxWidth: '82%',
+              cursor: 'grab',
+              ...backdropStyle(textConfig.backdrop),
+            }}
+            className="group z-[2] border border-dashed border-transparent hover:border-[#C99235] rounded-lg px-1"
           >
-            <span className="rounded bg-[#FFF8EC]/70 px-1.5 py-0.5 text-[11px] sm:text-sm font-black leading-tight text-[#442818] border border-dashed border-[#C99235]">
-              คลังเกมของร้าน WAROX
-            </span>
-            <span className="mt-0.5 rounded bg-[#FFF8EC]/70 px-1.5 text-[9px] sm:text-[11px] font-bold text-[#5A371D]">
-              ✦ รวมบอร์ดเกมทั้งหมด 204 เกม ✦
-            </span>
+            {textConfig.title && (
+              <div
+                style={{
+                  color: textConfig.titleColor,
+                  fontSize: `clamp(11px, ${(textConfig.titleSize / 414) * 100}cqw, 36px)`,
+                  lineHeight: 1.18,
+                  fontWeight: 900,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {textConfig.title}
+              </div>
+            )}
+            {renderedSubtitle && (
+              <div
+                style={{
+                  color: textConfig.subtitleColor,
+                  fontSize: `clamp(8px, ${(textConfig.subtitleSize / 414) * 100}cqw, 20px)`,
+                  lineHeight: 1.28,
+                  fontWeight: 700,
+                  marginTop: 2,
+                }}
+              >
+                {renderedSubtitle}
+              </div>
+            )}
           </div>
         )}
-        {spec.key === 'finderBanner' && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-12"
-          >
-            <span className="rounded bg-[#FFF8EC]/75 px-2 py-0.5 text-sm sm:text-lg font-black leading-tight text-[#442818] border border-dashed border-[#C99235]">
-              วันนี้เล่นอะไรดี?
-            </span>
-            <span className="mt-1 rounded bg-[#FFF8EC]/75 px-2 py-0.5 text-[9px] sm:text-xs font-bold text-[#5A371D]">
-              ให้ WAROX ช่วยแนะนำบอร์ดเกมที่เหมาะกับคุณในวันนี้!
-            </span>
-          </div>
-        )}
+
         {/* Locked 3-line hamburger button zone indicator */}
         <div
           aria-hidden="true"
           title="ตำแหน่งปุ่ม 3 ขีด (ห้ามย้าย/ห้ามวางข้อความทับ)"
-          className="pointer-events-none absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/90 text-[#503520] shadow-sm"
+          className="pointer-events-none absolute right-2 top-2 z-[3] flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/90 text-[#503520] shadow-sm"
         >
           <Menu size={18} />
         </div>
       </div>
 
-      <p className="text-[11px] text-[#8C6D4F]">
-        <strong className="text-[#B93824]">ตำแหน่งปุ่ม 3 ขีดคงที่:</strong> {spec.menuSafeZoneNote} · ปุ่มล่าง 3 ปุ่ม (หน้าแรก, คลังเกม, แนะนำเกม) ถูกล็อกตำแหน่งถาวร
-      </p>
-
+      {/* Image upload / URL controls */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -137,35 +244,213 @@ function BannerEditorCard({
           value={urlDraft}
           onChange={(e) => setUrlDraft(e.target.value)}
           placeholder="หรือวาง URL รูปภาพ (https://...)"
-          className="min-w-[180px] flex-1 rounded-xl border border-[#DFCCA9] bg-white px-3 py-1.5 text-xs text-[#503520]"
+          className="min-w-[160px] flex-1 rounded-xl border border-[#DFCCA9] bg-white px-3 py-1.5 text-xs text-[#503520]"
         />
         <button
           type="button"
           onClick={() => {
             const trimmed = urlDraft.trim();
             if (!trimmed) return;
-            onSave(spec.key, trimmed);
+            onSaveImage(spec.key, trimmed);
             setMessage('บันทึก URL รูปใหม่เรียบร้อยแล้ว');
           }}
           className="rounded-xl border border-[#D8B88C] bg-[#FFE4A3] px-3 py-2 text-xs font-bold text-[#503520] cursor-pointer"
         >
           ใช้ URL
         </button>
-        {value && (
+        <button
+          type="button"
+          onClick={() => {
+            onResetAll(spec.key);
+            setUrlDraft('');
+            setMessage('คืนค่าเริ่มต้นทั้งหมดของหน้านี้แล้ว');
+          }}
+          className="inline-flex items-center gap-1 rounded-xl border border-[#E5D8C8] bg-white px-3 py-2 text-xs font-bold text-[#79532E] cursor-pointer"
+        >
+          <RotateCcw size={14} />
+          คืนค่าเดิม
+        </button>
+      </div>
+
+      {/* Text Overlay Controls */}
+      <div className="rounded-xl border border-[#E8D8BC] bg-white p-3 space-y-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-extrabold text-[#503520]">
+            <Move size={14} className="text-[#C49A50]" />
+            ปรับแต่งข้อความบนรูปปก (ลากข้อความบนภาพด้านบนเพื่อย้ายได้)
+          </span>
           <button
             type="button"
-            onClick={() => {
-              onSave(spec.key, '');
-              setUrlDraft('');
-              setMessage('รีเซ็ตกลับเป็นรูปเริ่มต้นแล้ว');
-            }}
-            className="inline-flex items-center gap-1 rounded-xl border border-[#E5D8C8] bg-white px-3 py-2 text-xs font-bold text-[#79532E] cursor-pointer"
+            onClick={() => patchText({ enabled: !textConfig.enabled })}
+            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold border cursor-pointer ${
+              textConfig.enabled
+                ? 'bg-[#E1F2D5] border-[#B8D9A2] text-[#2F6B24]'
+                : 'bg-[#F5EFE6] border-[#DFD2C0] text-[#79532E]'
+            }`}
           >
-            <RotateCcw size={14} />
-            คืนค่าเดิม
+            {textConfig.enabled ? <Eye size={13} /> : <EyeOff size={13} />}
+            {textConfig.enabled ? 'กำลังแสดงข้อความ' : 'ซ่อนข้อความ'}
           </button>
+        </div>
+
+        {textConfig.enabled && (
+          <div className="space-y-2.5 pt-1">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="space-y-1 font-semibold text-[#6B4223]">
+                หัวข้อหลัก
+                <input
+                  type="text"
+                  value={textConfig.title}
+                  onChange={(e) => patchText({ title: e.target.value })}
+                  className="w-full rounded-lg border border-[#DFCCA9] bg-[#FFFAF1] px-2.5 py-1.5 text-xs font-bold text-[#442818]"
+                />
+              </label>
+              <label className="space-y-1 font-semibold text-[#6B4223]">
+                คำโปรยรอง {spec.supportsDynamicCount && '(ตัวเลข {count} ถูกล็อกห้ามลบ)'}
+                <input
+                  type="text"
+                  value={textConfig.subtitle}
+                  onChange={(e) => {
+                    let next = e.target.value;
+                    if (spec.supportsDynamicCount && !next.includes('{count}')) {
+                      next = `${next.trim()} {count}`.trim();
+                    }
+                    patchText({ subtitle: next });
+                  }}
+                  className="w-full rounded-lg border border-[#DFCCA9] bg-[#FFFAF1] px-2.5 py-1.5 text-xs text-[#5A371D]"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="space-y-1 font-semibold text-[#6B4223]">
+                ขนาดหัวข้อ ({textConfig.titleSize})
+                <input
+                  type="range"
+                  min={12}
+                  max={36}
+                  value={textConfig.titleSize}
+                  onChange={(e) => patchText({ titleSize: Number(e.target.value) })}
+                  className="w-full accent-[#8E562C]"
+                />
+              </label>
+              <label className="space-y-1 font-semibold text-[#6B4223]">
+                ขนาดคำโปรย ({textConfig.subtitleSize})
+                <input
+                  type="range"
+                  min={8}
+                  max={22}
+                  value={textConfig.subtitleSize}
+                  onChange={(e) => patchText({ subtitleSize: Number(e.target.value) })}
+                  className="w-full accent-[#8E562C]"
+                />
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1.5">
+                <span className="font-semibold text-[#6B4223]">สีหัวข้อ</span>
+                <input
+                  type="color"
+                  aria-label="สีหัวข้อ"
+                  value={textConfig.titleColor}
+                  onChange={(e) => patchText({ titleColor: e.target.value })}
+                  className="h-7 w-7 cursor-pointer rounded border border-[#DFCCA9] bg-white p-0.5"
+                />
+                {supportsEyeDropper && (
+                  <button
+                    type="button"
+                    title="ดูดสีหัวข้อจากหน้าจอ"
+                    onClick={() => pickColorWithEyeDropper((hex) => patchText({ titleColor: hex }))}
+                    className="flex h-7 w-7 items-center justify-center rounded border border-[#DFCCA9] bg-[#FFFAF1] text-[#503520] cursor-pointer"
+                  >
+                    <Pipette size={13} />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <span className="font-semibold text-[#6B4223]">สีคำโปรย</span>
+                <input
+                  type="color"
+                  aria-label="สีคำโปรย"
+                  value={textConfig.subtitleColor}
+                  onChange={(e) => patchText({ subtitleColor: e.target.value })}
+                  className="h-7 w-7 cursor-pointer rounded border border-[#DFCCA9] bg-white p-0.5"
+                />
+                {supportsEyeDropper && (
+                  <button
+                    type="button"
+                    title="ดูดสีคำโปรยจากหน้าจอ"
+                    onClick={() => pickColorWithEyeDropper((hex) => patchText({ subtitleColor: hex }))}
+                    className="flex h-7 w-7 items-center justify-center rounded border border-[#DFCCA9] bg-[#FFFAF1] text-[#503520] cursor-pointer"
+                  >
+                    <Pipette size={13} />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1">
+                {([
+                  ['left', AlignLeft, 'ชิดซ้าย'],
+                  ['center', AlignCenter, 'กึ่งกลาง'],
+                  ['right', AlignRight, 'ชิดขวา'],
+                ] as const).map(([align, Icon, label]) => (
+                  <button
+                    key={align}
+                    type="button"
+                    title={label}
+                    aria-pressed={textConfig.align === align}
+                    onClick={() => patchText({ align: align as BannerAlign })}
+                    className={`flex h-7 w-7 items-center justify-center rounded border cursor-pointer ${
+                      textConfig.align === align
+                        ? 'bg-[#FFE4A3] border-[#C99235] text-[#43240F]'
+                        : 'bg-white border-[#DFCCA9] text-[#79532E]'
+                    }`}
+                  >
+                    <Icon size={13} />
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1">
+                <span className="font-semibold text-[#6B4223]">พื้นหลังข้อความ:</span>
+                {([
+                  ['none', 'ไม่มี'],
+                  ['shadow', 'เงา'],
+                  ['soft', 'ครีมโปร่ง'],
+                ] as const).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={textConfig.backdrop === mode}
+                    onClick={() => patchText({ backdrop: mode as BannerBackdrop })}
+                    className={`rounded-lg border px-2 py-1 text-[11px] font-bold cursor-pointer ${
+                      textConfig.backdrop === mode
+                        ? 'bg-[#FFE4A3] border-[#C99235] text-[#43240F]'
+                        : 'bg-white border-[#DFCCA9] text-[#79532E]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => patchText({ x: spec.defaultText.x, y: spec.defaultText.y })}
+                className="rounded-lg border border-[#DFCCA9] bg-[#FAF6EE] px-2 py-1 text-[11px] font-bold text-[#6B4223] cursor-pointer"
+              >
+                จัดตำแหน่งเริ่มต้น (X:{textConfig.x}% Y:{textConfig.y}%)
+              </button>
+            </div>
+          </div>
         )}
       </div>
+
+      <p className="text-[11px] text-[#8C6D4F]">
+        <strong className="text-[#B93824]">ตำแหน่งปุ่ม 3 ขีดคงที่:</strong> {spec.menuSafeZoneNote} · ปุ่มล่าง 3 ปุ่มถูกล็อกตำแหน่งถาวร
+      </p>
       {message && <p className="text-xs font-semibold text-[#2F6B24]">{message}</p>}
     </div>
   );
@@ -174,10 +459,29 @@ function BannerEditorCard({
 export default function StaffBannerManager() {
   const banners = useSiteBanners();
 
-  function updateBanner(key: BannerKey, nextValue: string) {
+  function updateImage(key: BannerKey, nextValue: string) {
     const updated = { ...banners };
     if (nextValue) updated[key] = nextValue;
     else delete updated[key];
+    saveSiteBanners(updated);
+  }
+
+  function updateText(key: BannerKey, nextText: BannerTextConfig) {
+    const updated = {
+      ...banners,
+      text: { ...(banners.text || {}), [key]: nextText },
+    };
+    saveSiteBanners(updated);
+  }
+
+  function resetAll(key: BannerKey) {
+    const updated = { ...banners };
+    delete updated[key];
+    if (updated.text) {
+      const nextText = { ...updated.text };
+      delete nextText[key];
+      updated.text = nextText;
+    }
     saveSiteBanners(updated);
   }
 
@@ -190,7 +494,7 @@ export default function StaffBannerManager() {
         <div className="flex items-center gap-2">
           <ImageIcon className="h-5 w-5 text-[#C49A50]" />
           <h2 className="text-base font-extrabold text-[#503520]">
-            จัดการรูปปกหน้าหลัก (หน้าแรก / คลังเกม / แนะนำเกม)
+            จัดการรูปปกและข้อความหน้าหลัก (หน้าแรก / คลังเกม / แนะนำเกม)
           </h2>
         </div>
         <span className="rounded-full bg-[#FAF6EE] border border-[#E5D8C8] px-2.5 py-1 text-[11px] font-semibold text-[#79532E]">
@@ -198,16 +502,18 @@ export default function StaffBannerManager() {
         </span>
       </div>
       <p className="text-xs text-[#79532E]">
-        เปลี่ยนรูปปกได้ทั้ง 3 หน้าโดยปุ่ม 3 ขีดด้านบนขวาและปุ่มนำทาง 3 ปุ่มด้านล่างจะถูกล็อกตำแหน่งและขนาดเท่ากันทุกหน้าเสมอ
-        (หากต้องการให้ซิงก์ข้ามเครื่องบน Firebase Production ต้องเพิ่มสิทธิ์ Firestore/Storage Rule ภายหลัง)
+        เปลี่ยนรูปปก ลากย้ายข้อความ แก้ขนาด ดูดสี และเปิด/ปิดพื้นหลังข้อความได้ทันที โดยปุ่ม 3 ขีดมุมขวาบนและปุ่มนำทาง 3 ปุ่มด้านล่างถูกล็อกตำแหน่งถาวรทุกหน้า
       </p>
       <div className="grid gap-3">
         {BANNER_SPECS.map((spec) => (
           <BannerEditorCard
             key={spec.key}
             spec={spec}
-            value={banners[spec.key] || ''}
-            onSave={updateBanner}
+            imageValue={banners[spec.key] || ''}
+            textConfig={getBannerTextConfig(banners, spec.key)}
+            onSaveImage={updateImage}
+            onSaveText={updateText}
+            onResetAll={resetAll}
           />
         ))}
       </div>

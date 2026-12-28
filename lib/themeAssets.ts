@@ -4,7 +4,26 @@ import { useEffect, useState } from 'react';
 
 export type BannerKey = 'homeHero' | 'libraryBanner' | 'finderBanner';
 
-export type SiteBanners = Partial<Record<BannerKey, string>>;
+export type BannerBackdrop = 'none' | 'soft' | 'shadow';
+export type BannerAlign = 'left' | 'center' | 'right';
+
+export type BannerTextConfig = {
+  enabled: boolean;
+  title: string;
+  subtitle: string;
+  x: number;
+  y: number;
+  titleSize: number;
+  subtitleSize: number;
+  titleColor: string;
+  subtitleColor: string;
+  align: BannerAlign;
+  backdrop: BannerBackdrop;
+};
+
+export type SiteBanners = Partial<Record<BannerKey, string>> & {
+  text?: Partial<Record<BannerKey, BannerTextConfig>>;
+};
 
 export const SITE_BANNERS_KEY = 'warox-site-banners-v1';
 
@@ -18,6 +37,8 @@ export type BannerSpec = {
   ratioText: string;
   defaultPath: string;
   menuSafeZoneNote: string;
+  defaultText: BannerTextConfig;
+  supportsDynamicCount?: boolean;
 };
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -33,17 +54,44 @@ export const BANNER_SPECS: BannerSpec[] = [
     ratioText: '1.48 : 1',
     defaultPath: `${BASE_PATH}/images/home-hero-clean.webp`,
     menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด (46 × 46 px)',
+    defaultText: {
+      enabled: false,
+      title: '',
+      subtitle: '',
+      x: 50,
+      y: 50,
+      titleSize: 28,
+      subtitleSize: 15,
+      titleColor: '#442818',
+      subtitleColor: '#5A371D',
+      align: 'center',
+      backdrop: 'none',
+    },
   },
   {
     key: 'libraryBanner',
     title: 'รูปปกหน้าคลังเกม (Library Banner)',
-    description: 'ภาพพื้นหลังแถบหัวข้อหน้าคลังเกม (ข้อความชื่อร้านและจำนวนเกมเป็น HTML จริง)',
+    description: 'ภาพพื้นหลังแถบหัวข้อหน้าคลังเกม (ใช้ {count} แทนจำนวนเกมจริงอัตโนมัติ)',
     width: 1242,
     height: 444,
     recommendedText: '1242 × 444 px (ขั้นต่ำ 414 × 148 px)',
     ratioText: '2.80 : 1',
     defaultPath: `${BASE_PATH}/images/library-header-bg.webp`,
-    menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด และช่วงกลางขวาสำหรับหัวข้อ',
+    menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด และพื้นที่ข้อความ',
+    supportsDynamicCount: true,
+    defaultText: {
+      enabled: true,
+      title: 'คลังเกมของร้าน WAROX',
+      subtitle: '✦ รวมบอร์ดเกมทั้งหมด {count} เกม ✦',
+      x: 68,
+      y: 62,
+      titleSize: 17,
+      subtitleSize: 11,
+      titleColor: '#442818',
+      subtitleColor: '#5A371D',
+      align: 'center',
+      backdrop: 'none',
+    },
   },
   {
     key: 'finderBanner',
@@ -55,8 +103,26 @@ export const BANNER_SPECS: BannerSpec[] = [
     ratioText: '2.80 : 1',
     defaultPath: '',
     menuSafeZoneNote: 'เว้นพื้นที่มุมขวาบนสำหรับปุ่มเมนู 3 ขีด (46 × 46 px)',
+    defaultText: {
+      enabled: true,
+      title: 'วันนี้เล่นอะไรดี?',
+      subtitle: 'ให้ WAROX ช่วยแนะนำบอร์ดเกมที่เหมาะกับคุณในวันนี้!',
+      x: 50,
+      y: 52,
+      titleSize: 22,
+      subtitleSize: 11,
+      titleColor: '#442818',
+      subtitleColor: '#5A371D',
+      align: 'center',
+      backdrop: 'none',
+    },
   },
 ];
+
+export function getBannerTextConfig(banners: SiteBanners, key: BannerKey): BannerTextConfig {
+  const spec = BANNER_SPECS.find((s) => s.key === key)!;
+  return { ...spec.defaultText, ...(banners.text?.[key] || {}) };
+}
 
 export function loadSiteBanners(): SiteBanners {
   if (typeof window === 'undefined') return {};
