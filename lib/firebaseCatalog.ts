@@ -1,9 +1,9 @@
 'use client';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot, doc, runTransaction, getDoc, getDocFromCache, increment, type Transaction } from 'firebase/firestore';
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot, doc, runTransaction, getDocFromCache, increment, query, orderBy, limit, where, Timestamp, serverTimestamp, type Transaction, type Query, type QuerySnapshot, type DocumentReference, type DocumentSnapshot } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cleanLegacyGuide, duplicateCandidates, sortGames } from './gameCatalog';
 import { loadStaffGames, STAFF_STORAGE_KEY } from './waroxStore';
 import { MAX_IMAGE_DATA_LENGTH, prepareSmartImage, type ImageKind } from './prepareGameImage';
@@ -24,69 +24,197 @@ function createFirestore(){
 const db=createFirestore();
 export const CONNECT_TIMEOUT_MS=12_000;
 export function firebaseConnectionMessage(code:string){
+ if(code==='cooldown')return 'พักการเชื่อมต่อชั่วคราวเพื่อลดการอ่านซ้ำ กรุณาตรวจ Firebase Usage แล้วลองใหม่ภายหลัง';
  if(code==='resource-exhausted')return 'Firestore ใช้โควตาเกินกำหนด กรุณาตรวจ Firebase Usage ก่อนลองใหม่';
  if(code==='permission-denied')return 'Firestore ปฏิเสธสิทธิ์เข้าถึง กรุณาตรวจสอบบัญชีและ Firestore Rules';
  if(code==='timeout'||code==='unavailable')return 'ยังติดต่อ Firestore ไม่สำเร็จ อาจติดข้อจำกัดโควตาหรือเครือข่าย กำลังแสดงข้อมูลสำรอง';
  return code ? `เชื่อมต่อ Firestore ไม่สำเร็จ (${code})` : 'กำลังซิงก์ฐานข้อมูล…';
 }
 
-export function useCatalog(baseline: Game[], measurePayload = false) {
- const [games, setGames] = useState(() => sortGames(baseline));
- const [status, setStatus] = useState<'loading'|'ready'|'error'|'preview'>('loading');
+// One-shot server snapshots: unsubscribe on success, terminal error or deadline.
+// A Firestore listener that is left alive can retry indefinitely when quota is exhausted.
+const PUBLIC_CHECK_MS=5*60_000;
+const STAFF_CHECK_MS=2*60_000;
+const FULL_REFRESH_MS=60*60_000;
+const BACKOFF_KEY='warox-cloud-backoff-v1';
+let backoffUntil=0;
+function codedError(code:string){return Object.assign(new Error(firebaseConnectionMessage(code)),{code});}
+function errorCode(error:unknown){return (error as {code?:string})?.code||'unavailable';}
+function currentBackoff(){
+ try{backoffUntil=Math.max(backoffUntil,Number(localStorage.getItem(BACKOFF_KEY))||0);}catch{}
+ return backoffUntil;
+}
+function pauseCloud(code:string){
+ if(!['resource-exhausted','timeout','unavailable'].includes(code))return;
+ backoffUntil=Math.max(currentBackoff(),Date.now()+(code==='resource-exhausted'?30:2)*60_000);
+ try{localStorage.setItem(BACKOFF_KEY,String(backoffUntil));}catch{}
+}
+function confirmedRead<T extends {metadata:{fromCache:boolean;hasPendingWrites:boolean}}>(
+ listen:(next:(snap:T)=>void,fail:(error:Error)=>void)=>()=>void
+):Promise<T>{
+ if(currentBackoff()>Date.now())return Promise.reject(codedError('cooldown'));
+ return new Promise((resolve,reject)=>{
+  let stop=()=>{};
+  let settled=false;
+  const finish=(error?:Error,snap?:T)=>{
+   if(settled)return;settled=true;clearTimeout(timer);stop();
+   if(error){pauseCloud(errorCode(error));reject(error);}else resolve(snap!);
+  };
+  const timer=setTimeout(()=>finish(codedError('timeout')),CONNECT_TIMEOUT_MS);
+  try{
+   stop=listen(snap=>{if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites)finish(undefined,snap);},finish);
+   if(settled)stop();
+  }catch(error){finish(error as Error);}
+ });
+}
+function readQuery<T>(target:Query<T>){
+ return confirmedRead<QuerySnapshot<T>>((next,fail)=>onSnapshot(target,{includeMetadataChanges:true},next,fail));
+}
+function readDocument<T>(target:DocumentReference<T>){
+ return confirmedRead<DocumentSnapshot<T>>((next,fail)=>onSnapshot(target,{includeMetadataChanges:true},next,fail));
+}
+
+// Store a complete confirmed snapshot, not a potentially incomplete SDK cache.
+type CatalogCache={records:Game[];payloadBytes:number;version:string;fullAt:number;checkedAt:number};
+let memoryCatalog:CatalogCache|undefined;
+function cacheDb():Promise<IDBDatabase>{
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('warox-confirmed-catalog-v1',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('cache');
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>reject(Error('Cache blocked'));
+ });
+}
+async function cachedCatalog():Promise<CatalogCache|undefined>{
+ try{
+  const database=await cacheDb();
+  try{
+   const stored=await new Promise<CatalogCache|undefined>((resolve,reject)=>{
+    const req=database.transaction('cache','readonly').objectStore('cache').get('catalog');
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+   });
+   if(stored&&Array.isArray(stored.records)&&(!memoryCatalog||stored.checkedAt>memoryCatalog.checkedAt))memoryCatalog=stored;
+  }finally{database.close();}
+ }catch{}
+ return memoryCatalog;
+}
+async function saveCatalog(value:CatalogCache){
+ memoryCatalog=value;
+ try{
+  const database=await cacheDb();
+  try{
+   await new Promise<void>((resolve,reject)=>{
+    const tx=database.transaction('cache','readwrite');
+    tx.objectStore('cache').put(value,'catalog');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+   });
+  }finally{database.close();}
+ }catch{}
+}
+function gameRecord(value:Record<string,unknown>):Game{
+ const {catalogUpdatedAt:_updated,catalogVersion:_version,...game}=value;
+ return game as Game;
+}
+async function latestCatalogVersion(){
+ const snapshot=await readQuery(query(collection(db,'games'),orderBy('catalogUpdatedAt','desc'),limit(1)));
+ const latest=snapshot.docs[0];
+ const timestamp=latest?.data()?.catalogUpdatedAt;
+ return latest?JSON.stringify([latest.id,timestamp?.seconds,timestamp?.nanoseconds,latest.data().catalogVersion]):'legacy';
+}
+let catalogPending:Promise<CatalogCache>|undefined;
+async function refreshCatalog(force:boolean,staff:boolean,full=false):Promise<CatalogCache>{
+ if(catalogPending){if(!force)return catalogPending;try{await catalogPending;}catch{}}
+ const work=async()=>{
+  const cached=await cachedCatalog();
+  const now=Date.now();
+  if(!force&&cached&&now-cached.checkedAt<(staff?STAFF_CHECK_MS:PUBLIC_CHECK_MS))return cached;
+  // Old clients don't write the version field; hourly reconciliation catches those edits.
+  const version=await latestCatalogVersion();
+  if(!full&&cached&&version===cached.version&&now-cached.fullAt<FULL_REFRESH_MS){
+   const next={...cached,checkedAt:now};await saveCatalog(next);return next;
+  }
+  // Versioned writes can be fetched as a delta, including soft-deleted games.
+  // Periodic full reads also catch updates from older clients lacking the marker.
+  let since:Timestamp|undefined;
+  if(!full&&cached&&cached.version!=='legacy'&&version!=='legacy'&&now-cached.fullAt<FULL_REFRESH_MS){
+   try{
+    const [,seconds,nanoseconds]=JSON.parse(cached.version);
+    if(Number.isInteger(seconds)&&Number.isInteger(nanoseconds))since=new Timestamp(seconds,nanoseconds);
+   }catch{}
+  }
+  const target=since?query(collection(db,'games'),where('catalogUpdatedAt','>=',since)):collection(db,'games');
+  const snap=await readQuery(target);
+  const merged=new Map((since?cached?.records??[]:[]).map(game=>[game.id,game]));
+  snap.forEach(d=>{
+   const game=gameRecord(d.data());
+   if(game.id===d.id)merged.set(game.id,game);
+  });
+  const records=[...merged.values()];
+  const payloadBytes=records.reduce((sum,game)=>sum+jsonBytes(game),0);
+  const next={records,payloadBytes,version,fullAt:since?cached!.fullAt:now,checkedAt:now};
+  await saveCatalog(next);
+  return next;
+ };
+ // Serialize cold loads across tabs when Web Locks is available.
+ const promise:Promise<CatalogCache>=typeof navigator!=='undefined'&&navigator.locks
+  ?Promise.resolve(navigator.locks.request('warox-catalog-read',work)):work();
+ catalogPending=promise;
+ try{return await promise;}finally{if(catalogPending===promise)catalogPending=undefined;}
+}
+function invalidateCatalog(){if(typeof window!=='undefined')window.dispatchEvent(new Event('warox-catalog-written'));}
+export function useCatalog(baseline: Game[], measurePayload = false, enabled=true) {
+ const [games,setGames]=useState(()=>sortGames(baseline));
+ const [status,setStatus]=useState<'loading'|'ready'|'error'|'preview'>('loading');
  const [cloudPayloadBytes,setCloudPayloadBytes]=useState<number|null>(null);
  const [connectionError,setConnectionError]=useState('');
- useEffect(() => {
-  if (!isProduction()) {
-   const refreshPreview = () => setGames(sortGames(loadStaffGames(baseline)));
-   refreshPreview();
-   setStatus('preview');
-   const onStorage = (event: StorageEvent) => {
-    if (event.key === STAFF_STORAGE_KEY || event.key === null) refreshPreview();
-   };
-   window.addEventListener('storage', onStorage);
-   return () => window.removeEventListener('storage', onStorage);
+ const refreshRef=useRef<()=>void>(()=>{});
+ useEffect(()=>{
+  if(!isProduction()){
+   const refresh=()=>setGames(sortGames(loadStaffGames(baseline)));
+   refresh();setStatus('preview');
+   const onStorage=(event:StorageEvent)=>{if(event.key===STAFF_STORAGE_KEY||event.key===null)refresh();};
+   window.addEventListener('storage',onStorage);
+   return()=>window.removeEventListener('storage',onStorage);
   }
+  if(!enabled){setStatus('loading');return;}
+  let active=true;let running=false;let queued=false;let queuedFull=false;let needsConfirmation=measurePayload;
   const ids=new Set(baseline.map(g=>g.id));
-  let timer:ReturnType<typeof setTimeout>|undefined;
-  let waiting=false;
-  let hasData=false;
-  function startWaiting(){
-   if(waiting)return;
-   waiting=true;
-   setStatus('loading');
-   setConnectionError('');
-   timer=setTimeout(()=>{setStatus('error');setConnectionError('timeout');},CONNECT_TIMEOUT_MS);
-  }
-  function finishWaiting(){clearTimeout(timer);waiting=false;}
-  startWaiting();
-  const unsubscribe=onSnapshot(collection(db,'games'),{includeMetadataChanges:true},snap=>{
+  const apply=(value:CatalogCache)=>{
    const merged=new Map(baseline.map(g=>[g.id,g]));
-   let payloadBytes=0;
-   snap.forEach(d=>{
-    const g=d.data() as Game;
-    if(measurePayload)payloadBytes+=jsonBytes(g);
-    if(g.id===d.id)merged.set(g.id,cleanLegacyGuide(g,ids));
-   });
-   if(!snap.metadata.fromCache && !snap.metadata.hasPendingWrites){
-    hasData=true;
-    setGames(sortGames([...merged.values()]));
-    if(measurePayload)setCloudPayloadBytes(payloadBytes);
-    finishWaiting();
-    setStatus('ready');
-    setConnectionError('');
-   }else{
-    // Do not replace a previously confirmed catalogue with an empty cache.
-    if(!snap.empty && !hasData)setGames(sortGames([...merged.values()]));
-    startWaiting();
+   for(const game of value.records)merged.set(game.id,cleanLegacyGuide(game,ids));
+   setGames(sortGames([...merged.values()]));if(measurePayload)setCloudPayloadBytes(value.payloadBytes);
+  };
+  async function sync(force=false,full=false){
+   if(running){if(force){queued=true;queuedFull ||= full;}return;}
+   if(!force&&document.visibilityState==='hidden')return;
+   running=true;
+   try{
+    const cached=await cachedCatalog();
+    if(!active)return;
+    if(cached)apply(cached);
+    if(force||!cached||Date.now()-cached.checkedAt>=(measurePayload?STAFF_CHECK_MS:PUBLIC_CHECK_MS)){
+     if(measurePayload)setStatus('loading');
+    }
+    const value=await refreshCatalog(force||needsConfirmation,measurePayload,full);
+    needsConfirmation=false;
+    if(active){apply(value);setStatus('ready');setConnectionError('');}
+   }catch(error){
+    needsConfirmation=measurePayload;
+    if(active){setStatus('error');setConnectionError(errorCode(error));}
+   }finally{
+    running=false;if(active&&queued){const full=queuedFull;queued=false;queuedFull=false;void sync(true,full);}
    }
-  },error=>{
-   finishWaiting();
-   setStatus('error');
-   setConnectionError(error.code);
-  });
-  return()=>{finishWaiting();unsubscribe();};
- }, [baseline,measurePayload]);
- return { games, status, cloudPayloadBytes, connectionError };
+  }
+  refreshRef.current=()=>{void sync(true,true);};
+  const visible=()=>{if(document.visibilityState==='visible')void sync();};
+  const written=()=>{void sync(true);};
+  void sync(measurePayload,measurePayload);
+  const timer=setInterval(visible,measurePayload?STAFF_CHECK_MS:PUBLIC_CHECK_MS);
+  document.addEventListener('visibilitychange',visible);
+  window.addEventListener('warox-catalog-written',written);
+  return()=>{active=false;refreshRef.current=()=>{};clearInterval(timer);document.removeEventListener('visibilitychange',visible);window.removeEventListener('warox-catalog-written',written);};
+ },[baseline,measurePayload,enabled]);
+ return {games,status,cloudPayloadBytes,connectionError,refresh:()=>refreshRef.current()};
 }
 export async function writeChanges(previous: Game[], next: Game[], migrateMediaFor?: string) {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
@@ -107,15 +235,16 @@ export async function writeChanges(previous: Game[], next: Game[], migrateMediaF
   const before = old.get(g.id);
   if (snap.exists()) {
    if (!before || before.deletedAt) throw Error('Game ID is already reserved');
-   const current = snap.data() as Game;
+   const current = gameRecord(snap.data());
    // Compare the visible baseline with the current server record, including old guide fields.
    const normalized = cleanLegacyGuide(current,new Set(previous.filter(x => /^BG(?:0\d\d|1\d\d|20[0-4])$/.test(x.id)).map(x => x.id)));
    if (Object.keys({...normalized,...before}).some(k => JSON.stringify((normalized as Record<string,unknown>)[k]) !== JSON.stringify((before as Record<string,unknown>)[k]))) throw Error('Game changed; reload and retry');
   } else if (before && !before.id.startsWith('BG')) throw Error('Invalid game');
   writeImageDocs(tx,mediaPrepared.images);
   const prepared = { ...mediaPrepared.next, guideRevision: g.guideRevision || 1 };
-  tx.set(ref,JSON.parse(JSON.stringify(prepared)));
+  tx.set(ref,{...JSON.parse(JSON.stringify(prepared)),catalogUpdatedAt:serverTimestamp(),catalogVersion:crypto.randomUUID()});
  });
+ invalidateCatalog();
 }
 export async function createGame(candidate: Game, catalog: Game[]) {
  if (!isProduction() || auth.currentUser?.uid !== staffUid) throw Error('Unauthorized');
@@ -123,7 +252,7 @@ export async function createGame(candidate: Game, catalog: Game[]) {
  const matches = duplicateCandidates(catalog,candidate);
  if (matches.length) throw Error(`อาจซ้ำกับ ${matches.map(g=>g.name).join(', ')}`);
  const maxId = Math.max(204,...catalog.map(g => Number(/^BG(\d+)$/.exec(g.id)?.[1] || 0)));
- return runTransaction(db, async tx => {
+ const createdId=await runTransaction(db, async tx => {
   let number=maxId+1;
   let id='';
   let gameRef;
@@ -135,9 +264,11 @@ export async function createGame(candidate: Game, catalog: Game[]) {
   }
   const prepared=prepareGameMedia({...candidate,id});
   writeImageDocs(tx,prepared.images);
-  tx.set(gameRef,JSON.parse(JSON.stringify({...prepared.next,id,reviewed:false,guideRevision:1})));
+  tx.set(gameRef,{...JSON.parse(JSON.stringify({...prepared.next,id,reviewed:false,guideRevision:1})),catalogUpdatedAt:serverTimestamp(),catalogVersion:crypto.randomUUID()});
   return id;
  });
+ invalidateCatalog();
+ return createdId;
 }
 
 export async function uploadGameFile(id: string, file: Blob, kind: 'cover'|'banner'|'setup'|'video') {
@@ -196,35 +327,62 @@ function prepareGameMedia(game:Game) {
 }
 // Bounded per-page cache avoids repeated Firestore reads and unbounded memory.
 const imageCache=new Map<string,Promise<string>>();
+const imageFailures=new Map<string,number>();
 export function getImageSource(value:string):Promise<string> {
  if(!isImageReference(value))return Promise.resolve(value.startsWith('/images/')?(process.env.NEXT_PUBLIC_BASE_PATH||'')+value:value);
  const id=value.slice(IMAGE_REF_PREFIX.length);
  if(!isProduction() || !IMAGE_ID.test(id))return Promise.reject(Error('ไม่พบรูป'));
+ if((imageFailures.get(id)||0)>Date.now())return Promise.reject(codedError('cooldown'));
+ imageFailures.delete(id);
  const cached=imageCache.get(id);
  if(cached){imageCache.delete(id);imageCache.set(id,cached);return cached;}
  const target=doc(db,'imageAssets',id);
- const pending=getDocFromCache(target).then(snap=>snap.exists()?snap:getDoc(target),()=>getDoc(target)).then(snap=>{
+ const pending=getDocFromCache(target).then(snap=>snap.exists()?snap:readDocument(target),()=>readDocument(target)).then(snap=>{
   const data=snap.data()?.data;
   if(typeof data!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(data)||data.length>MAX_IMAGE_DATA_LENGTH)throw Error('ไม่พบรูป');
   return data;
- }).catch(error=>{imageCache.delete(id);throw error;});
+ }).catch(error=>{imageCache.delete(id);imageFailures.set(id,Date.now()+120_000);while(imageFailures.size>512){const first=imageFailures.keys().next().value;if(first)imageFailures.delete(first);else break;}throw error;});
  imageCache.set(id,pending);
  while(imageCache.size>60){const first=imageCache.keys().next().value;if(first)imageCache.delete(first);else break;}
  return pending;
+}
+type SiteSnapshot=DocumentSnapshot;
+let sitePending:Promise<SiteSnapshot>|undefined;
+let siteMemo:{value:SiteSnapshot;at:number}|undefined;
+async function readSite(force=false):Promise<SiteSnapshot>{
+ if(sitePending){if(!force)return sitePending;try{await sitePending;}catch{}}
+ if(!force&&siteMemo&&Date.now()-siteMemo.at<PUBLIC_CHECK_MS)return siteMemo.value;
+ const pending=readDocument(doc(db,'siteConfig','banners'));
+ sitePending=pending;
+ try{const value=await pending;siteMemo={value,at:Date.now()};return value;}
+ finally{if(sitePending===pending)sitePending=undefined;}
 }
 export function subscribeSiteConfig(
  onValue:(value:Record<string,unknown>|null,revision:number)=>void,
  onError:(error:Error)=>void,
  onCache?:(value:Record<string,unknown>|null)=>void
 ){
- return onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
-  const value=snap.data();
-  if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){
-   onCache?.(value?.banners??null);
-   return;
-  }
-  onValue(value?.banners??null,value?.revision??0);
- },onError);
+ let active=true;let running=false;let queued=false;
+ const staff=auth.currentUser?.uid===staffUid&&location.pathname.includes('/staff');
+ const target=doc(db,'siteConfig','banners');
+ async function read(force=false){
+  if(running){if(force)queued=true;return;}
+  if(!force&&document.visibilityState==='hidden')return;
+  running=true;
+  try{
+   if(!siteMemo){try{const cache=await getDocFromCache(target);if(active&&cache.exists())onCache?.(cache.data()?.banners??null);}catch{}}
+   const snap=await readSite(force);
+   if(active)onValue(snap.data()?.banners??null,snap.data()?.revision??0);
+  }catch(error){if(active)onError(error as Error);}
+  finally{running=false;if(active&&queued){queued=false;void read(true);}}
+ }
+ const visible=()=>{if(document.visibilityState==='visible')void read();};
+ const written=()=>{void read(true);};
+ void read(staff);
+ const timer=setInterval(visible,PUBLIC_CHECK_MS);
+ document.addEventListener('visibilitychange',visible);
+ window.addEventListener('warox-site-written',written);
+ return()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',visible);window.removeEventListener('warox-site-written',written);};
 }
 export async function publishSiteConfig(banners:Record<string,unknown>,expectedRevision:number) {
  if(!isProduction()||auth.currentUser?.uid!==staffUid)throw Error('ไม่มีสิทธิ์เผยแพร่');
@@ -250,6 +408,8 @@ export async function publishSiteConfig(banners:Record<string,unknown>,expectedR
   writeImageDocs(tx,images);
   tx.set(target,{banners:next,revision:expectedRevision+1});
  });
+ siteMemo=undefined;
+ window.dispatchEvent(new Event('warox-site-written'));
  return next;
 }
 
@@ -267,24 +427,28 @@ export function useStaffStorageUsage(enabled:boolean){
  useEffect(()=>{
   if(!enabled || !isProduction())return;
   setMedia(null);setSiteBytes(null);setError('');
-  let mediaReady=false,siteReady=false;
-  const timeout=setTimeout(()=>{if(!mediaReady||!siteReady)setError('timeout');},CONNECT_TIMEOUT_MS);
-  const done=()=>{if(mediaReady&&siteReady){clearTimeout(timeout);setError('');}};
-  const a=onSnapshot(doc(db,'metadata','mediaUsage'),{includeMetadataChanges:true},snap=>{
-   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-   const data=snap.data();
-   const result={...ZERO_USAGE};
-   for(const key of Object.keys(result) as (keyof MediaUsage)[]){
-    const value=data?.[key];
-    if(typeof value==='number'&&Number.isSafeInteger(value)&&value>=0)result[key]=value;
-   }
-   setMedia(result);mediaReady=true;done();
-  },err=>setError(err.code));
-  const b=onSnapshot(doc(db,'siteConfig','banners'),{includeMetadataChanges:true},snap=>{
-   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-   setSiteBytes(snap.exists()?jsonBytes(snap.data()):0);siteReady=true;done();
-  },err=>setError(err.code));
-  return()=>{clearTimeout(timeout);a();b();};
+  let active=true;let running=false;
+  async function read(){
+   if(running||document.visibilityState==='hidden')return;
+   running=true;
+   try{
+    const [snap,site]=await Promise.all([readDocument(doc(db,'metadata','mediaUsage')),readSite()]);
+    if(!active)return;
+    const data=snap.data();const result={...ZERO_USAGE};
+    for(const key of Object.keys(result) as (keyof MediaUsage)[]){
+     const value=data?.[key];
+     if(typeof value==='number'&&Number.isSafeInteger(value)&&value>=0)result[key]=value;
+    }
+    setMedia(result);setSiteBytes(site.exists()?jsonBytes(site.data()):0);setError('');
+   }catch(err){if(active)setError(errorCode(err));}
+   finally{running=false;}
+  }
+  const timer=setInterval(()=>void read(),PUBLIC_CHECK_MS);
+  const changed=()=>void read();
+  void read();
+  window.addEventListener('warox-catalog-written',changed);
+  window.addEventListener('warox-site-written',changed);
+  return()=>{active=false;clearInterval(timer);window.removeEventListener('warox-catalog-written',changed);window.removeEventListener('warox-site-written',changed);};
  },[enabled]);
  return {media,siteBytes,error};
 }
