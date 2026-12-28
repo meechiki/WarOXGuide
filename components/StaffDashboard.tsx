@@ -29,6 +29,7 @@ import {
 import {auth,staffUid,isProduction,useCatalog,writeChanges,createGame} from '../lib/firebaseCatalog';
 import {sortCatalog,duplicateCandidates,type GameSortMode} from '../lib/gameCatalog';
 import StaffMediaField from './StaffMediaField';
+import StaffBannerManager from './StaffBannerManager';
 import SectionNav from './SectionNav';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -39,6 +40,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
   const [sortMode, setSortMode] = useState<GameSortMode>('name');
   const [filterMode, setFilterMode] = useState<'all' | 'incomplete' | 'no-cover' | 'hidden' | 'not-in-store' | 'deleted'>('all');
   const [editing, setEditing] = useState<Game | null>(null);
+  const [showBannerManager, setShowBannerManager] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [setupImageInput, setSetupImageInput] = useState('');
   const [isNew, setIsNew] = useState(false);
@@ -314,6 +316,13 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setShowBannerManager(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFE4A3] border border-[#DFC07D] text-[#503520] text-xs font-bold cursor-pointer"
+            >
+              เปลี่ยนปก
+            </button>
+            <button
+              type="button"
               onClick={openNewGame}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#503520] text-white text-xs font-bold cursor-pointer"
             >
@@ -323,6 +332,22 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
             <SectionNav current="staff" />
           </div>
         </div>
+
+        {showBannerManager && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-[#FAF6EE] p-3 shadow-2xl">
+              <button
+                type="button"
+                aria-label="ปิดหน้าต่างเปลี่ยนปก"
+                onClick={() => setShowBannerManager(false)}
+                className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#DFCCA9] bg-white text-[#503520] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <StaffBannerManager />
+            </div>
+          </div>
+        )}
 
         {notice && (
           <div className="bg-white border border-[#C49A50] rounded-xl px-4 py-2.5 text-xs font-semibold text-[#503520] flex items-center gap-2">

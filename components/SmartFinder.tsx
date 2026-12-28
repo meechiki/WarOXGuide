@@ -7,7 +7,7 @@ const initial:Answers={count:4,types:[],time:'',experience:'',group:'',mood:'',m
 const types=['ปาร์ตี้','กลยุทธ์','ร่วมมือ','จับโกหก','อื่น ๆ','ไม่จำกัด'];
 const button='finder-choice rounded-xl border border-[#DFCCA9] bg-[#FFFAF0] px-3 py-3 font-semibold text-sm text-[#4A2D19] transition-all cursor-pointer';
 const primary='finder-primary rounded-xl bg-[#75492A] text-[#FFF6DC] px-4 py-3 font-bold cursor-pointer';
-export default function SmartFinder({games,onOpen}:{games:Game[];onOpen:(g:Game)=>void}){
+export default function SmartFinder({games,onOpen,bannerUrl}:{games:Game[];onOpen:(g:Game)=>void;bannerUrl?:string}){
  const [view,setView]=useState<'home'|'quick'|'quiz'|'results'|'compare'|'random'|'randomResult'>('home');
  const [drawn,setDrawn]=useState<string[]>([]);const [randomId,setRandomId]=useState('');
  const [a,setA]=useState<Answers>(initial);const [step,setStep]=useState(0);const [offset,setOffset]=useState(0);const [compare,setCompare]=useState<string[]>([]);const [origin,setOrigin]=useState<'quick'|'quiz'>('quick');
@@ -34,6 +34,11 @@ export default function SmartFinder({games,onOpen}:{games:Game[];onOpen:(g:Game)
  return <section className="fantasy-finder space-y-4">
  {view!=='home'&&<button type="button" className="cozy-finder-back" onClick={()=>setView(view==='compare'?'results':'home')}><ArrowLeft size={18}/>ย้อนกลับ</button>}
  {view==='home'&&<div className="cozy-finder-home">
+  {bannerUrl && (
+   <div className="cozy-finder-custom-banner">
+    <img src={bannerUrl} alt="Banner แนะนำเกม WAROX" />
+   </div>
+  )}
   <header className="cozy-finder-heading">
    <svg className="finder-leaf finder-leaf-left" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34C18 30 32 18 46 6" fill="none" stroke="#8ea15a" strokeWidth="2.5" strokeLinecap="round"/><ellipse cx="18" cy="24" rx="9" ry="5" transform="rotate(-38 18 24)" fill="#b9c67a"/><ellipse cx="32" cy="14" rx="8" ry="4.5" transform="rotate(-24 32 14)" fill="#a4b468"/><ellipse cx="44" cy="8" rx="6.5" ry="3.8" transform="rotate(-48 44 8)" fill="#c7d18f"/></svg>
    <svg className="finder-leaf finder-leaf-right" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34C18 30 32 18 46 6" fill="none" stroke="#8ea15a" strokeWidth="2.5" strokeLinecap="round"/><ellipse cx="18" cy="24" rx="9" ry="5" transform="rotate(-38 18 24)" fill="#b9c67a"/><ellipse cx="32" cy="14" rx="8" ry="4.5" transform="rotate(-24 32 14)" fill="#a4b468"/><ellipse cx="44" cy="8" rx="6.5" ry="3.8" transform="rotate(-48 44 8)" fill="#c7d18f"/></svg>

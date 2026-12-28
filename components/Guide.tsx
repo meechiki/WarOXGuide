@@ -33,6 +33,7 @@ import GameDetail from './GameDetail';
 import { isListedGame, sortCatalog, type GameSortMode } from '../lib/gameCatalog';
 import SmartFinder from './SmartFinder';
 import SectionNav from './SectionNav';
+import { useSiteBanners } from '../lib/themeAssets';
 import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -81,6 +82,9 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const [menuOpen, setMenuOpen] = useState(false);
   const libraryScroll = useRef<number | null>(null);
   const aboutDialog = useRef<HTMLDialogElement>(null);
+  const siteBanners = useSiteBanners();
+  const homeHeroSrc = siteBanners.homeHero || `${BASE_PATH}/images/home-hero-clean.webp`;
+  const libraryBannerSrc = siteBanners.libraryBanner || `${BASE_PATH}/images/library-header-bg.webp`;
   useEffect(() => {
     if (page === 'library' && libraryScroll.current !== null) {
       const y = libraryScroll.current; libraryScroll.current = null;
@@ -225,23 +229,44 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         id="app"
         className="relative mx-auto max-w-[680px] px-4 pt-3 pb-[calc(92px+env(safe-area-inset-bottom))]"
       >
-        {page !== 'library' && (
-        <header className="fantasy-header">
-          <button type="button" aria-label={page === 'detail' ? 'กลับคลังเกม' : 'หน้าแรก'} onClick={() => page === 'detail' ? returnToLibrary() : go('home')} className="fantasy-banner">{page === 'detail' ? <ChevronLeft size={26}/> : <Castle size={25}/>}</button>
-          {page === 'detail' && (
+        {/* Locked 3-line menu button: identical position & size on Home, Library, and Recommendation */}
+        {page !== 'detail' && (
+          <>
+            <button
+              type="button"
+              aria-label="เมนู"
+              aria-expanded={menuOpen}
+              aria-controls="warox-customer-menu"
+              onClick={() => setMenuOpen(v => !v)}
+              className="warox-global-menu-btn"
+            >
+              <Menu size={24} aria-hidden="true" />
+            </button>
+            {menuOpen && (
+              <>
+                <button className="fantasy-menu-dismiss warox-global-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)} />
+                <div id="warox-customer-menu" className="fantasy-menu-panel warox-global-menu-panel">
+                  <SectionNav current="customer" variant="fantasy" />
+                </div>
+              </>
+            )}
+          </>
+        )}
+        {page === 'detail' && (
+          <header className="fantasy-header">
+            <button type="button" aria-label="กลับคลังเกม" onClick={returnToLibrary} className="fantasy-banner"><ChevronLeft size={26}/></button>
             <div className="detail-header-brand" aria-hidden="true">
               <strong>WAROX</strong>
               <span>BOARD GAME GUIDE</span>
             </div>
-          )}
-          <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
-          {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
-        </header>
+            <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="fantasy-menu"><Menu size={24}/></button>
+            {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
+          </header>
         )}
         {page === 'home' && (
           <section className="warox-home-screen" aria-label="หน้าแรก WAROX" style={{'--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`} as CSSProperties}>
             <div className="warox-approved-hero">
-              <img src={`${BASE_PATH}/images/warox-home-approved.webp`} alt="" aria-hidden="true" fetchPriority="high" width={982} height={1602}/>
+              <img src={homeHeroSrc} alt="" aria-hidden="true" fetchPriority="high" width={982} height={662}/>
               <div className="sr-only"><h1>ยินดีต้อนรับสู่ WAROX คู่มือบอร์ดเกมออนไลน์</h1><p>รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
             </div>
             <div className="cozy-shortcuts">
@@ -272,10 +297,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
             <header className="warox-library-hero-banner">
-              <img src={`${BASE_PATH}/images/library-header-bg.webp`} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
-              <button type="button" aria-label="หน้าแรก" onClick={() => go('home')} className="library-hero-home-btn"/>
-              <button type="button" aria-label="เมนู" aria-expanded={menuOpen} aria-controls="warox-customer-menu" onClick={() => setMenuOpen(v => !v)} className="library-hero-menu-btn"/>
-              {menuOpen && <><button className="fantasy-menu-dismiss" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)}/><div id="warox-customer-menu" className="fantasy-menu-panel"><SectionNav current="customer" variant="fantasy"/></div></>}
+              <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
               <div className="library-hero-title-overlay">
                 <h1>คลังเกมของร้าน WAROX</h1>
                 <p>✦ รวมบอร์ดเกมทั้งหมด <strong>{countsReady ? visibleGames.length : '…'}</strong> เกม ✦</p>
@@ -378,7 +400,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
             </div>
           ))}
 
-        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} />}
+        {page === 'quiz' && <SmartFinder games={visibleGames} onOpen={openGame} bannerUrl={siteBanners.finderBanner} />}
       </main>
 
       {/* Fixed 3-item Bottom Navigation */}
