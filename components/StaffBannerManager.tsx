@@ -22,6 +22,10 @@ import {
 import {
   type AssetKey,
   BANNER_SPECS,
+  BANNER_REFERENCE_WIDTH,
+  BANNER_MENU_SIZE,
+  bannerLength,
+  bannerMenuPositionStyle,
   type BannerAlign,
   type BannerBackdrop,
   type BannerKey,
@@ -36,6 +40,7 @@ import {
   textBoxStyle,
   useSiteBanners,
 } from '../lib/themeAssets';
+import BannerTextContent from './BannerTextContent';
 
 type EyeDropperConstructor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
@@ -168,17 +173,17 @@ function ExtraImageCard({
   );
 }
 
-export default function StaffBannerManager() {
+export default function StaffBannerManager({ gameCount }: { gameCount: number }) {
   const banners = useSiteBanners();
   const [activeTab, setActiveTab] = useState<BannerKey>('homeHero');
   const [selectedBoxId, setSelectedBoxId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef<
-    | { type: 'box'; id: string }
+    | { type: 'box'; id: string; startX: number; startY: number; boxX: number; boxY: number }
     | { type: 'resize-w'; id: string; startX: number; startW: number }
     | { type: 'resize-size'; id: string; startX: number; startY: number; startSize: number }
-    | { type: 'menu' }
+    | { type: 'menu'; startX: number; startY: number; pos: MenuPosition }
     | null
   >(null);
   const [urlDraft, setUrlDraft] = useState('');
@@ -287,21 +292,21 @@ export default function StaffBannerManager() {
     if (!el || !drag) return;
     const rect = el.getBoundingClientRect();
     if (drag.type === 'box') {
-      const x = Math.max(5, Math.min(95, Math.round(((clientX - rect.left) / rect.width) * 100)));
-      const y = Math.max(8, Math.min(92, Math.round(((clientY - rect.top) / rect.height) * 100)));
+      const x = Math.max(5, Math.min(95, Math.round(drag.boxX + ((clientX - drag.startX) / rect.width) * 100)));
+      const y = Math.max(8, Math.min(92, Math.round(drag.boxY + ((clientY - drag.startY) / rect.height) * 100)));
       patchBox(drag.id, { x, y });
     } else if (drag.type === 'resize-w') {
       const deltaPct = ((clientX - drag.startX) / rect.width) * 100 * 2;
       const width = Math.max(12, Math.min(96, Math.round(drag.startW + deltaPct)));
       patchBox(drag.id, { width });
     } else if (drag.type === 'resize-size') {
-      const delta = (clientX - drag.startX + (clientY - drag.startY)) / 4;
-      const size = Math.max(8, Math.min(48, Math.round(drag.startSize + delta)));
+      const delta = ((clientX - drag.startX + (clientY - drag.startY)) * BANNER_REFERENCE_WIDTH / rect.width) / 4;
+      const size = Math.max(8, Math.min(40, Math.round(drag.startSize + delta)));
       patchBox(drag.id, { size });
     } else {
-      const scale = 414 / rect.width;
-      const top = Math.max(0, Math.min(180, Math.round((clientY - rect.top - 18) * scale)));
-      const right = Math.max(0, Math.min(340, Math.round((rect.right - clientX - 18) * scale)));
+      const scale = BANNER_REFERENCE_WIDTH / rect.width;
+      const top = Math.max(0, Math.min(148 - BANNER_MENU_SIZE, Math.round(drag.pos.top + (clientY - drag.startY) * scale)));
+      const right = Math.max(0, Math.min(BANNER_REFERENCE_WIDTH - BANNER_MENU_SIZE, Math.round(drag.pos.right - (clientX - drag.startX) * scale)));
       saveMenuPos({ top, right });
     }
   }
@@ -358,7 +363,7 @@ export default function StaffBannerManager() {
       </div>
 
       <p className="text-[11px] text-[#79532E]">
-        ทุกการแก้ไขมีผลทันทีแบบเรียลไทม์ (ไม่ต้องกดบันทึก) · ลากกล่องข้อความและปุ่ม 3 ขีดบนภาพตัวอย่างเพื่อย้ายตำแหน่งได้เลย
+        ทุกการแก้ไขมีผลทันที · ตัวอย่างใช้สัดส่วนเดียวกับหน้าจริงแม้ขนาดหน้าจอแตกต่างกัน · ลากข้อความและปุ่ม 3 ขีดเพื่อย้ายตำแหน่ง
       </p>
 
       {/* Main Banner Editor */}
@@ -376,13 +381,14 @@ export default function StaffBannerManager() {
         {/* Live Interactive Preview */}
         <div
           ref={previewRef}
-          className="relative w-full overflow-hidden rounded-xl border border-[#DFCCA9] bg-[#FFF6E9] select-none touch-none"
+          data-banner-preview={activeTab}
+          className="relative w-full overflow-hidden rounded-xl outline outline-1 outline-[#DFCCA9] bg-[#FFF6E9] select-none touch-none"
           style={{ aspectRatio: `${spec.width} / ${spec.height}`, containerType: 'inline-size' }}
           onPointerMove={(e) => handlePointerMove(e.clientX, e.clientY)}
           onPointerUp={() => {
             draggingRef.current = null;
           }}
-          onPointerLeave={() => {
+          onPointerCancel={() => {
             draggingRef.current = null;
           }}
         >
@@ -401,9 +407,6 @@ export default function StaffBannerManager() {
           {/* Draggable Multi Text Boxes */}
           {boxes.map((box) => {
             if (!box.enabled) return null;
-            const displayText = spec.supportsDynamicCount
-              ? box.text.replace('{count}', '204')
-              : box.text;
             const selected = activeBox?.id === box.id;
             return (
               <div
@@ -414,41 +417,15 @@ export default function StaffBannerManager() {
                 onPointerDown={(e) => {
                   e.stopPropagation();
                   setSelectedBoxId(box.id);
-                  draggingRef.current = { type: 'box', id: box.id };
+                  draggingRef.current = { type: 'box', id: box.id, startX: e.clientX, startY: e.clientY, boxX: box.x, boxY: box.y };
                   (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
                   handlePointerMove(e.clientX, e.clientY);
                 }}
-                style={{
-                  position: 'absolute',
-                  left: `${box.x}%`,
-                  top: `${box.y}%`,
-                  transform: 'translate(-50%, -50%)',
-                  textAlign: box.align,
-                  width: box.width ? `${box.width}%` : undefined,
-                  maxWidth: '96%',
-                  cursor: 'grab',
-                  ...(box.backdrop === 'soft'
-                    ? {
-                        background: 'rgba(255,248,236,0.78)',
-                        backdropFilter: 'blur(2px)',
-                        padding: '4px 10px',
-                        borderRadius: 12,
-                      }
-                    : {}),
-                }}
-                className={`z-[2] rounded-lg px-2 py-0.5 ${
-                  selected ? 'outline-2 outline-dashed outline-[#C99235]' : 'hover:outline-1 hover:outline-dashed hover:outline-[#C99235]/60'
-                }`}
+                data-banner-box={box.id}
+                style={{ ...textBoxStyle(box), cursor: 'grab' }}
+                className={selected ? 'outline-2 outline-dashed outline-[#C99235]' : 'hover:outline-1 hover:outline-dashed hover:outline-[#C99235]/60'}
               >
-                <span
-                  style={{
-                    ...textBoxStyle(box),
-                    fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 48px)`,
-                    whiteSpace: 'pre-wrap',
-                  }}
-                >
-                  {displayText}
-                </span>
+                <BannerTextContent text={box.text} count={spec.supportsDynamicCount ? gameCount : undefined} />
                 {selected && (
                   <>
                     {/* Right edge width resize handle */}
@@ -492,21 +469,19 @@ export default function StaffBannerManager() {
           <div
             role="button"
             tabIndex={0}
+            data-banner-menu-preview="true"
             aria-label="ลากเพื่อย้ายปุ่ม 3 ขีด"
             title="ลากเพื่อย้ายปุ่ม 3 ขีด (ใช้ตำแหน่งเดียวกันทั้ง 3 หน้า)"
             onPointerDown={(e) => {
               e.stopPropagation();
-              draggingRef.current = { type: 'menu' };
+              draggingRef.current = { type: 'menu', startX: e.clientX, startY: e.clientY, pos: menuPos };
               (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
               handlePointerMove(e.clientX, e.clientY);
             }}
-            style={{
-              top: `${(menuPos.top / 414) * 100}%`,
-              right: `${(menuPos.right / 414) * 100}%`,
-            }}
-            className="absolute z-[3] flex h-9 w-9 cursor-grab items-center justify-center rounded-full border-2 border-dashed border-[#B93824] bg-[#FFF8EC]/95 text-[#503520] shadow-sm active:cursor-grabbing"
+            style={{ ...bannerMenuPositionStyle(menuPos), width: bannerLength(BANNER_MENU_SIZE), height: bannerLength(BANNER_MENU_SIZE), borderWidth: bannerLength(1.6) }}
+            className="absolute z-[3] flex cursor-grab items-center justify-center rounded-full border-solid border-[#895b36] bg-[#FFF8EC] text-[#6a3f22] shadow-sm outline outline-1 outline-dashed outline-[#B93824] active:cursor-grabbing"
           >
-            <Menu size={18} className="pointer-events-none" />
+            <Menu style={{ width: bannerLength(22), height: bannerLength(22), strokeWidth: 2.5 }} className="pointer-events-none" />
           </div>
         </div>
 

@@ -51,7 +51,7 @@ export default function SmartFinder({
  return <section className="fantasy-finder space-y-4">
  {view!=='home'&&<button type="button" className="cozy-finder-back" onClick={()=>setView(view==='compare'?'results':'home')}><ArrowLeft size={18}/>ย้อนกลับ</button>}
  {view==='home'&&<div className="cozy-finder-home">
-  <header className={`cozy-finder-heading${bannerUrl ? ' has-custom-banner' : ''}`} style={bannerUrl ? { containerType: 'inline-size' } : undefined}>
+  <header data-banner-frame="finderBanner" className={`cozy-finder-heading${bannerUrl ? ' has-custom-banner' : ''}`} style={bannerUrl ? { containerType: 'inline-size' } : undefined}>
    {bannerUrl && (
     <img className="cozy-finder-bg-banner" src={bannerUrl} alt="" aria-hidden="true" />
    )}
@@ -63,42 +63,11 @@ export default function SmartFinder({
     </>
    )}
    {bannerUrl && textBoxes ? (
-    textBoxes.map((box) =>
-     box.enabled ? (
-      <div
-       key={box.id}
-       style={{
-        position: 'absolute',
-        left: `${box.x}%`,
-        top: `${box.y}%`,
-        transform: 'translate(-50%, -50%)',
-        textAlign: box.align,
-        width: box.width ? `${box.width}%` : undefined,
-        maxWidth: '96%',
-        pointerEvents: 'none',
-        zIndex: 2,
-        ...(box.backdrop === 'soft'
-         ? {
-            background: 'rgba(255,248,236,0.78)',
-            backdropFilter: 'blur(2px)',
-            padding: '4px 10px',
-            borderRadius: 12,
-           }
-         : {}),
-       }}
-      >
-       <span
-        style={{
-         ...textBoxStyle(box),
-         fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 40px)`,
-         whiteSpace: 'pre-wrap',
-        }}
-       >
+    textBoxes.map((box) => box.enabled ? (
+      <div key={box.id} data-banner-box={box.id} style={{ ...textBoxStyle(box), pointerEvents: 'none' }}>
         {box.text}
-       </span>
       </div>
-     ) : null
-    )
+    ) : null)
    ) : (
     <div className="cozy-finder-heading-copy">
      <h1>วันนี้เล่นอะไรดี?</h1>

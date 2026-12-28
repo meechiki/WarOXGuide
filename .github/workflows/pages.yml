@@ -55,6 +55,9 @@ jobs:
       - run: npm install --prefix "$PLAYWRIGHT_DIR" playwright@1.56.1
       - run: '"$PLAYWRIGHT_DIR/node_modules/.bin/playwright" install --with-deps chromium'
       - run: node scripts/check-responsive.mjs
+      - name: Compare banner editor with customer pages
+        if: always()
+        run: node scripts/check-banner-parity.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

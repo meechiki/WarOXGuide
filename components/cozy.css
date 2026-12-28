@@ -1034,3 +1034,24 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
 }
 .warox-fantasy.warox-cozy.warox-finder-view .finder-leaf-left{left:8px!important}
 .warox-fantasy.warox-cozy.warox-finder-view .finder-leaf-right{right:54px!important}
+
+/* Editor and customer banner share a 414px coordinate system. The image,
+   overlay and floating menu all use the same actual banner width. */
+.warox-fantasy.warox-cozy .warox-approved-hero>img{
+ inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+.warox-fantasy.warox-cozy.warox-finder-view .cozy-finder-heading.has-custom-banner{
+ box-sizing:border-box!important;padding:0!important;min-width:0!important;aspect-ratio:414/148!important;
+}
+.warox-fixed-frame-layer{container-type:inline-size;}
+.warox-fixed-frame-layer .warox-global-menu-btn{
+ width:10.628019cqw;height:10.628019cqw;min-width:0;min-height:0;
+ border-width:.386473cqw;
+}
+.warox-fixed-frame-layer .warox-global-menu-btn svg{
+ width:5.31401cqw;height:5.31401cqw;
+}
+.warox-fixed-frame-layer .warox-global-menu-btn::after{
+ content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+ width:max(100%,44px);height:max(100%,44px);border-radius:50%;
+}

@@ -38,8 +38,10 @@ import {
   type BannerTextBox,
   getBannerTextBoxes,
   textBoxStyle,
+  bannerMenuPositionStyle,
   useSiteBanners,
 } from '../lib/themeAssets';
+import BannerTextContent from './BannerTextContent';
 import './cozy.css';
 
 const CORE_TYPES = ['ปาร์ตี้', 'กลยุทธ์', 'ร่วมมือ', 'จับโกหก'];
@@ -95,50 +97,12 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
   const libraryBoxes = getBannerTextBoxes(siteBanners, 'libraryBanner');
   const finderBoxes = getBannerTextBoxes(siteBanners, 'finderBanner');
   const menuPos = siteBanners.menuPosition || DEFAULT_MENU_POSITION;
-  const renderDynamicCount = (text: string) => {
-    const countText = countsReady ? String(visibleGames.length) : '…';
-    if (!text.includes('{count}')) return text;
-    const [before, ...rest] = text.split('{count}');
-    return <>{before}<strong style={{ display: 'inline-block', background: 'linear-gradient(#ffeba8,#f7cf60)', border: '1px solid #d9a443', color: '#43240f', padding: '0 5px', borderRadius: 5, fontWeight: 900, margin: '0 2px' }}>{countText}</strong>{rest.join(countText)}</>;
-  };
   const renderBannerBoxes = (boxes: BannerTextBox[], dynamicCount = false) =>
-    boxes.map((box) => {
-      if (!box.enabled) return null;
-      return (
-        <div
-          key={box.id}
-          style={{
-            position: 'absolute',
-            left: `${box.x}%`,
-            top: `${box.y}%`,
-            transform: 'translate(-50%, -50%)',
-            textAlign: box.align,
-            width: box.width ? `${box.width}%` : undefined,
-            maxWidth: '96%',
-            pointerEvents: 'none',
-            zIndex: 2,
-            ...(box.backdrop === 'soft'
-              ? {
-                  background: 'rgba(255,248,236,0.78)',
-                  backdropFilter: 'blur(2px)',
-                  padding: '4px 10px',
-                  borderRadius: 12,
-                }
-              : {}),
-          }}
-        >
-          <span
-            style={{
-              ...textBoxStyle(box),
-              fontSize: `clamp(9px, ${(box.size / 414) * 100}cqw, 40px)`,
-              whiteSpace: 'pre-wrap',
-            }}
-          >
-            {dynamicCount ? renderDynamicCount(box.text) : box.text}
-          </span>
-        </div>
-      );
-    });
+    boxes.map((box) => box.enabled ? (
+      <div key={box.id} data-banner-box={box.id} style={{ ...textBoxStyle(box), pointerEvents: 'none' }}>
+        <BannerTextContent text={box.text} count={dynamicCount ? (countsReady ? visibleGames.length : '…') : undefined} />
+      </div>
+    ) : null);
   useEffect(() => {
     if (page === 'library' && libraryScroll.current !== null) {
       const y = libraryScroll.current; libraryScroll.current = null;
@@ -303,7 +267,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         )}
         {page === 'home' && (
           <section className="warox-home-screen" aria-label="หน้าแรก WAROX" style={{'--home-art': `url("${BASE_PATH}/images/warox-home-approved.webp")`} as CSSProperties}>
-            <div className="warox-approved-hero" style={{ containerType: 'inline-size' } as CSSProperties}>
+            <div data-banner-frame="homeHero" className="warox-approved-hero" style={{ containerType: 'inline-size' } as CSSProperties}>
               <img src={homeHeroSrc} alt="" aria-hidden="true" fetchPriority="high" width={982} height={662}/>
               {renderBannerBoxes(homeBoxes, false)}
               <div className="sr-only"><h1>ยินดีต้อนรับสู่ WAROX คู่มือบอร์ดเกมออนไลน์</h1><p>รวมข้อมูลบอร์ดเกมสำหรับทุกสายการเล่น</p></div>
@@ -339,7 +303,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
         {/* Fantasy bookstore: real catalog records on reusable three-book shelves. */}
         {page === 'library' && (
           <section className="warox-library" aria-label="คลังเกม WAROX">
-            <header className="warox-library-hero-banner" style={{ containerType: 'inline-size' } as CSSProperties}>
+            <header data-banner-frame="libraryBanner" className="warox-library-hero-banner" style={{ containerType: 'inline-size' } as CSSProperties}>
               <img src={libraryBannerSrc} alt="" aria-hidden="true" width={414} height={148} fetchPriority="high"/>
               {renderBannerBoxes(libraryBoxes, true)}
             </header>
@@ -472,7 +436,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               aria-controls="warox-customer-menu"
               onClick={() => setMenuOpen(v => !v)}
               className="warox-global-menu-btn"
-              style={{ top: `${menuPos.top}px`, right: `${menuPos.right}px` }}
+              style={bannerMenuPositionStyle(menuPos)}
             >
               {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
@@ -481,7 +445,7 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
                 id="warox-customer-menu"
                 aria-label="เมนูนำทางด่วน"
                 className="warox-minimal-menu-pill"
-                style={{ top: `${menuPos.top}px`, right: `${menuPos.right + 54}px` }}
+                style={bannerMenuPositionStyle(menuPos, 54)}
               >
                 <button
                   type="button"

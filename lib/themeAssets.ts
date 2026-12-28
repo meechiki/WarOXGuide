@@ -279,18 +279,55 @@ export function getBannerTextBoxes(banners: SiteBanners, key: BannerKey): Banner
   return spec.defaultBoxes.map((b) => ({ ...b }));
 }
 
+// All editable banner measurements are in design pixels at a 414px-wide
+// canvas. Container units scale every measurement by the actual banner width.
+export const BANNER_REFERENCE_WIDTH = 414;
+export const BANNER_MENU_SIZE = 44;
+export function bannerLength(px: number): string {
+  return `${(px / BANNER_REFERENCE_WIDTH) * 100}cqw`;
+}
+
+export function bannerMenuPositionStyle(pos: MenuPosition, rightOffset = 0): React.CSSProperties {
+  return { top: bannerLength(pos.top), right: bannerLength(pos.right + rightOffset) };
+}
+
 export function textBoxStyle(box: BannerTextBox): React.CSSProperties {
   const style: React.CSSProperties = {
-    color: box.color,
+    position: 'absolute',
+    left: `${box.x}%`,
+    top: `${box.y}%`,
+    transform: 'translate(-50%, -50%)',
+    textAlign: box.align,
+    width: box.width ? `${box.width}%` : 'max-content',
+    maxWidth: '96%',
+    boxSizing: 'border-box',
+    fontFamily: 'var(--font-thai), var(--font-sans), system-ui, sans-serif',
+    fontSize: bannerLength(box.size),
     fontWeight: box.bold ? 900 : 600,
     lineHeight: 1.2,
+    letterSpacing: 'normal',
+    whiteSpace: 'pre-wrap',
+    overflowWrap: 'anywhere',
+    color: box.color,
+    zIndex: 2,
+    margin: 0,
+    padding: 0,
+    WebkitTextSizeAdjust: 'none',
+    textSizeAdjust: 'none',
   };
   if (box.strokeWidth > 0) {
-    style.WebkitTextStroke = `${box.strokeWidth}px ${box.strokeColor}`;
+    style.WebkitTextStrokeWidth = bannerLength(box.strokeWidth);
+    style.WebkitTextStrokeColor = box.strokeColor;
     style.paintOrder = 'stroke fill';
   }
+  if (box.backdrop === 'soft') {
+    style.background = 'rgba(255,248,236,0.78)';
+    style.backdropFilter = `blur(${bannerLength(2)})`;
+    style.padding = `${bannerLength(4)} ${bannerLength(10)}`;
+    style.borderRadius = bannerLength(12);
+  }
   if (box.backdrop === 'shadow') {
-    style.textShadow = '0 1px 4px rgba(255,248,236,0.95), 0 0 10px rgba(255,248,236,0.85)';
+    style.textShadow = `0 ${bannerLength(1)} ${bannerLength(4)} rgba(255,248,236,0.95), 0 0 ${bannerLength(10)} rgba(255,248,236,0.85)`;
   }
   return style;
 }

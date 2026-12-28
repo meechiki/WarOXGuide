@@ -345,7 +345,7 @@ export default function StaffDashboard({ baselineGames }: { baselineGames: Game[
               >
                 <X className="h-4 w-4" />
               </button>
-              <StaffBannerManager />
+              <StaffBannerManager gameCount={stats.inStoreCount} />
             </div>
           </div>
         )}
