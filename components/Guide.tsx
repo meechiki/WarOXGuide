@@ -436,16 +436,29 @@ export default function Guide({ games, catalogStatus }: { games: Game[]; catalog
               className="warox-global-menu-btn"
               style={{ top: `${menuPos.top}px`, right: `${menuPos.right}px` }}
             >
-              <Menu size={24} aria-hidden="true" />
+              {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
             {menuOpen && (
-              <div
+              <nav
                 id="warox-customer-menu"
-                className="fantasy-menu-panel warox-global-menu-panel"
-                style={{ top: `${menuPos.top + 52}px`, right: `${menuPos.right}px` }}
+                aria-label="เมนูนำทางด่วน"
+                className="warox-minimal-menu-pill"
+                style={{ top: `${menuPos.top}px`, right: `${menuPos.right + 54}px` }}
               >
-                <SectionNav current="customer" variant="fantasy" />
-              </div>
+                <button
+                  type="button"
+                  onClick={() => go('home')}
+                  aria-current={page === 'home' ? 'page' : undefined}
+                >
+                  <Home size={16} aria-hidden="true" />
+                  <span>Home</span>
+                </button>
+                <span className="warox-minimal-menu-divider" aria-hidden="true" />
+                <a href={`${BASE_PATH}/staff/`}>
+                  <Users size={16} aria-hidden="true" />
+                  <span>Staff</span>
+                </a>
+              </nav>
             )}
           </div>
         </>

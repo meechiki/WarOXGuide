@@ -807,39 +807,77 @@ html:has(.warox-cozy){scrollbar-gutter:stable both-edges;overflow-y:scroll}
  left:50%;
  transform:translateX(-50%);
  width:var(--cozy-frame);
- height:0;
+ height:auto;
+ overflow:visible;
  pointer-events:none;
- z-index:60;
+ z-index:70;
 }
 .warox-global-menu-btn{
  position:absolute;
  top:12px;
  right:12px;
  display:grid;place-items:center;
- width:46px;height:46px;min-width:46px;min-height:46px;
+ width:44px;height:44px;min-width:44px;min-height:44px;
  padding:0;margin:0;
- border:1.8px solid #895b36;
+ border:1.6px solid #895b36;
  border-radius:50%;
  background:#fff8ec;
- color:#75462a;
- box-shadow:0 2px 6px #5a33192e;
+ color:#6a3f22;
+ box-shadow:0 2px 6px #5a331926;
  cursor:pointer;
  pointer-events:auto;
 }
-.warox-global-menu-btn svg{width:24px;height:24px;stroke-width:2.7;pointer-events:none}
+.warox-global-menu-btn svg{width:22px;height:22px;stroke-width:2.5;pointer-events:none}
 .warox-global-menu-btn[aria-expanded="true"]{
- box-shadow:0 0 0 2px #f7d779,0 2px 10px #e9b14466;
+ background:#ffe9ad;
+ border-color:#b88035;
 }
-.warox-global-menu-dismiss{position:fixed!important;inset:0!important;z-index:59!important}
-.warox-global-menu-panel{
- position:absolute!important;
- top:64px;
- right:12px;
- left:auto!important;
- transform:none!important;
- width:min(195px,52vw)!important;
- z-index:61!important;
- pointer-events:auto!important;
+.warox-global-menu-dismiss{position:fixed!important;inset:0!important;z-index:65!important;pointer-events:auto!important}
+.warox-minimal-menu-pill{
+ position:absolute;
+ height:44px;
+ display:inline-flex;
+ align-items:center;
+ padding:3px;
+ border-radius:999px;
+ background:#fffaf1;
+ border:1.6px solid #c9a675;
+ box-shadow:0 4px 14px #4b28142b;
+ pointer-events:auto;
+ z-index:72;
+ white-space:nowrap;
+}
+.warox-minimal-menu-pill button,
+.warox-minimal-menu-pill a{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ height:36px;
+ padding:0 13px;
+ border-radius:999px;
+ border:0;
+ background:transparent;
+ color:#4d2e19;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:.02em;
+ text-decoration:none;
+ cursor:pointer;
+ transition:background-color .14s;
+}
+.warox-minimal-menu-pill button:hover,
+.warox-minimal-menu-pill a:hover{
+ background:#fff0cc;
+}
+.warox-minimal-menu-pill button[aria-current="page"]{
+ background:#ffe4a0;
+ color:#3f2310;
+}
+.warox-minimal-menu-divider{
+ width:1px;
+ height:20px;
+ background:#e2cfb0;
+ flex:none;
 }
 /* Give Finder breathing room at top so locked 3-line menu never overlaps title */
 .warox-fantasy.warox-cozy.warox-finder-view #app{
